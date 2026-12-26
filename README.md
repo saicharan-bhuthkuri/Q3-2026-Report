@@ -4,7 +4,7 @@
 
 **Trinity College of Engineering & Technology (Autonomous), Peddapalli**
 
-![Records](https://img.shields.io/badge/Records-88-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-8-0EA5E9?style=for-the-badge) ![Contributors](https://img.shields.io/badge/Contributors-16%20Folders-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-80.15%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Synced-Dec%2028%2C%202026-16A34A?style=for-the-badge)
+![Records](https://img.shields.io/badge/Records-90-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-8-0EA5E9?style=for-the-badge) ![Contributors](https://img.shields.io/badge/Contributors-16%20Folders-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-80.53%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Synced-Dec%2028%2C%202026-16A34A?style=for-the-badge)
 
 📊 **[Excel Workbook](By%20categories/Q3_Complete_Report.xlsx)** · 📄 **[Word Report](By%20Individual/Q3_Individual_Report.docx)** · 📂 **[By Category](By%20categories/)** · 👤 **[By Individual](By%20Individual/)** · 🏅 **[Individual Contributions](#individual-contributions)**
 
@@ -31,11 +31,11 @@
 
 | Total Records | Categories | Named Individuals | Outreach Reach | Total Storage | Last Synced |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **88** | **8** | **15** (+ Outreach Team) | **68** (ZPHS Pothkapalle) | **80.15 MB** | **Dec 28, 2026** |
+| **90** | **8** | **15** (+ Outreach Team) | **68** (ZPHS Pothkapalle) | **80.53 MB** | **Dec 28, 2026** |
 
 > **Executive Highlights**
 > - **Proof Files vs. Activities:** `TCET Outreach Team (Syed Khaja Pasha)` holds **7 proof files** (4 photos, 1 video, 2 DOCX reports) documenting **1 single outreach event** (*ZPHS Pothkapalle IIC DICE Activity-1*).
-> - **100% Synced:** `By categories/`, `By Individual/`, [Q3_Complete_Report.xlsx](By%20categories/Q3_Complete_Report.xlsx), and [Q3_Individual_Report.docx](By%20Individual/Q3_Individual_Report.docx) match **88-to-88 files** with zero discrepancies.
+> - **100% Synced:** `By categories/`, `By Individual/`, [Q3_Complete_Report.xlsx](By%20categories/Q3_Complete_Report.xlsx), and [Q3_Individual_Report.docx](By%20Individual/Q3_Individual_Report.docx) match **90-to-90 files** with zero discrepancies.
 
 ---
 
@@ -45,15 +45,15 @@
 
 | Category | Folder | Files | Volume | Share | Size (KB) | Size Share |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **Hackathons** | [`01_Hackathons`](By%20categories/01_Hackathons/) | 19 | `████████░░░░` | 21.6% | 16251.8 | 19.8% |
-| **Online Courses** | [`02_Online_Courses`](By%20categories/02_Online_Courses/) | 29 | `████████████` | 33.0% | 28634.9 | 34.9% |
-| **FDPs** | [`03_FDPs`](By%20categories/03_FDPs/) | 6 | `██░░░░░░░░░░` | 6.8% | 4842 | 5.9% |
-| **Workshops & Webinars** | [`04_Workshops_and_Webinars`](By%20categories/04_Workshops_and_Webinars/) | 3 | `█░░░░░░░░░░░` | 3.4% | 296.5 | 0.4% |
-| **Internships** | [`05_Internships`](By%20categories/05_Internships/) | 9 | `████░░░░░░░░` | 10.2% | 1370.5 | 1.7% |
-| **Campus Ambassador & Leadership** | [`06_Campus_Ambassador_and_Leadership`](By%20categories/06_Campus_Ambassador_and_Leadership/) | 7 | `███░░░░░░░░░` | 8.0% | 887.6 | 1.1% |
-| **Competitions & Open Source** | [`07_Competitions_and_Open_Source`](By%20categories/07_Competitions_and_Open_Source/) | 5 | `██░░░░░░░░░░` | 5.7% | 341.3 | 0.4% |
-| **Outreach Programs** | [`08_Outreach_Programs`](By%20categories/08_Outreach_Programs/) | 10 | `████░░░░░░░░` | 11.4% | 29446.6 | 35.9% |
-| **TOTAL** | **All 8 Folders** | **88** | | **100.0%** | **82071.2** | **100.0%** |
+| **Hackathons** | [`01_Hackathons`](By%20categories/01_Hackathons/) | 19 | `████████░░░░` | 21.1% | 16251.8 | 19.7% |
+| **Online Courses** | [`02_Online_Courses`](By%20categories/02_Online_Courses/) | 29 | `████████████` | 32.2% | 28634.9 | 34.7% |
+| **FDPs** | [`03_FDPs`](By%20categories/03_FDPs/) | 6 | `██░░░░░░░░░░` | 6.7% | 4842 | 5.9% |
+| **Workshops & Webinars** | [`04_Workshops_and_Webinars`](By%20categories/04_Workshops_and_Webinars/) | 3 | `█░░░░░░░░░░░` | 3.3% | 296.5 | 0.4% |
+| **Internships** | [`05_Internships`](By%20categories/05_Internships/) | 11 | `█████░░░░░░░` | 12.2% | 1758 | 2.1% |
+| **Campus Ambassador & Leadership** | [`06_Campus_Ambassador_and_Leadership`](By%20categories/06_Campus_Ambassador_and_Leadership/) | 7 | `███░░░░░░░░░` | 7.8% | 887.6 | 1.1% |
+| **Competitions & Open Source** | [`07_Competitions_and_Open_Source`](By%20categories/07_Competitions_and_Open_Source/) | 5 | `██░░░░░░░░░░` | 5.6% | 341.3 | 0.4% |
+| **Outreach Programs** | [`08_Outreach_Programs`](By%20categories/08_Outreach_Programs/) | 10 | `████░░░░░░░░` | 11.1% | 29446.6 | 35.7% |
+| **TOTAL** | **All 8 Folders** | **90** | | **100.0%** | **82458.7** | **100.0%** |
 
 ---
 
@@ -63,15 +63,15 @@
 
 | Rank | Participant / Owner | Files | Volume | Share | Size (KB) | Active Categories |
 | :-: | :--- | :---: | :--- | :---: | :---: | :--- |
-| 🥇 1 | **Sai Charan Bhuthkuri** | 26 | `████████████` | 29.5% | 20920 | Online Courses (15), Hackathons (11) |
-| 🥈 2 | **Saniya MD** | 17 | `████████░░░░` | 19.3% | 1662.1 | Competitions & Open Source (3), Hackathons (3), Internships (3), Online Courses (3), Outreach Programs (3), Campus Ambassador & Leadership (2) |
-| 🥉 3 | **Dunga Anusha** | 8 | `████░░░░░░░░` | 9.1% | 22445.2 | Online Courses (7), Internships (1) |
-| 4 | **Namani Shivani** | 8 | `████░░░░░░░░` | 9.1% | 877.2 | Campus Ambassador & Leadership (3), Competitions & Open Source (2), Internships (2), Online Courses (1) |
-| 5 | **TCET Outreach Team (Syed Khaja Pasha)** | 7 *(1 event)* | `███░░░░░░░░░` | 8.0% | 29174.2 | Outreach Programs (1 activity · 7 proof files) |
-| 6 | **Chinthala Navya** | 6 | `███░░░░░░░░░` | 6.8% | 687.1 | Campus Ambassador & Leadership (2), Internships (2), Online Courses (1), Workshops & Webinars (1) |
-| 7 | **Gaddam Lakshmi** | 5 | `██░░░░░░░░░░` | 5.7% | 3762.7 | FDPs (4), Online Courses (1) |
-| 8 | **Ajay Katherla** | 2 | `█░░░░░░░░░░░` | 2.3% | 118.7 | Hackathons (2) |
-| 9 | **Anusha Dadi** | 2 | `█░░░░░░░░░░░` | 2.3% | 212.2 | Hackathons (2) |
+| 🥇 1 | **Sai Charan Bhuthkuri** | 28 | `████████████` | 31.1% | 21307.5 | Online Courses (15), Hackathons (11), Internships (2) |
+| 🥈 2 | **Saniya MD** | 17 | `███████░░░░░` | 18.9% | 1662.1 | Competitions & Open Source (3), Hackathons (3), Internships (3), Online Courses (3), Outreach Programs (3), Campus Ambassador & Leadership (2) |
+| 🥉 3 | **Dunga Anusha** | 8 | `███░░░░░░░░░` | 8.9% | 22445.2 | Online Courses (7), Internships (1) |
+| 4 | **Namani Shivani** | 8 | `███░░░░░░░░░` | 8.9% | 877.2 | Campus Ambassador & Leadership (3), Competitions & Open Source (2), Internships (2), Online Courses (1) |
+| 5 | **TCET Outreach Team (Syed Khaja Pasha)** | 7 *(1 event)* | `███░░░░░░░░░` | 7.8% | 29174.2 | Outreach Programs (1 activity · 7 proof files) |
+| 6 | **Chinthala Navya** | 6 | `███░░░░░░░░░` | 6.7% | 687.1 | Campus Ambassador & Leadership (2), Internships (2), Online Courses (1), Workshops & Webinars (1) |
+| 7 | **Gaddam Lakshmi** | 5 | `██░░░░░░░░░░` | 5.6% | 3762.7 | FDPs (4), Online Courses (1) |
+| 8 | **Ajay Katherla** | 2 | `█░░░░░░░░░░░` | 2.2% | 118.7 | Hackathons (2) |
+| 9 | **Anusha Dadi** | 2 | `█░░░░░░░░░░░` | 2.2% | 212.2 | Hackathons (2) |
 | 10 | **Adulla Abhishek** | 1 | `█░░░░░░░░░░░` | 1.1% | 87.4 | Hackathons (1) |
 | 11 | **Ashok Kasarapu** | 1 | `█░░░░░░░░░░░` | 1.1% | 161.5 | Workshops & Webinars (1) |
 | 12 | **Gattu Kiran Kumar** | 1 | `█░░░░░░░░░░░` | 1.1% | 42.2 | Workshops & Webinars (1) |
@@ -79,7 +79,7 @@
 | 14 | **Poodari Lavanya** | 1 | `█░░░░░░░░░░░` | 1.1% | 246.1 | FDPs (1) |
 | 15 | **Sunaina Sadaf** | 1 | `█░░░░░░░░░░░` | 1.1% | 50.9 | Online Courses (1) |
 | 16 | **Syed Khaja Pasha** | 1 | `█░░░░░░░░░░░` | 1.1% | 1429.8 | FDPs (1) |
-| | **TOTAL** | **88** | | **100.0%** | **82071.2** | **8 Categories** |
+| | **TOTAL** | **90** | | **100.0%** | **82458.7** | **8 Categories** |
 
 ---
 
@@ -88,10 +88,10 @@
 ## 👤 Individual Contributions (All 16 Profiles)
 
 <details>
-<summary><strong>Sai Charan Bhuthkuri</strong> — 26 files (29.5%) · 20920 KB</summary>
+<summary><strong>Sai Charan Bhuthkuri</strong> — 28 files (31.1%) · 21307.5 KB</summary>
 
-**Highlight:** Top overall contributor — **11 hackathons** (Megathon, VJ Hackathon, IEEE Tech for Good, HackWithHyderabad 3.0) + **15 online courses** (HP LIFE, IndiaDigital, Ahrefs AEO). · [Open Folder](By%20Individual/Sai%20Charan%20Bhuthkuri)  
-**Breakdown:** **Online Courses:** 15 · **Hackathons:** 11
+**Highlight:** Top overall contributor — **11 hackathons** (Megathon, VJ Hackathon, IEEE Tech for Good, HackWithHyderabad 3.0), **15 online courses** (HP LIFE, IndiaDigital, Ahrefs AEO), + **2 YuvaIntern winter internship offers** (Cyber Security, SEO). · [Open Folder](By%20Individual/Sai%20Charan%20Bhuthkuri)  
+**Breakdown:** **Online Courses:** 15 · **Hackathons:** 11 · **Internships:** 2
 
 | # | Category | Record | Type | Size (KB) |
 | :-: | :--- | :--- | :---: | :---: |
@@ -106,26 +106,28 @@
 | 9 | Hackathons | [Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/Open%20Source%20Sprint%20Hackathon%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 1504.4 |
 | 10 | Hackathons | [VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/VJ%20Hackathon%202026%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 2290.5 |
 | 11 | Hackathons | [WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/WCC%20Forge%2048%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
-| 12 | Online Courses | [AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/AI%20Shiksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 782.3 |
-| 13 | Online Courses | [Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png](By%20categories/02_Online_Courses/Ahrefs/Answer%20Engine%20Optimization%20%28AEO%29%20Course%20Certificate%20BY%20CHRAN.png) | `PNG` | 127.9 |
-| 14 | Online Courses | [Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Bazaar%20Shuruaat%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 784.6 |
-| 15 | Online Courses | [Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Bhagavad%20Gita%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 783.4 |
-| 16 | Online Courses | [Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Digital%20Suraksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 789.9 |
-| 17 | Online Courses | [HP LIFE - Agile Project Management Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Agile%20Project%20Management%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.6 |
-| 18 | Online Courses | [HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20AI%20for%20Business%20Professionals%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.1 |
-| 19 | Online Courses | [HP LIFE - Business Email Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Business%20Email%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 139.1 |
-| 20 | Online Courses | [HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Critical%20Thinking%20in%20the%20AI%20Era%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 145.8 |
-| 21 | Online Courses | [HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Customer%20Experience%20%28CX%29%20for%20Business%20Success%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 149.7 |
-| 22 | Online Courses | [HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Data%20Storytelling%20Basics%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.9 |
-| 23 | Online Courses | [HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Introduction%20to%20Cybersecurity%20Awareness%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.8 |
-| 24 | Online Courses | [HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Professional%20Networking%20for%20Career%20Growth%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 147.8 |
-| 25 | Online Courses | [HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Strategic%20Planning%20in%20the%20AI%20Age%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.4 |
-| 26 | Online Courses | [Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Paisa%20Samajh%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 779.2 |
+| 12 | Internships | [Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Cyber%20Security%20Winter%20Internship%20-%20YuvaIntern%20-%20Sai%20Charan%20Bhuthkuri.pdf) | `PDF` | 193.7 |
+| 13 | Internships | [Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20SEO%20Winter%20Internship%20-%20YuvaIntern%20-%20Sai%20Charan%20Bhuthkuri.pdf) | `PDF` | 193.8 |
+| 14 | Online Courses | [AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/AI%20Shiksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 782.3 |
+| 15 | Online Courses | [Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png](By%20categories/02_Online_Courses/Ahrefs/Answer%20Engine%20Optimization%20%28AEO%29%20Course%20Certificate%20BY%20CHRAN.png) | `PNG` | 127.9 |
+| 16 | Online Courses | [Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Bazaar%20Shuruaat%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 784.6 |
+| 17 | Online Courses | [Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Bhagavad%20Gita%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 783.4 |
+| 18 | Online Courses | [Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Digital%20Suraksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 789.9 |
+| 19 | Online Courses | [HP LIFE - Agile Project Management Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Agile%20Project%20Management%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.6 |
+| 20 | Online Courses | [HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20AI%20for%20Business%20Professionals%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.1 |
+| 21 | Online Courses | [HP LIFE - Business Email Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Business%20Email%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 139.1 |
+| 22 | Online Courses | [HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Critical%20Thinking%20in%20the%20AI%20Era%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 145.8 |
+| 23 | Online Courses | [HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Customer%20Experience%20%28CX%29%20for%20Business%20Success%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 149.7 |
+| 24 | Online Courses | [HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Data%20Storytelling%20Basics%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.9 |
+| 25 | Online Courses | [HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Introduction%20to%20Cybersecurity%20Awareness%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.8 |
+| 26 | Online Courses | [HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Professional%20Networking%20for%20Career%20Growth%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 147.8 |
+| 27 | Online Courses | [HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf](By%20categories/02_Online_Courses/HP%20LIFE/HP%20LIFE%20-%20Strategic%20Planning%20in%20the%20AI%20Age%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.4 |
+| 28 | Online Courses | [Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png](By%20categories/02_Online_Courses/IndiaDigital/Paisa%20Samajh%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 779.2 |
 
 </details>
 
 <details>
-<summary><strong>Saniya MD</strong> — 17 files (19.3%) · 1662.1 KB</summary>
+<summary><strong>Saniya MD</strong> — 17 files (18.9%) · 1662.1 KB</summary>
 
 **Highlight:** Widest breadth (**5 categories**) — Yuva Sangam Phase VII (Assam, 1.30L+ applicants), NVIDIA 6G Developer Program, MyGov & IIT Roorkee Campus Ambassador, 3 hackathons, 3 YuvaIntern offers. · [Open Folder](By%20Individual/Saniya%20MD)  
 **Breakdown:** **Competitions & Open Source:** 3 · **Hackathons:** 3 · **Internships:** 3 · **Online Courses:** 3 · **Outreach Programs:** 3 · **Campus Ambassador & Leadership:** 2
@@ -153,7 +155,7 @@
 </details>
 
 <details>
-<summary><strong>Dunga Anusha</strong> — 8 files (9.1%) · 22445.2 KB</summary>
+<summary><strong>Dunga Anusha</strong> — 8 files (8.9%) · 22445.2 KB</summary>
 
 **Highlight:** Design & analytics focus — **5 Adobe Digital Academy & Ladli Foundation** courses, Data Analyst training (21.1 MB), Brillnex assessment, and Tableau Internship offer. · [Open Folder](By%20Individual/Dunga%20Anusha)  
 **Breakdown:** **Online Courses:** 7 · **Internships:** 1
@@ -172,7 +174,7 @@
 </details>
 
 <details>
-<summary><strong>Namani Shivani</strong> — 8 files (9.1%) · 877.2 KB</summary>
+<summary><strong>Namani Shivani</strong> — 8 files (8.9%) · 877.2 KB</summary>
 
 **Highlight:** **Google Gemini Student Ambassador (GID: 16727)**, GeeksforGeeks Campus Mantri (+ LoR), Junior Python Developer Internship, Open Source Connect India 2026, MongoDB CRUD, Unstop Quizverse 2026. · [Open Folder](By%20Individual/Namani%20Shivani)  
 **Breakdown:** **Campus Ambassador & Leadership:** 3 · **Competitions & Open Source:** 2 · **Internships:** 2 · **Online Courses:** 1
@@ -191,7 +193,7 @@
 </details>
 
 <details>
-<summary><strong>TCET Outreach Team (Syed Khaja Pasha)</strong> — 1 activity · 7 proof files (8.0%) · 29174.2 KB</summary>
+<summary><strong>TCET Outreach Team (Syed Khaja Pasha)</strong> — 1 activity · 7 proof files (7.8%) · 29174.2 KB</summary>
 
 **Highlight:** **1 single outreach activity** documented with **7 proof files** (4 photos, 1 video, 2 DOCX reports) — **IIC DICE Activity-1** at ZPHS Pothkapalle (68 participants). · [Open Folder](By%20Individual/Common%20Documents)  
 **Breakdown:** **Outreach Programs:** 1 activity (7 proof files)
@@ -209,7 +211,7 @@
 </details>
 
 <details>
-<summary><strong>Chinthala Navya</strong> — 6 files (6.8%) · 687.1 KB</summary>
+<summary><strong>Chinthala Navya</strong> — 6 files (6.7%) · 687.1 KB</summary>
 
 **Highlight:** Strong growth (**6 records**) — **YuvaIntern** Python Internship offer, **SAM AI Technologies** AI Intern offer, **CampusCrew** Ambassador Card (UID: 112 268) & Certificate of Excellence, **Google GSA** *My 2027: Make It Happen Night*, and Sololearn Python Developer. · [Open Folder](By%20Individual/Chinthala%20Navya)  
 **Breakdown:** **Campus Ambassador & Leadership:** 2 · **Internships:** 2 · **Online Courses:** 1 · **Workshops & Webinars:** 1
@@ -226,7 +228,7 @@
 </details>
 
 <details>
-<summary><strong>Gaddam Lakshmi</strong> — 5 files (5.7%) · 3762.7 KB</summary>
+<summary><strong>Gaddam Lakshmi</strong> — 5 files (5.6%) · 3762.7 KB</summary>
 
 **Highlight:** Strong faculty development profile — **2 ATAL FDPs** (AI Biotechnology, AI & Robotics), Generative AI FDP, IQAC FDP webinar, and IEM-UEM Cyber Security 101. · [Open Folder](By%20Individual/Gaddam%20Lakshmi)  
 **Breakdown:** **FDPs:** 4 · **Online Courses:** 1
@@ -242,7 +244,7 @@
 </details>
 
 <details>
-<summary><strong>Ajay Katherla</strong> — 2 files (2.3%) · 118.7 KB</summary>
+<summary><strong>Ajay Katherla</strong> — 2 files (2.2%) · 118.7 KB</summary>
 
 **Highlight:** Participated in **2 hackathons** — **AI BuildFest 2026** (Team 7) and **VJ Hackathon 2026** (Abstract Review, Team Seven, VNR VJIET). · [Open Folder](By%20Individual/Ajay%20Katherla)  
 **Breakdown:** **Hackathons:** 2
@@ -255,7 +257,7 @@
 </details>
 
 <details>
-<summary><strong>Anusha Dadi</strong> — 2 files (2.3%) · 212.2 KB</summary>
+<summary><strong>Anusha Dadi</strong> — 2 files (2.2%) · 212.2 KB</summary>
 
 **Highlight:** Participated in **2 hackathons** — CodeNova India 2026 (WeCodeCoders) and AI BuildFest 2026 (Frontend Arena, Team 7). · [Open Folder](By%20Individual/Anusha%20Dadi)  
 **Breakdown:** **Hackathons:** 2
@@ -359,13 +361,13 @@
 
 | Format | Count | Share (%) | Total Size (KB) |
 | :--- | :---: | :---: | :---: |
-| `PDF` | 25 | 28.4% | 27751.3 |
-| `PNG` | 21 | 23.9% | 21505.9 |
-| `JPEG` | 20 | 22.7% | 1925.4 |
-| `JPG` | 19 | 21.6% | 2150 |
-| `DOCX` | 2 | 2.3% | 13204.1 |
+| `PDF` | 27 | 30.0% | 28138.8 |
+| `PNG` | 21 | 23.3% | 21505.9 |
+| `JPEG` | 20 | 22.2% | 1925.4 |
+| `JPG` | 19 | 21.1% | 2150 |
+| `DOCX` | 2 | 2.2% | 13204.1 |
 | `MP4` | 1 | 1.1% | 15534.5 |
-| **TOTAL** | **88** | **100.0%** | **82071.2** |
+| **TOTAL** | **90** | **100.0%** | **82458.7** |
 
 ---
 
@@ -474,7 +476,7 @@
 </details>
 
 <details>
-<summary><strong>Internships</strong> — 9 files (1370.5 KB) · <code>05_Internships</code></summary>
+<summary><strong>Internships</strong> — 11 files (1758 KB) · <code>05_Internships</code></summary>
 
 | # | Subfolder | Participant / Owner | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :--- | :---: | :---: |
@@ -482,11 +484,13 @@
 | 2 | SAM AI Technologies | Chinthala Navya | [Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg](By%20categories/05_Internships/SAM%20AI%20Technologies/Internship%20Offer%20Letter%20-%20Artificial%20Intelligence%20Intern%20-%20SAM%20AI%20Technologies%20-%20Chinthala%20Navya.jpg) | `JPG` | 179 |
 | 3 | YuvaIntern / Certificates & Success Story | Namani Shivani | [Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/Certificate%20of%20Experience%20-%20Junior%20Python%20Developer%20Internship%20-%20YuvaIntern%20-%20Namani%20Shivani.jpg) | `JPG` | 85.7 |
 | 4 | YuvaIntern / Certificates & Success Story | Namani Shivani | [YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/YuvaIntern%20Junior%20Python%20Developer%20Certificate%20-%20Namani%20Shivani.jpeg) | `JPEG` | 150.1 |
-| 5 | YuvaIntern / Offer Letters | Manaswini Deekonda | [Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Data%20Analytics%20Winter%20Internship%20-%20YuvaIntern%20-%20Manaswini%20Deekonda.pdf) | `PDF` | 193.9 |
-| 6 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Machine%20Learning%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 152.3 |
-| 7 | YuvaIntern / Offer Letters | Chinthala Navya | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Chinthala%20Navya.jpg) | `JPG` | 142.6 |
-| 8 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 157 |
-| 9 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Web%20Development%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 136.4 |
+| 5 | YuvaIntern / Offer Letters | Sai Charan Bhuthkuri | [Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Cyber%20Security%20Winter%20Internship%20-%20YuvaIntern%20-%20Sai%20Charan%20Bhuthkuri.pdf) | `PDF` | 193.7 |
+| 6 | YuvaIntern / Offer Letters | Manaswini Deekonda | [Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Data%20Analytics%20Winter%20Internship%20-%20YuvaIntern%20-%20Manaswini%20Deekonda.pdf) | `PDF` | 193.9 |
+| 7 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Machine%20Learning%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 152.3 |
+| 8 | YuvaIntern / Offer Letters | Chinthala Navya | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Chinthala%20Navya.jpg) | `JPG` | 142.6 |
+| 9 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 157 |
+| 10 | YuvaIntern / Offer Letters | Sai Charan Bhuthkuri | [Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20SEO%20Winter%20Internship%20-%20YuvaIntern%20-%20Sai%20Charan%20Bhuthkuri.pdf) | `PDF` | 193.8 |
+| 11 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Web%20Development%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 136.4 |
 
 </details>
 
@@ -543,9 +547,10 @@
 ## 🛠 Changelog & Maintenance Notes
 
 ### December 28, 2026
+- **Added 2 records for Sai Charan Bhuthkuri (`26 → 28`):** YuvaIntern *Cyber Security Winter Internship* offer letter (193.7 KB) and YuvaIntern *SEO Winter Internship* offer letter (193.8 KB), issued Dec 28, 2026 (Dec 28, 2026 – Jan 25, 2027, 4 weeks, Remote).
 - **Added 5 records for Chinthala Navya (`1 → 6`):** YuvaIntern Python Programming Winter Internship offer, SAM AI Technologies AI Intern offer, Google GSA *My 2027: Make It Happen Night* certificate, CampusCrew Ambassador Card (UID: 112 268), and CampusCrew Certificate of Excellence.
 - **Added 1 record for Ajay Katherla (`1 → 2`):** VJ Hackathon 2026 (Abstract Review, Team Seven, VNR VJIET).
-- **Synced all reports** (`README.md`, `Q3_Complete_Report.xlsx`, `Q3_Individual_Report.docx`) to **88 records**.
+- **Synced all reports** (`README.md`, `Q3_Complete_Report.xlsx`, `Q3_Individual_Report.docx`, `q3 draft.pdf`) to **90 records**.
 
 ### December 27, 2026
 - Restored missing Adobe certificate (267-char `MAX_PATH` issue), added 10 new records (Saniya MD +5, Namani Shivani +3, Ajay Katherla +1, Anusha Dadi +1), fixed all README anchor & parenthesis links.
