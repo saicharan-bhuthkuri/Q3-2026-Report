@@ -4,9 +4,9 @@
 
 **Trinity College of Engineering & Technology (Autonomous), Peddapalli**
 
-![Records](https://img.shields.io/badge/Records-82-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-8-0EA5E9?style=for-the-badge) ![Contributors](https://img.shields.io/badge/Contributors-16%20Folders-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-79.48%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Synced-Dec%2027%2C%202026-16A34A?style=for-the-badge)
+![Records](https://img.shields.io/badge/Records-88-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-8-0EA5E9?style=for-the-badge) ![Contributors](https://img.shields.io/badge/Contributors-16%20Folders-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-80.15%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Synced-Dec%2028%2C%202026-16A34A?style=for-the-badge)
 
-📊 **[Excel Workbook](By%20categories/Q3_Complete_Report.xlsx)** · 📂 **[By Category](By%20categories/)** · 👤 **[By Individual](By%20Individual/)** · 🏅 **[Individual Contributions](#individual-contributions)**
+📊 **[Excel Workbook](By%20categories/Q3_Complete_Report.xlsx)** · 📄 **[Word Report](By%20Individual/Q3_Individual_Report.docx)** · 📂 **[By Category](By%20categories/)** · 👤 **[By Individual](By%20Individual/)** · 🏅 **[Individual Contributions](#individual-contributions)**
 
 </div>
 
@@ -15,15 +15,13 @@
 ## 📑 Table of Contents
 
 1. [At-a-Glance Snapshot](#at-a-glance-snapshot)
-2. [Visual Analytics](#visual-analytics)
-3. [Category Breakdown](#category-breakdown)
-4. [Contributor Leaderboard](#contributor-leaderboard)
-5. [Individual Contributions (All 16 Profiles)](#individual-contributions)
-6. [File Type Distribution](#file-type-distribution)
-7. [Outreach & National Exchange Highlights](#outreach-highlights)
-8. [Repository Structure](#repository-structure)
-9. [Complete File Catalog by Category](#complete-file-catalog)
-10. [Changelog & Maintenance Notes](#changelog-and-notes)
+2. [Category Breakdown](#category-breakdown)
+3. [Contributor Leaderboard](#contributor-leaderboard)
+4. [Individual Contributions (All 16 Profiles)](#individual-contributions)
+5. [File Type Distribution](#file-type-distribution)
+6. [Outreach & National Exchange Highlights](#outreach-highlights)
+7. [Complete File Catalog by Category](#complete-file-catalog)
+8. [Changelog & Maintenance Notes](#changelog-and-notes)
 
 ---
 
@@ -33,36 +31,11 @@
 
 | Total Records | Categories | Named Individuals | Outreach Reach | Total Storage | Last Synced |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **82** | **8** | **15** (+ Outreach Team) | **68** (ZPHS Pothkapalle) | **79.48 MB** | **Dec 27, 2026** |
+| **88** | **8** | **15** (+ Outreach Team) | **68** (ZPHS Pothkapalle) | **80.15 MB** | **Dec 28, 2026** |
 
 > **Executive Highlights**
-> - **Learning & Building Lead:** Online Courses (**35.4%**) + Hackathons (**22.0%**) = **57.3%** (47/82) of all Q3 achievements.
-> - **Contributor Concentration:** Top 4 contributors hold **72.0%** (59/82) of total records — led by **Sai Charan Bhuthkuri** (26) and **Saniya MD** (17).
-> - **Standout Recognition:** **Saniya MD** shortlisted for *Yuva Sangam Phase VII (Assam)* among 1.30L+ applicants; **Namani Shivani** recognized as *Google Gemini Student Ambassador (GID: 16727)*.
 > - **Proof Files vs. Activities:** `TCET Outreach Team (Syed Khaja Pasha)` holds **7 proof files** (4 photos, 1 video, 2 DOCX reports) documenting **1 single outreach event** (*ZPHS Pothkapalle IIC DICE Activity-1*).
-> - **100% Synced:** `By categories/`, `By Individual/`, and [Q3_Complete_Report.xlsx](By%20categories/Q3_Complete_Report.xlsx) match **82-to-82 files** with zero discrepancies.
-
----
-
-<a id="visual-analytics"></a>
-
-## 📈 Visual Analytics
-
-```mermaid
-xychart-beta
-    title "Q3 2026 Records by Category"
-    x-axis ["Courses", "Hackathons", "Outreach", "Internships", "FDPs", "Leadership", "Comp/OSS", "Workshops"]
-    y-axis "Files" 0 --> 32
-    bar [29, 18, 10, 7, 6, 5, 5, 2]
-```
-
-```mermaid
-xychart-beta
-    title "Top Contributors (Records Count)"
-    x-axis ["Sai Charan", "Saniya MD", "D. Anusha", "N. Shivani", "Outreach", "G. Lakshmi", "A. Dadi"]
-    y-axis "Files" 0 --> 30
-    bar [26, 17, 8, 8, 7, 5, 2]
-```
+> - **100% Synced:** `By categories/`, `By Individual/`, [Q3_Complete_Report.xlsx](By%20categories/Q3_Complete_Report.xlsx), and [Q3_Individual_Report.docx](By%20Individual/Q3_Individual_Report.docx) match **88-to-88 files** with zero discrepancies.
 
 ---
 
@@ -72,15 +45,15 @@ xychart-beta
 
 | Category | Folder | Files | Volume | Share | Size (KB) | Size Share |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **Hackathons** | [`01_Hackathons`](By%20categories/01_Hackathons/) | 18 | `███████░░░░░` | 22.0% | 16169.8 | 19.9% |
-| **Online Courses** | [`02_Online_Courses`](By%20categories/02_Online_Courses/) | 29 | `████████████` | 35.4% | 28634.9 | 35.2% |
-| **FDPs** | [`03_FDPs`](By%20categories/03_FDPs/) | 6 | `██░░░░░░░░░░` | 7.3% | 4842 | 5.9% |
-| **Workshops & Webinars** | [`04_Workshops_and_Webinars`](By%20categories/04_Workshops_and_Webinars/) | 2 | `█░░░░░░░░░░░` | 2.4% | 203.7 | 0.3% |
-| **Internships** | [`05_Internships`](By%20categories/05_Internships/) | 7 | `███░░░░░░░░░` | 8.5% | 1048.9 | 1.3% |
-| **Campus Ambassador & Leadership** | [`06_Campus_Ambassador_and_Leadership`](By%20categories/06_Campus_Ambassador_and_Leadership/) | 5 | `██░░░░░░░░░░` | 6.1% | 701.1 | 0.9% |
-| **Competitions & Open Source** | [`07_Competitions_and_Open_Source`](By%20categories/07_Competitions_and_Open_Source/) | 5 | `██░░░░░░░░░░` | 6.1% | 341.3 | 0.4% |
-| **Outreach Programs** | [`08_Outreach_Programs`](By%20categories/08_Outreach_Programs/) | 10 | `████░░░░░░░░` | 12.2% | 29446.6 | 36.2% |
-| **TOTAL** | **All 8 Folders** | **82** | | **100.0%** | **81388.3** | **100.0%** |
+| **Hackathons** | [`01_Hackathons`](By%20categories/01_Hackathons/) | 19 | `████████░░░░` | 21.6% | 16251.8 | 19.8% |
+| **Online Courses** | [`02_Online_Courses`](By%20categories/02_Online_Courses/) | 29 | `████████████` | 33.0% | 28634.9 | 34.9% |
+| **FDPs** | [`03_FDPs`](By%20categories/03_FDPs/) | 6 | `██░░░░░░░░░░` | 6.8% | 4842 | 5.9% |
+| **Workshops & Webinars** | [`04_Workshops_and_Webinars`](By%20categories/04_Workshops_and_Webinars/) | 3 | `█░░░░░░░░░░░` | 3.4% | 296.5 | 0.4% |
+| **Internships** | [`05_Internships`](By%20categories/05_Internships/) | 9 | `████░░░░░░░░` | 10.2% | 1370.5 | 1.7% |
+| **Campus Ambassador & Leadership** | [`06_Campus_Ambassador_and_Leadership`](By%20categories/06_Campus_Ambassador_and_Leadership/) | 7 | `███░░░░░░░░░` | 8.0% | 887.6 | 1.1% |
+| **Competitions & Open Source** | [`07_Competitions_and_Open_Source`](By%20categories/07_Competitions_and_Open_Source/) | 5 | `██░░░░░░░░░░` | 5.7% | 341.3 | 0.4% |
+| **Outreach Programs** | [`08_Outreach_Programs`](By%20categories/08_Outreach_Programs/) | 10 | `████░░░░░░░░` | 11.4% | 29446.6 | 35.9% |
+| **TOTAL** | **All 8 Folders** | **88** | | **100.0%** | **82071.2** | **100.0%** |
 
 ---
 
@@ -90,23 +63,23 @@ xychart-beta
 
 | Rank | Participant / Owner | Files | Volume | Share | Size (KB) | Active Categories |
 | :-: | :--- | :---: | :--- | :---: | :---: | :--- |
-| 🥇 1 | **Sai Charan Bhuthkuri** | 26 | `████████████` | 31.7% | 20920 | Online Courses (15), Hackathons (11) |
-| 🥈 2 | **Saniya MD** | 17 | `████████░░░░` | 20.7% | 1662.1 | Competitions & Open Source (3), Hackathons (3), Internships (3), Online Courses (3), Outreach Programs (3), Campus Ambassador & Leadership (2) |
-| 🥉 3 | **Dunga Anusha** | 8 | `████░░░░░░░░` | 9.8% | 22445.2 | Online Courses (7), Internships (1) |
-| 4 | **Namani Shivani** | 8 | `████░░░░░░░░` | 9.8% | 877.2 | Campus Ambassador & Leadership (3), Competitions & Open Source (2), Internships (2), Online Courses (1) |
-| 5 | **TCET Outreach Team (Syed Khaja Pasha)** | 7 *(1 event)* | `███░░░░░░░░░` | 8.5% | 29174.2 | Outreach Programs (1 activity · 7 proof files) |
-| 6 | **Gaddam Lakshmi** | 5 | `██░░░░░░░░░░` | 6.1% | 3762.7 | FDPs (4), Online Courses (1) |
-| 7 | **Anusha Dadi** | 2 | `█░░░░░░░░░░░` | 2.4% | 212.2 | Hackathons (2) |
-| 8 | **Adulla Abhishek** | 1 | `█░░░░░░░░░░░` | 1.2% | 87.4 | Hackathons (1) |
-| 9 | **Ajay Katherla** | 1 | `█░░░░░░░░░░░` | 1.2% | 36.7 | Hackathons (1) |
-| 10 | **Ashok Kasarapu** | 1 | `█░░░░░░░░░░░` | 1.2% | 161.5 | Workshops & Webinars (1) |
-| 11 | **Chinthala Navya** | 1 | `█░░░░░░░░░░░` | 1.2% | 86.2 | Online Courses (1) |
-| 12 | **Gattu Kiran Kumar** | 1 | `█░░░░░░░░░░░` | 1.2% | 42.2 | Workshops & Webinars (1) |
-| 13 | **Manaswini Deekonda** | 1 | `█░░░░░░░░░░░` | 1.2% | 193.9 | Internships (1) |
-| 14 | **Poodari Lavanya** | 1 | `█░░░░░░░░░░░` | 1.2% | 246.1 | FDPs (1) |
-| 15 | **Sunaina Sadaf** | 1 | `█░░░░░░░░░░░` | 1.2% | 50.9 | Online Courses (1) |
-| 16 | **Syed Khaja Pasha** | 1 | `█░░░░░░░░░░░` | 1.2% | 1429.8 | FDPs (1) |
-| | **TOTAL** | **82** | | **100.0%** | **81388.3** | **8 Categories** |
+| 🥇 1 | **Sai Charan Bhuthkuri** | 26 | `████████████` | 29.5% | 20920 | Online Courses (15), Hackathons (11) |
+| 🥈 2 | **Saniya MD** | 17 | `████████░░░░` | 19.3% | 1662.1 | Competitions & Open Source (3), Hackathons (3), Internships (3), Online Courses (3), Outreach Programs (3), Campus Ambassador & Leadership (2) |
+| 🥉 3 | **Dunga Anusha** | 8 | `████░░░░░░░░` | 9.1% | 22445.2 | Online Courses (7), Internships (1) |
+| 4 | **Namani Shivani** | 8 | `████░░░░░░░░` | 9.1% | 877.2 | Campus Ambassador & Leadership (3), Competitions & Open Source (2), Internships (2), Online Courses (1) |
+| 5 | **TCET Outreach Team (Syed Khaja Pasha)** | 7 *(1 event)* | `███░░░░░░░░░` | 8.0% | 29174.2 | Outreach Programs (1 activity · 7 proof files) |
+| 6 | **Chinthala Navya** | 6 | `███░░░░░░░░░` | 6.8% | 687.1 | Campus Ambassador & Leadership (2), Internships (2), Online Courses (1), Workshops & Webinars (1) |
+| 7 | **Gaddam Lakshmi** | 5 | `██░░░░░░░░░░` | 5.7% | 3762.7 | FDPs (4), Online Courses (1) |
+| 8 | **Ajay Katherla** | 2 | `█░░░░░░░░░░░` | 2.3% | 118.7 | Hackathons (2) |
+| 9 | **Anusha Dadi** | 2 | `█░░░░░░░░░░░` | 2.3% | 212.2 | Hackathons (2) |
+| 10 | **Adulla Abhishek** | 1 | `█░░░░░░░░░░░` | 1.1% | 87.4 | Hackathons (1) |
+| 11 | **Ashok Kasarapu** | 1 | `█░░░░░░░░░░░` | 1.1% | 161.5 | Workshops & Webinars (1) |
+| 12 | **Gattu Kiran Kumar** | 1 | `█░░░░░░░░░░░` | 1.1% | 42.2 | Workshops & Webinars (1) |
+| 13 | **Manaswini Deekonda** | 1 | `█░░░░░░░░░░░` | 1.1% | 193.9 | Internships (1) |
+| 14 | **Poodari Lavanya** | 1 | `█░░░░░░░░░░░` | 1.1% | 246.1 | FDPs (1) |
+| 15 | **Sunaina Sadaf** | 1 | `█░░░░░░░░░░░` | 1.1% | 50.9 | Online Courses (1) |
+| 16 | **Syed Khaja Pasha** | 1 | `█░░░░░░░░░░░` | 1.1% | 1429.8 | FDPs (1) |
+| | **TOTAL** | **88** | | **100.0%** | **82071.2** | **8 Categories** |
 
 ---
 
@@ -114,12 +87,10 @@ xychart-beta
 
 ## 👤 Individual Contributions (All 16 Profiles)
 
-> Expand any contributor below to see their contribution summary, category mix, and direct links to every submitted record.
-
 <details>
-<summary><strong>Sai Charan Bhuthkuri</strong> — 26 files (31.7%) · 20920 KB</summary>
+<summary><strong>Sai Charan Bhuthkuri</strong> — 26 files (29.5%) · 20920 KB</summary>
 
-**Highlight:** Top overall contributor — **11 hackathons** (incl. Megathon, VJ Hackathon, IEEE Tech for Good, HackWithHyderabad 3.0) + **15 online courses** (HP LIFE, IndiaDigital, Ahrefs AEO). · [Open Folder](By%20Individual/Sai%20Charan%20Bhuthkuri)  
+**Highlight:** Top overall contributor — **11 hackathons** (Megathon, VJ Hackathon, IEEE Tech for Good, HackWithHyderabad 3.0) + **15 online courses** (HP LIFE, IndiaDigital, Ahrefs AEO). · [Open Folder](By%20Individual/Sai%20Charan%20Bhuthkuri)  
 **Breakdown:** **Online Courses:** 15 · **Hackathons:** 11
 
 | # | Category | Record | Type | Size (KB) |
@@ -154,9 +125,9 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Saniya MD</strong> — 17 files (20.7%) · 1662.1 KB</summary>
+<summary><strong>Saniya MD</strong> — 17 files (19.3%) · 1662.1 KB</summary>
 
-**Highlight:** Widest breadth (**5 categories**) — Yuva Sangam Phase VII (Assam Exchange, 1.30L+ applicants), NVIDIA 6G Developer Program, MyGov & IIT Roorkee Campus Ambassador, 3 hackathons, 3 YuvaIntern offers. · [Open Folder](By%20Individual/Saniya%20MD)  
+**Highlight:** Widest breadth (**5 categories**) — Yuva Sangam Phase VII (Assam, 1.30L+ applicants), NVIDIA 6G Developer Program, MyGov & IIT Roorkee Campus Ambassador, 3 hackathons, 3 YuvaIntern offers. · [Open Folder](By%20Individual/Saniya%20MD)  
 **Breakdown:** **Competitions & Open Source:** 3 · **Hackathons:** 3 · **Internships:** 3 · **Online Courses:** 3 · **Outreach Programs:** 3 · **Campus Ambassador & Leadership:** 2
 
 | # | Category | Record | Type | Size (KB) |
@@ -182,9 +153,9 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Dunga Anusha</strong> — 8 files (9.8%) · 22445.2 KB</summary>
+<summary><strong>Dunga Anusha</strong> — 8 files (9.1%) · 22445.2 KB</summary>
 
-**Highlight:** Strong design & analytics focus — **4 Adobe Digital Academy & Ladli Foundation** courses (+1 Ideate & Visualize AI Tools), Data Analyst training (21.1 MB), Brillnex assessment, and Tableau Internship offer. · [Open Folder](By%20Individual/Dunga%20Anusha)  
+**Highlight:** Design & analytics focus — **5 Adobe Digital Academy & Ladli Foundation** courses, Data Analyst training (21.1 MB), Brillnex assessment, and Tableau Internship offer. · [Open Folder](By%20Individual/Dunga%20Anusha)  
 **Breakdown:** **Online Courses:** 7 · **Internships:** 1
 
 | # | Category | Record | Type | Size (KB) |
@@ -201,9 +172,9 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Namani Shivani</strong> — 8 files (9.8%) · 877.2 KB</summary>
+<summary><strong>Namani Shivani</strong> — 8 files (9.1%) · 877.2 KB</summary>
 
-**Highlight:** **Google Gemini Student Ambassador (GID: 16727)**, GeeksforGeeks Campus Mantri (+ LoR), Junior Python Developer Internship, Open Source Connect India 2026, MongoDB CRUD skill badge, Unstop Quizverse 2026. · [Open Folder](By%20Individual/Namani%20Shivani)  
+**Highlight:** **Google Gemini Student Ambassador (GID: 16727)**, GeeksforGeeks Campus Mantri (+ LoR), Junior Python Developer Internship, Open Source Connect India 2026, MongoDB CRUD, Unstop Quizverse 2026. · [Open Folder](By%20Individual/Namani%20Shivani)  
 **Breakdown:** **Campus Ambassador & Leadership:** 3 · **Competitions & Open Source:** 2 · **Internships:** 2 · **Online Courses:** 1
 
 | # | Category | Record | Type | Size (KB) |
@@ -220,9 +191,9 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>TCET Outreach Team (Syed Khaja Pasha)</strong> — 1 activity · 7 proof files (8.5%) · 29174.2 KB</summary>
+<summary><strong>TCET Outreach Team (Syed Khaja Pasha)</strong> — 1 activity · 7 proof files (8.0%) · 29174.2 KB</summary>
 
-**Highlight:** **1 single outreach activity** documented with **7 proof files** (4 photos, 1 video, 2 DOCX reports) — **IIC DICE Activity-1** at ZPHS Pothkapalle (06-11-2026), reaching **68 participants** (61 students, 7 teachers). · [Open Folder](By%20Individual/Common%20Documents)  
+**Highlight:** **1 single outreach activity** documented with **7 proof files** (4 photos, 1 video, 2 DOCX reports) — **IIC DICE Activity-1** at ZPHS Pothkapalle (68 participants). · [Open Folder](By%20Individual/Common%20Documents)  
 **Breakdown:** **Outreach Programs:** 1 activity (7 proof files)
 
 | # | Category | Record | Type | Size (KB) |
@@ -238,7 +209,24 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Gaddam Lakshmi</strong> — 5 files (6.1%) · 3762.7 KB</summary>
+<summary><strong>Chinthala Navya</strong> — 6 files (6.8%) · 687.1 KB</summary>
+
+**Highlight:** Strong growth (**6 records**) — **YuvaIntern** Python Internship offer, **SAM AI Technologies** AI Intern offer, **CampusCrew** Ambassador Card (UID: 112 268) & Certificate of Excellence, **Google GSA** *My 2027: Make It Happen Night*, and Sololearn Python Developer. · [Open Folder](By%20Individual/Chinthala%20Navya)  
+**Breakdown:** **Campus Ambassador & Leadership:** 2 · **Internships:** 2 · **Online Courses:** 1 · **Workshops & Webinars:** 1
+
+| # | Category | Record | Type | Size (KB) |
+| :-: | :--- | :--- | :---: | :---: |
+| 1 | Campus Ambassador & Leadership | [CampusCrew Ambassador Card - Chinthala Navya.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/CampusCrew%20Ambassador/CampusCrew%20Ambassador%20Card%20-%20Chinthala%20Navya.jpg) | `JPG` | 117.1 |
+| 2 | Campus Ambassador & Leadership | [CampusCrew Certificate of Excellence - Chinthala Navya.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/CampusCrew%20Ambassador/CampusCrew%20Certificate%20of%20Excellence%20-%20Chinthala%20Navya.jpg) | `JPG` | 69.4 |
+| 3 | Internships | [Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg](By%20categories/05_Internships/SAM%20AI%20Technologies/Internship%20Offer%20Letter%20-%20Artificial%20Intelligence%20Intern%20-%20SAM%20AI%20Technologies%20-%20Chinthala%20Navya.jpg) | `JPG` | 179 |
+| 4 | Internships | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Chinthala%20Navya.jpg) | `JPG` | 142.6 |
+| 5 | Online Courses | [Python Developer Certificate - Chinthala Navya.jpg](By%20categories/02_Online_Courses/Sololearn/Python%20Developer%20Certificate%20-%20Chinthala%20Navya.jpg) | `JPG` | 86.2 |
+| 6 | Workshops & Webinars | [My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg](By%20categories/04_Workshops_and_Webinars/Google%20Student%20Ambassador%20Events/My%202027%20Make%20It%20Happen%20Night%20Certificate%20-%20Google%20GSA%20-%20Chinthala%20Navya.jpg) | `JPG` | 92.8 |
+
+</details>
+
+<details>
+<summary><strong>Gaddam Lakshmi</strong> — 5 files (5.7%) · 3762.7 KB</summary>
 
 **Highlight:** Strong faculty development profile — **2 ATAL FDPs** (AI Biotechnology, AI & Robotics), Generative AI FDP, IQAC FDP webinar, and IEM-UEM Cyber Security 101. · [Open Folder](By%20Individual/Gaddam%20Lakshmi)  
 **Breakdown:** **FDPs:** 4 · **Online Courses:** 1
@@ -254,7 +242,20 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Anusha Dadi</strong> — 2 files (2.4%) · 212.2 KB</summary>
+<summary><strong>Ajay Katherla</strong> — 2 files (2.3%) · 118.7 KB</summary>
+
+**Highlight:** Participated in **2 hackathons** — **AI BuildFest 2026** (Team 7) and **VJ Hackathon 2026** (Abstract Review, Team Seven, VNR VJIET). · [Open Folder](By%20Individual/Ajay%20Katherla)  
+**Breakdown:** **Hackathons:** 2
+
+| # | Category | Record | Type | Size (KB) |
+| :-: | :--- | :--- | :---: | :---: |
+| 1 | Hackathons | [AI BuildFest 2026 Certificate - Ajay Katherla.jpeg](By%20categories/01_Hackathons/General%20Hackathons/AI%20BuildFest%202026%20Certificate%20-%20Ajay%20Katherla.jpeg) | `JPEG` | 36.7 |
+| 2 | Hackathons | [VJ Hackathon 2026 Certificate - Ajay Katherla.jpg](By%20categories/01_Hackathons/General%20Hackathons/VJ%20Hackathon%202026%20Certificate%20-%20Ajay%20Katherla.jpg) | `JPG` | 82 |
+
+</details>
+
+<details>
+<summary><strong>Anusha Dadi</strong> — 2 files (2.3%) · 212.2 KB</summary>
 
 **Highlight:** Participated in **2 hackathons** — CodeNova India 2026 (WeCodeCoders) and AI BuildFest 2026 (Frontend Arena, Team 7). · [Open Folder](By%20Individual/Anusha%20Dadi)  
 **Breakdown:** **Hackathons:** 2
@@ -267,7 +268,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Adulla Abhishek</strong> — 1 file (1.2%) · 87.4 KB</summary>
+<summary><strong>Adulla Abhishek</strong> — 1 file (1.1%) · 87.4 KB</summary>
 
 **Highlight:** Participated in **AI BuildFest 2026**. · [Open Folder](By%20Individual/Adulla%20Abhishek)  
 **Breakdown:** **Hackathons:** 1
@@ -279,19 +280,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Ajay Katherla</strong> — 1 file (1.2%) · 36.7 KB</summary>
-
-**Highlight:** Participated in **AI BuildFest 2026** (Frontend Arena, Team 7). · [Open Folder](By%20Individual/Ajay%20Katherla)  
-**Breakdown:** **Hackathons:** 1
-
-| # | Category | Record | Type | Size (KB) |
-| :-: | :--- | :--- | :---: | :---: |
-| 1 | Hackathons | [AI BuildFest 2026 Certificate - Ajay Katherla.jpeg](By%20categories/01_Hackathons/General%20Hackathons/AI%20BuildFest%202026%20Certificate%20-%20Ajay%20Katherla.jpeg) | `JPEG` | 36.7 |
-
-</details>
-
-<details>
-<summary><strong>Ashok Kasarapu</strong> — 1 file (1.2%) · 161.5 KB</summary>
+<summary><strong>Ashok Kasarapu</strong> — 1 file (1.1%) · 161.5 KB</summary>
 
 **Highlight:** Completed **MSME National Workshop**. · [Open Folder](By%20Individual/Ashok%20Kasarapu)  
 **Breakdown:** **Workshops & Webinars:** 1
@@ -303,19 +292,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Chinthala Navya</strong> — 1 file (1.2%) · 86.2 KB</summary>
-
-**Highlight:** Completed **Python Developer** course (Sololearn). · [Open Folder](By%20Individual/Chinthala%20Navya)  
-**Breakdown:** **Online Courses:** 1
-
-| # | Category | Record | Type | Size (KB) |
-| :-: | :--- | :--- | :---: | :---: |
-| 1 | Online Courses | [Python Developer Certificate - Chinthala Navya.jpg](By%20categories/02_Online_Courses/Sololearn/Python%20Developer%20Certificate%20-%20Chinthala%20Navya.jpg) | `JPG` | 86.2 |
-
-</details>
-
-<details>
-<summary><strong>Gattu Kiran Kumar</strong> — 1 file (1.2%) · 42.2 KB</summary>
+<summary><strong>Gattu Kiran Kumar</strong> — 1 file (1.1%) · 42.2 KB</summary>
 
 **Highlight:** Completed **GenAI Tools Workshop** (InfraOne). · [Open Folder](By%20Individual/Gattu%20Kiran%20Kumar)  
 **Breakdown:** **Workshops & Webinars:** 1
@@ -327,7 +304,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Manaswini Deekonda</strong> — 1 file (1.2%) · 193.9 KB</summary>
+<summary><strong>Manaswini Deekonda</strong> — 1 file (1.1%) · 193.9 KB</summary>
 
 **Highlight:** Received **Data Analytics Winter Internship** offer (YuvaIntern). · [Open Folder](By%20Individual/Manaswini%20Deekonda)  
 **Breakdown:** **Internships:** 1
@@ -339,7 +316,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Poodari Lavanya</strong> — 1 file (1.2%) · 246.1 KB</summary>
+<summary><strong>Poodari Lavanya</strong> — 1 file (1.1%) · 246.1 KB</summary>
 
 **Highlight:** Participated in **The Human Behind the Teacher** (IQAC FDP). · [Open Folder](By%20Individual/Poodari%20Lavanya)  
 **Breakdown:** **FDPs:** 1
@@ -351,7 +328,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Sunaina Sadaf</strong> — 1 file (1.2%) · 50.9 KB</summary>
+<summary><strong>Sunaina Sadaf</strong> — 1 file (1.1%) · 50.9 KB</summary>
 
 **Highlight:** Completed **Advanced Data Structures** course (IEM-UEM). · [Open Folder](By%20Individual/Sunaina%20Sadaf)  
 **Breakdown:** **Online Courses:** 1
@@ -363,7 +340,7 @@ xychart-beta
 </details>
 
 <details>
-<summary><strong>Syed Khaja Pasha</strong> — 1 file (1.2%) · 1429.8 KB</summary>
+<summary><strong>Syed Khaja Pasha</strong> — 1 file (1.1%) · 1429.8 KB</summary>
 
 **Highlight:** Completed **Generative AI FDP** (individual record; also leads TCET Outreach Team records above). · [Open Folder](By%20Individual/Syed%20Khaja%20Pasha)  
 **Breakdown:** **FDPs:** 1
@@ -380,15 +357,15 @@ xychart-beta
 
 ## 🗂 File Type Distribution
 
-| Format | Count | Share (%) | Total Size (KB) | Typical Content |
-| :--- | :---: | :---: | :---: | :--- |
-| `PDF` | 25 | 30.5% | 27751.3 | Offer letters, Adobe/HP LIFE courses, reports, approvals |
-| `PNG` | 21 | 25.6% | 21505.9 | Hackathon, FDP & IndiaDigital certificates |
-| `JPEG` | 20 | 24.4% | 1925.4 | Event photos, workshop & online course certificates |
-| `JPG` | 13 | 15.9% | 1467.1 | Internship letters, news clippings, leadership certificates |
-| `DOCX` | 2 | 2.4% | 13204.1 | Detailed outreach activity reports |
-| `MP4` | 1 | 1.2% | 15534.5 | ZPHS Pothkapalle outreach session video |
-| **TOTAL** | **82** | **100.0%** | **81388.3** | |
+| Format | Count | Share (%) | Total Size (KB) |
+| :--- | :---: | :---: | :---: |
+| `PDF` | 25 | 28.4% | 27751.3 |
+| `PNG` | 21 | 23.9% | 21505.9 |
+| `JPEG` | 20 | 22.7% | 1925.4 |
+| `JPG` | 19 | 21.6% | 2150 |
+| `DOCX` | 2 | 2.3% | 13204.1 |
+| `MP4` | 1 | 1.1% | 15534.5 |
+| **TOTAL** | **88** | **100.0%** | **82071.2** |
 
 ---
 
@@ -398,54 +375,8 @@ xychart-beta
 
 | Program | Date | Host / Venue | Lead / Representative | Impact |
 | :--- | :---: | :--- | :--- | :--- |
-| **IIC DICE Activity-1** | 06-11-2026 | ZPHS Pothkapalle | Syed Khaja Pasha, Asst. Prof., TCET | **68 participants** (61 students, 7 teachers) trained in *Developing Entrepreneurial Skills* |
+| **IIC DICE Activity-1** | 06-11-2026 | ZPHS Pothkapalle | Syed Khaja Pasha, Asst. Prof., TCET | **68 participants** (61 students: 24M/37F, 7 teachers: 6M/1F) — *1 activity (7 proof files)* |
 | **Yuva Sangam Phase VII (EBSB)** | Oct 2026 | IIT Guwahati / UoH | Saniya MD | Shortlisted among **1.30+ lakh applicants**; featured in *Prajakranthi* & *Mana Telangana* |
-
-**ZPHS Pothkapalle Attendance Breakdown**
-
-| Group | Male | Female | Total |
-| :--- | :---: | :---: | :---: |
-| Students | 24 | 37 | 61 |
-| Teachers | 6 | 1 | 7 |
-| **TOTAL** | **30** | **38** | **68** |
-
----
-
-<a id="repository-structure"></a>
-
-## 🏗 Repository Structure
-
-```text
-Q3/
-├── README.md                                  # Executive report, contributor profiles & full catalog
-├── By categories/                             # 82 files + synced Excel report
-│   ├── Q3_Complete_Report.xlsx
-│   ├── 01_Hackathons/                         # 18 files
-│   ├── 02_Online_Courses/                     # 29 files
-│   ├── 03_FDPs/                               # 6 files
-│   ├── 04_Workshops_and_Webinars/             # 2 files
-│   ├── 05_Internships/                        # 7 files
-│   ├── 06_Campus_Ambassador_and_Leadership/   # 5 files
-│   ├── 07_Competitions_and_Open_Source/       # 5 files
-│   ├── 08_Outreach_Programs/                  # 10 files
-└── By Individual/                             # 82 files across 16 folders
-    ├── Adulla Abhishek/                       # 1 file
-    ├── Ajay Katherla/                         # 1 file
-    ├── Anusha Dadi/                           # 2 files
-    ├── Ashok Kasarapu/                        # 1 file
-    ├── Chinthala Navya/                       # 1 file
-    ├── Common Documents/                      # 7 files
-    ├── Dunga Anusha/                          # 8 files
-    ├── Gaddam Lakshmi/                        # 5 files
-    ├── Gattu Kiran Kumar/                     # 1 file
-    ├── Manaswini Deekonda/                    # 1 file
-    ├── Namani Shivani/                        # 8 files
-    ├── Poodari Lavanya/                       # 1 file
-    ├── Sai Charan Bhuthkuri/                  # 26 files
-    ├── Saniya MD/                             # 17 files
-    ├── Sunaina Sadaf/                         # 1 file
-    ├── Syed Khaja Pasha/                      # 1 file
-```
 
 ---
 
@@ -453,10 +384,8 @@ Q3/
 
 ## 🧾 Complete File Catalog by Category
 
-> Expand any category below to view and open every individual certificate, letter, report, or media file.
-
 <details>
-<summary><strong>Hackathons</strong> — 18 files (16169.8 KB) · <code>01_Hackathons</code></summary>
+<summary><strong>Hackathons</strong> — 19 files (16251.8 KB) · <code>01_Hackathons</code></summary>
 
 | # | Subfolder | Participant / Owner | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :--- | :---: | :---: |
@@ -473,11 +402,12 @@ Q3/
 | 11 | General Hackathons | Sai Charan Bhuthkuri | [Megathon 2026 Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/Megathon%202026%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 1385 |
 | 12 | General Hackathons | Sai Charan Bhuthkuri | [Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/Odoo%20X%20LDCE%20Ahmedabad%20Hackathon%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 1417.7 |
 | 13 | General Hackathons | Sai Charan Bhuthkuri | [Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/Open%20Source%20Sprint%20Hackathon%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 1504.4 |
-| 14 | General Hackathons | Sai Charan Bhuthkuri | [VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/VJ%20Hackathon%202026%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 2290.5 |
-| 15 | WeCodeCoders | Sai Charan Bhuthkuri | [CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/CodeAxis%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
-| 16 | WeCodeCoders | Anusha Dadi | [CodeNova India 2026 Certificate - Anusha Dadi.png](By%20categories/01_Hackathons/WeCodeCoders/CodeNova%20India%202026%20Certificate%20-%20Anusha%20Dadi.png) | `PNG` | 123.8 |
-| 17 | WeCodeCoders | Sai Charan Bhuthkuri | [CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/CodeVerse%20India%202026%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
-| 18 | WeCodeCoders | Sai Charan Bhuthkuri | [WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/WCC%20Forge%2048%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
+| 14 | General Hackathons | Ajay Katherla | [VJ Hackathon 2026 Certificate - Ajay Katherla.jpg](By%20categories/01_Hackathons/General%20Hackathons/VJ%20Hackathon%202026%20Certificate%20-%20Ajay%20Katherla.jpg) | `JPG` | 82 |
+| 15 | General Hackathons | Sai Charan Bhuthkuri | [VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png](By%20categories/01_Hackathons/General%20Hackathons/VJ%20Hackathon%202026%20Certificate%20-%20Bhuthkuri%20Sai%20Charan.png) | `PNG` | 2290.5 |
+| 16 | WeCodeCoders | Sai Charan Bhuthkuri | [CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/CodeAxis%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
+| 17 | WeCodeCoders | Anusha Dadi | [CodeNova India 2026 Certificate - Anusha Dadi.png](By%20categories/01_Hackathons/WeCodeCoders/CodeNova%20India%202026%20Certificate%20-%20Anusha%20Dadi.png) | `PNG` | 123.8 |
+| 18 | WeCodeCoders | Sai Charan Bhuthkuri | [CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/CodeVerse%20India%202026%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
+| 19 | WeCodeCoders | Sai Charan Bhuthkuri | [WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf](By%20categories/01_Hackathons/WeCodeCoders/WCC%20Forge%2048%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
 
 </details>
 
@@ -533,40 +463,45 @@ Q3/
 </details>
 
 <details>
-<summary><strong>Workshops & Webinars</strong> — 2 files (203.7 KB) · <code>04_Workshops_and_Webinars</code></summary>
+<summary><strong>Workshops & Webinars</strong> — 3 files (296.5 KB) · <code>04_Workshops_and_Webinars</code></summary>
 
 | # | Subfolder | Participant / Owner | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :--- | :---: | :---: |
 | 1 | GenAI Tools Workshop (InfraOne) | Gattu Kiran Kumar | [GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg](By%20categories/04_Workshops_and_Webinars/GenAI%20Tools%20Workshop%20%28InfraOne%29/GenAI%20Tools%20Workshop%20Certificate%20-%20Gattu%20Kiran%20Kumar.jpeg) | `JPEG` | 42.2 |
-| 2 | MSME National Workshop | Ashok Kasarapu | [MSME National Workshop Certificate - Ashok Kasarapu.jpeg](By%20categories/04_Workshops_and_Webinars/MSME%20National%20Workshop/MSME%20National%20Workshop%20Certificate%20-%20Ashok%20Kasarapu.jpeg) | `JPEG` | 161.5 |
+| 2 | Google Student Ambassador Events | Chinthala Navya | [My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg](By%20categories/04_Workshops_and_Webinars/Google%20Student%20Ambassador%20Events/My%202027%20Make%20It%20Happen%20Night%20Certificate%20-%20Google%20GSA%20-%20Chinthala%20Navya.jpg) | `JPG` | 92.8 |
+| 3 | MSME National Workshop | Ashok Kasarapu | [MSME National Workshop Certificate - Ashok Kasarapu.jpeg](By%20categories/04_Workshops_and_Webinars/MSME%20National%20Workshop/MSME%20National%20Workshop%20Certificate%20-%20Ashok%20Kasarapu.jpeg) | `JPEG` | 161.5 |
 
 </details>
 
 <details>
-<summary><strong>Internships</strong> — 7 files (1048.9 KB) · <code>05_Internships</code></summary>
+<summary><strong>Internships</strong> — 9 files (1370.5 KB) · <code>05_Internships</code></summary>
 
 | # | Subfolder | Participant / Owner | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :--- | :---: | :---: |
 | 1 | ElevanceSkills | Dunga Anusha | [Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf](By%20categories/05_Internships/ElevanceSkills/Internship%20Offer%20Letter%20-%20Tableau%20Intern%20-%20ElevanceSkills%20-%20Dunga%20Anusha.pdf) | `PDF` | 173.5 |
-| 2 | YuvaIntern / Certificates & Success Story | Namani Shivani | [Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/Certificate%20of%20Experience%20-%20Junior%20Python%20Developer%20Internship%20-%20YuvaIntern%20-%20Namani%20Shivani.jpg) | `JPG` | 85.7 |
-| 3 | YuvaIntern / Certificates & Success Story | Namani Shivani | [YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/YuvaIntern%20Junior%20Python%20Developer%20Certificate%20-%20Namani%20Shivani.jpeg) | `JPEG` | 150.1 |
-| 4 | YuvaIntern / Offer Letters | Manaswini Deekonda | [Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Data%20Analytics%20Winter%20Internship%20-%20YuvaIntern%20-%20Manaswini%20Deekonda.pdf) | `PDF` | 193.9 |
-| 5 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Machine%20Learning%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 152.3 |
-| 6 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 157 |
-| 7 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Web%20Development%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 136.4 |
+| 2 | SAM AI Technologies | Chinthala Navya | [Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg](By%20categories/05_Internships/SAM%20AI%20Technologies/Internship%20Offer%20Letter%20-%20Artificial%20Intelligence%20Intern%20-%20SAM%20AI%20Technologies%20-%20Chinthala%20Navya.jpg) | `JPG` | 179 |
+| 3 | YuvaIntern / Certificates & Success Story | Namani Shivani | [Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/Certificate%20of%20Experience%20-%20Junior%20Python%20Developer%20Internship%20-%20YuvaIntern%20-%20Namani%20Shivani.jpg) | `JPG` | 85.7 |
+| 4 | YuvaIntern / Certificates & Success Story | Namani Shivani | [YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg](By%20categories/05_Internships/YuvaIntern/Certificates%20%26%20Success%20Story/YuvaIntern%20Junior%20Python%20Developer%20Certificate%20-%20Namani%20Shivani.jpeg) | `JPEG` | 150.1 |
+| 5 | YuvaIntern / Offer Letters | Manaswini Deekonda | [Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Data%20Analytics%20Winter%20Internship%20-%20YuvaIntern%20-%20Manaswini%20Deekonda.pdf) | `PDF` | 193.9 |
+| 6 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Machine%20Learning%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 152.3 |
+| 7 | YuvaIntern / Offer Letters | Chinthala Navya | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Chinthala%20Navya.jpg) | `JPG` | 142.6 |
+| 8 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Python%20Programming%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 157 |
+| 9 | YuvaIntern / Offer Letters | Saniya MD | [Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg](By%20categories/05_Internships/YuvaIntern/Offer%20Letters/Internship%20Offer%20Letter%20-%20Web%20Development%20Winter%20Internship%20-%20YuvaIntern%20-%20Saniya%20MD.jpg) | `JPG` | 136.4 |
 
 </details>
 
 <details>
-<summary><strong>Campus Ambassador & Leadership</strong> — 5 files (701.1 KB) · <code>06_Campus_Ambassador_and_Leadership</code></summary>
+<summary><strong>Campus Ambassador & Leadership</strong> — 7 files (887.6 KB) · <code>06_Campus_Ambassador_and_Leadership</code></summary>
 
 | # | Subfolder | Participant / Owner | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :--- | :---: | :---: |
-| 1 | GeeksforGeeks Campus Mantri | Namani Shivani | [Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks%20Campus%20Mantri/Completion%20Certificate%20-%20Campus%20Mantri%20Program%20-%20GeeksforGeeks%20-%20Namani%20Shivani.jpg) | `JPG` | 99.1 |
-| 2 | GeeksforGeeks Campus Mantri | Namani Shivani | [Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks%20Campus%20Mantri/Letter%20of%20Recommendation%20-%20Campus%20Mantri%20Program%20-%20GeeksforGeeks%20-%20Namani%20Shivani.jpg) | `JPG` | 120.3 |
-| 3 | Google Gemini Student Ambassador | Namani Shivani | [Google Gemini Student Ambassador - Namani Shivani.jpeg](By%20categories/06_Campus_Ambassador_and_Leadership/Google%20Gemini%20Student%20Ambassador/Google%20Gemini%20Student%20Ambassador%20-%20Namani%20Shivani.jpeg) | `JPEG` | 259 |
-| 4 | IIT Roorkee - Cognizance 2027 | Saniya MD | [Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/IIT%20Roorkee%20-%20Cognizance%202027/Offer%20Letter%20-%20Campus%20Ambassador%20for%20Cognizance%202027%20-%20IIT%20Roorkee%20-%20Saniya%20MD.jpg) | `JPG` | 187.9 |
-| 5 | MyGov Campus Ambassador | Saniya MD | [Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf](By%20categories/06_Campus_Ambassador_and_Leadership/MyGov%20Campus%20Ambassador/Offer%20Letter%20-%20MyGov%20Campus%20Ambassador%20-%20Saniya%20MD.pdf) | `PDF` | 34.8 |
+| 1 | CampusCrew Ambassador | Chinthala Navya | [CampusCrew Ambassador Card - Chinthala Navya.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/CampusCrew%20Ambassador/CampusCrew%20Ambassador%20Card%20-%20Chinthala%20Navya.jpg) | `JPG` | 117.1 |
+| 2 | CampusCrew Ambassador | Chinthala Navya | [CampusCrew Certificate of Excellence - Chinthala Navya.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/CampusCrew%20Ambassador/CampusCrew%20Certificate%20of%20Excellence%20-%20Chinthala%20Navya.jpg) | `JPG` | 69.4 |
+| 3 | GeeksforGeeks Campus Mantri | Namani Shivani | [Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks%20Campus%20Mantri/Completion%20Certificate%20-%20Campus%20Mantri%20Program%20-%20GeeksforGeeks%20-%20Namani%20Shivani.jpg) | `JPG` | 99.1 |
+| 4 | GeeksforGeeks Campus Mantri | Namani Shivani | [Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks%20Campus%20Mantri/Letter%20of%20Recommendation%20-%20Campus%20Mantri%20Program%20-%20GeeksforGeeks%20-%20Namani%20Shivani.jpg) | `JPG` | 120.3 |
+| 5 | Google Gemini Student Ambassador | Namani Shivani | [Google Gemini Student Ambassador - Namani Shivani.jpeg](By%20categories/06_Campus_Ambassador_and_Leadership/Google%20Gemini%20Student%20Ambassador/Google%20Gemini%20Student%20Ambassador%20-%20Namani%20Shivani.jpeg) | `JPEG` | 259 |
+| 6 | IIT Roorkee - Cognizance 2027 | Saniya MD | [Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg](By%20categories/06_Campus_Ambassador_and_Leadership/IIT%20Roorkee%20-%20Cognizance%202027/Offer%20Letter%20-%20Campus%20Ambassador%20for%20Cognizance%202027%20-%20IIT%20Roorkee%20-%20Saniya%20MD.jpg) | `JPG` | 187.9 |
+| 7 | MyGov Campus Ambassador | Saniya MD | [Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf](By%20categories/06_Campus_Ambassador_and_Leadership/MyGov%20Campus%20Ambassador/Offer%20Letter%20-%20MyGov%20Campus%20Ambassador%20-%20Saniya%20MD.pdf) | `PDF` | 34.8 |
 
 </details>
 
@@ -607,18 +542,10 @@ Q3/
 
 ## 🛠 Changelog & Maintenance Notes
 
+### December 28, 2026
+- **Added 5 records for Chinthala Navya (`1 → 6`):** YuvaIntern Python Programming Winter Internship offer, SAM AI Technologies AI Intern offer, Google GSA *My 2027: Make It Happen Night* certificate, CampusCrew Ambassador Card (UID: 112 268), and CampusCrew Certificate of Excellence.
+- **Added 1 record for Ajay Katherla (`1 → 2`):** VJ Hackathon 2026 (Abstract Review, Team Seven, VNR VJIET).
+- **Synced all reports** (`README.md`, `Q3_Complete_Report.xlsx`, `Q3_Individual_Report.docx`) to **88 records**.
+
 ### December 27, 2026
-- **Restored 1 missing file** in `By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/`:
-  - *Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf* (208.9 KB).
-- **Added 10 new records** to both `By categories/` and `By Individual/` (and removed loose originals + 1 duplicate NVIDIA email screenshot from root):
-  - **Saniya MD (5):** NVIDIA 6G Developer Program Approval, MyGov Campus Ambassador Offer Letter, Hackday Dec (TrishulX), Hacknowa Global Hackathon 2026, Think Tank: The Deal Room (IIM Rohtak).
-  - **Namani Shivani (3):** Google Gemini Student Ambassador (GID: 16727), CRUD Operations in MongoDB, Unstop Quizverse 2026.
-  - **Ajay Katherla (1):** AI BuildFest 2026 *(new individual folder)*.
-  - **Anusha Dadi (1):** AI BuildFest 2026.
-- **Synced Excel Workbook:** Rebuilt `Summary` and `All Files` sheets in [Q3_Complete_Report.xlsx](By%20categories/Q3_Complete_Report.xlsx) with live `COUNTIF`/`SUMIF`/`SUM` formulas and auto-filter `A1:I83`.
-
-> [!TIP]
-> **Windows `MAX_PATH` Guidance:** One Adobe certificate path is **267 characters** long (exceeding Windows' default 260-character limit). Enable Windows long paths or place this repository at a shorter root (e.g., `C:\Q3\`) before re-zipping or extracting.
-
-> [!NOTE]
-> **Naming Preservation:** Legacy spelling variations (`Potkapalli` / `Pothkapally` / `Pothkapalle` / `Pathkapalle`, `Sai Charan` / `CHRAN`, `Gaddam Lakshmi` / `Laxmi Gaddam`) are preserved to keep traceability with the original issued documents and Excel baseline.
+- Restored missing Adobe certificate (267-char `MAX_PATH` issue), added 10 new records (Saniya MD +5, Namani Shivani +3, Ajay Katherla +1, Anusha Dadi +1), fixed all README anchor & parenthesis links.
