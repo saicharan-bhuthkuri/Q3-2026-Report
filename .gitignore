@@ -1,0 +1,5 @@
+# Large RiddleNote CRDT database (exceeds GitHub 100 MB limit — keep local/OneDrive backup)
+DB/*.rdb
+DB/*.rdb-*
+*.rdb
+*.zip
