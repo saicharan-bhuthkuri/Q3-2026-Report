@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q3 2026 Report — TCET Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+html,body{margin:0;padding:0!important;background:transparent;height:100%}
+#app{
+  color-scheme:light dark;
+  --ui-background:light-dark(#f6f7fb,#0a0b0f);
+  --ui-foreground:light-dark(#11131a,#f4f5f8);
+  --ui-muted:light-dark(#eef0f6,#1d1f28);
+  --ui-muted-foreground:light-dark(#5e6373,#9499ab);
+  --ui-border:light-dark(#e2e5ef,#232633);
+  --rn-surface-elevated:light-dark(#ffffff,#13151d);
+  --rn-surface-sunken:light-dark(#f1f3f9,#090a0e);
+  --rn-accent:light-dark(#2563eb,#60a5fa);
+  --rn-gray:light-dark(#71717a,#a1a1aa);
+  --rn-red:light-dark(#dc2626,#f87171);
+  --rn-green:light-dark(#16a34a,#4ade80);
+  --rn-blue:light-dark(#2563eb,#60a5fa);
+  --rn-yellow:light-dark(#ca8a04,#facc15);
+  --rn-orange:light-dark(#ea580c,#fb923c);
+  --rn-teal:light-dark(#0d9488,#2dd4bf);
+  --rn-cyan:light-dark(#0284c7,#38bdf8);
+  --rn-purple:light-dark(#7c3aed,#a78bfa);
+  --rn-pink:light-dark(#db2777,#f472b6);
+  --rn-indigo:light-dark(#4f46e5,#818cf8);
+  --cell:color-mix(in srgb,var(--ui-foreground) 4.5%,transparent);
+  --cell-2:color-mix(in srgb,var(--ui-foreground) 8.5%,transparent);
+  --glass:color-mix(in srgb,var(--rn-surface-elevated) 78%,transparent);
+  --edge:color-mix(in srgb,var(--ui-foreground) 8.5%,transparent);
+  --edge-hi:color-mix(in srgb,var(--ui-foreground) 19%,transparent);
+  --sheen:light-dark(inset 0 1px 0 rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.065));
+  --card-sh:light-dark(0 1px 2px rgba(15,23,42,.04),0 4px 16px -8px rgba(0,0,0,.5));
+  --card-sh-hi:light-dark(0 14px 32px -14px rgba(15,23,42,.18),0 16px 36px -14px rgba(0,0,0,.7));
+  position:relative;
+  height:100vh;
+  min-height:560px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  color:var(--ui-foreground);
+  background:
+    radial-gradient(85% 48% at 0% 0%,color-mix(in srgb,var(--rn-purple) 18%,transparent),transparent 65%),
+    radial-gradient(75% 45% at 100% 4%,color-mix(in srgb,var(--rn-accent) 18%,transparent),transparent 65%),
+    radial-gradient(55% 40% at 50% 100%,color-mix(in srgb,var(--rn-teal) 9%,transparent),transparent 70%),
+    var(--ui-background);
+  font:13px/1.45 'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+#app.light{color-scheme:light}
+#app.dark{color-scheme:dark}
+#app *{box-sizing:border-box}
+#app a{color:var(--rn-accent);text-decoration:none}
+#app a:hover{text-decoration:underline}
+#app button,#app input,#app select{
+  font:inherit;color:inherit;
+  background:var(--glass);
+  border:1px solid var(--edge);
+  border-radius:13px;
+  padding:8px 13px;margin:0;
+  transition:transform .14s,background .18s,border-color .18s,box-shadow .18s;
+}
+#app button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#app button:hover,#app select:hover{border-color:var(--edge-hi);background:color-mix(in srgb,var(--rn-surface-elevated) 92%,transparent)}
+#app button:active{transform:scale(.95)}
+#app input:focus,#app select:focus{outline:none;border-color:var(--rn-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--rn-accent) 18%,transparent)}
+#app :focus-visible{outline:2px solid var(--rn-accent);outline-offset:1px}
+#app button.on{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ui-foreground) 35%,transparent)}
+#app button.on:hover{opacity:.92}
+#app button.sm{padding:5px 10px;border-radius:10px;font-size:11.5px;font-weight:600}
+#app .hide{display:none!important}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--ui-muted-foreground);font-size:11.5px}
+.b{font-weight:700}
+
+/* Header */
+#app header{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 18px 10px;
+  width:100%;max-width:1280px;margin:0 auto;
+  flex-shrink:0;
+}
+.title-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.title-ico{
+  width:42px;height:42px;border-radius:14px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--rn-accent) 22%,transparent),color-mix(in srgb,var(--rn-purple) 18%,transparent));
+  border:1px solid color-mix(in srgb,var(--rn-accent) 28%,var(--edge));
+  color:var(--rn-accent);
+  box-shadow:var(--sheen);
+}
+.title-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#title{min-width:0;font-size:22px;font-weight:800;letter-spacing:-.75px;line-height:1.1}
+#title .mut{display:block;font-size:12px;font-weight:400;letter-spacing:0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{height:38px;padding:0 13px!important;border-radius:13px!important;font-size:12px!important;font-weight:600!important;box-shadow:var(--sheen)}
+.hbtn.ico{width:38px;padding:0!important}
+
+/* Main Scrollable Area */
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:0 14px}
+.pane{
+  isolation:isolate;width:100%;max-width:1280px;
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:4px 4px 110px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--edge-hi) transparent;
+  animation:up .28s cubic-bezier(.2,.8,.2,1);
+}
+.pane::-webkit-scrollbar{width:6px}
+.pane::-webkit-scrollbar-thumb{background:var(--edge-hi);border-radius:99px}
+
+/* Glass Cards */
+.card{
+  background:var(--glass);
+  border:1px solid var(--edge);
+  border-radius:22px;
+  padding:16px 18px;
+  margin-bottom:13px;
+  min-width:0;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--sheen),var(--card-sh);
+}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head b{font-size:15px;font-weight:800;letter-spacing:-.3px;display:block}
+
+/* Orb Rings */
+.orb{
+  border-radius:50%;
+  -webkit-mask:radial-gradient(farthest-side,#0000 71%,#000 72%);
+  mask:radial-gradient(farthest-side,#0000 71%,#000 72%);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.ringbox{
+  position:relative;width:172px;height:172px;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.ringbox .orb{position:absolute;inset:0;animation:spin .85s cubic-bezier(.2,.8,.2,1)}
+.ringbox::after{
+  content:"";position:absolute;inset:18px;border-radius:50%;
+  border:1px solid var(--edge);pointer-events:none;
+}
+.big{font:700 34px/1 'JetBrains Mono',monospace;letter-spacing:-1.5px}
+
+/* Pills & Strips */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;margin:0;
+  border-radius:99px;background:var(--cell);
+  font-size:11.5px;font-weight:600;border:1px solid var(--edge);
+  line-height:1.25;white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+.pill i{width:7px;height:7px;border-radius:50%;flex:none}
+.pill.click{cursor:pointer}
+.pill.click:hover{background:var(--cell-2);border-color:var(--edge-hi)}
+.pill.active{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent}
+.pill.active i{background:currentColor!important}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+
+.meta-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:7px;
+  font-size:10.5px;font-weight:700;letter-spacing:.01em;
+  white-space:nowrap;line-height:1.35;
+  background:var(--cell-2);color:var(--ui-muted-foreground);
+  border:1px solid var(--edge);
+}
+.meta-badge.gold{background:color-mix(in srgb,#f59e0b 16%,transparent);color:light-dark(#b45309,#fbbf24);border-color:color-mix(in srgb,#f59e0b 32%,transparent)}
+.meta-badge.silver{background:color-mix(in srgb,#94a3b8 18%,transparent);color:light-dark(#475569,#e2e8f0);border-color:color-mix(in srgb,#94a3b8 34%,transparent)}
+.meta-badge.bronze{background:color-mix(in srgb,#ea580c 14%,transparent);color:light-dark(#c2410c,#fdba74);border-color:color-mix(in srgb,#ea580c 30%,transparent)}
+.meta-badge.event{background:color-mix(in srgb,var(--rn-orange) 14%,transparent);color:var(--rn-orange);border-color:color-mix(in srgb,var(--rn-orange) 28%,transparent)}
+.meta-badge.accent{background:color-mix(in srgb,var(--rn-accent) 13%,transparent);color:var(--rn-accent);border-color:color-mix(in srgb,var(--rn-accent) 26%,transparent)}
+
+code{
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:6px;
+  background:var(--cell-2);
+  border:1px solid var(--edge);
+  color:var(--ui-foreground);
+  white-space:nowrap;
+}
+.strip{display:flex;height:7px;border-radius:99px;background:var(--cell);overflow:hidden;gap:2px}
+.strip i{display:block;height:100%;border-radius:99px;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.strip.thin{height:5px}
+
+/* Overview */
+.hero{
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  background:
+    radial-gradient(60% 120% at 10% 0%,color-mix(in srgb,var(--rn-purple) 14%,transparent),transparent 65%),
+    radial-gradient(50% 120% at 90% 100%,color-mix(in srgb,var(--rn-accent) 12%,transparent),transparent 65%),
+    var(--glass);
+}
+.hero-info{flex:1;min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:13px}
+.kpis .card{margin:0;padding:15px 16px;position:relative;overflow:hidden}
+.kpis .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--kc,var(--rn-accent));opacity:.7}
+.kpis .kv{display:block;font:700 25px/1.15 'JetBrains Mono',monospace;letter-spacing:-1px;margin:5px 0 3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:13px}
+.goal{font-size:12px;margin-top:10px}
+.goal-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.goal-top>span:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Podium */
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px;margin-bottom:13px}
+.pod{
+  position:relative;cursor:pointer;margin:0;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .18s;
+}
+.pod:hover{transform:translateY(-3px);border-color:var(--edge-hi);box-shadow:var(--sheen),var(--card-sh-hi)}
+.pod:hover .mini-orb .orb{transform:rotate(28deg) scale(1.04)}
+.pod-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pod .medal{font-size:24px;margin-left:auto;line-height:1}
+.mini-orb{
+  position:relative;width:52px;height:52px;flex:none;
+  display:grid;place-items:center;
+}
+.mini-orb .orb{position:absolute;inset:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+.mini-orb .orb-core{
+  position:relative;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--rn-surface-elevated);
+  border:1px solid var(--edge);
+  font:700 11.5px 'JetBrains Mono',monospace;
+  letter-spacing:-.4px;
+}
+.pod-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:11px;border-top:1px solid var(--edge);font-size:11px}
+.pod-stats b{display:block;font:700 15px 'JetBrains Mono',monospace;margin-top:2px}
+
+/* Charts */
+.box{position:relative;height:260px;margin-top:6px}
+.box.tall{height:300px}
+.box.xl{height:440px}
+.svg-fallback{width:100%;height:100%;overflow:auto}
+
+/* Flex / Toolbar */
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:13px;background:var(--cell);border:1px solid var(--edge)}
+#app .seg button{border:0;background:transparent;padding:5px 11px;border-radius:10px;font-size:12px;font-weight:600}
+#app .seg button.on{background:var(--ui-foreground);color:var(--ui-background);box-shadow:none}
+.filters{display:grid;grid-template-columns:1.6fr repeat(4,minmax(120px,1fr)) auto;gap:8px;align-items:center}
+#app .filters input,#app .filters select{width:100%;min-width:0;border-radius:12px;padding:8px 12px;font-size:12.5px}
+#app select option{background:var(--rn-surface-elevated);color:var(--ui-foreground)}
+
+/* Search Input Wrap */
+.swrap{position:relative;flex:1;min-width:200px;max-width:340px}
+.swrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--ui-muted-foreground);fill:none;stroke-width:2;pointer-events:none}
+.swrap input{width:100%;padding-left:34px!important;padding-right:28px!important}
+.swrap .sx{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;padding:0!important;border:0!important;border-radius:7px!important;
+  background:transparent!important;color:var(--ui-muted-foreground);font-size:14px;
+}
+.swrap .sx:hover{color:var(--ui-foreground);background:var(--cell-2)!important}
+
+/* Tables */
+.twrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{
+  text-align:left;padding:10px 11px;font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted-foreground);
+  border-bottom:1px solid var(--edge);white-space:nowrap;user-select:none;
+}
+th.sort{cursor:pointer}
+th.sort:hover{color:var(--ui-foreground)}
+th.sort::after{content:" ↕";opacity:.35;font-size:9px}
+th.asc::after{content:" ↑";opacity:1;color:var(--rn-accent)}
+th.desc::after{content:" ↓";opacity:1;color:var(--rn-accent)}
+td{padding:10px 11px;border-bottom:1px solid var(--edge);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--cell)}
+tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--cell)}
+.r{text-align:right!important}
+.c{text-align:center!important}
+.doc-t{font-weight:600;display:block;line-height:1.35}
+.doc-s{font-size:11px;color:var(--ui-muted-foreground);display:block;margin-top:2px;word-break:break-word}
+
+/* Badges */
+.tbadge{
+  display:inline-block;padding:2px 7px;border-radius:7px;min-width:44px;text-align:center;
+  font:700 10px 'JetBrains Mono',monospace;background:var(--cell-2);
+}
+.t-PDF{color:var(--rn-red);background:color-mix(in srgb,var(--rn-red) 14%,transparent)}
+.t-PNG{color:var(--rn-blue);background:color-mix(in srgb,var(--rn-blue) 14%,transparent)}
+.t-JPG{color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 14%,transparent)}
+.t-JPEG{color:var(--rn-teal);background:color-mix(in srgb,var(--rn-teal) 14%,transparent)}
+.t-DOCX{color:var(--rn-indigo);background:color-mix(in srgb,var(--rn-indigo) 14%,transparent)}
+.t-MP4{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent)}
+.wtag{
+  display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:5px;
+  color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent);
+}
+
+/* Accordion */
+.acc{border:1px solid var(--edge);border-radius:20px;background:var(--glass);margin-bottom:10px;overflow:hidden;backdrop-filter:blur(14px);box-shadow:var(--sheen)}
+#app .acc-h{width:100%;border:0;background:transparent;border-radius:0;padding:13px 16px;justify-content:space-between;text-align:left}
+#app .acc-h:hover{background:var(--cell)}
+.acc-b{display:none;border-top:1px solid var(--edge);padding:0 4px 4px}
+.acc.open .acc-b{display:block}
+.acc .chev{transition:transform .16s;display:inline-block;font-size:11px;color:var(--ui-muted-foreground)}
+.acc.open .chev{transform:rotate(90deg)}
+
+/* INDIVIDUALS TOOLBAR & CARDS (Major Upgrade) */
+.people-stats{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;
+}
+.pstat{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:12px;
+  background:var(--glass);border:1px solid var(--edge);
+  box-shadow:var(--sheen);font-size:12px;color:var(--ui-muted-foreground);
+}
+.pstat b{color:var(--ui-foreground);font-family:'JetBrains Mono',monospace}
+
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(295px,1fr));
+  gap:14px;
+}
+.pcard{
+  margin:0;cursor:pointer;
+  display:flex;flex-direction:column;gap:12px;
+  padding:18px;
+  border-radius:22px;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--paccent,var(--rn-accent)) 10%,transparent),transparent 58%),
+    var(--glass);
+  border:1px solid var(--edge);
+  box-shadow:var(--sheen),var(--card-sh);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;
+}
+.pcard::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2.5px;
+  background:linear-gradient(90deg,var(--paccent,var(--rn-accent)),transparent 78%);
+  opacity:.75;
+}
+.pcard:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--paccent,var(--rn-accent)) 42%,var(--edge-hi));
+  box-shadow:var(--sheen),0 18px 36px -16px color-mix(in srgb,var(--paccent,var(--rn-accent)) 28%,rgba(0,0,0,.5));
+}
+.pcard:hover .mini-orb .orb{transform:rotate(32deg) scale(1.05)}
+.pcard:hover .arrow-btn{background:var(--ui-foreground);color:var(--ui-background);transform:translateX(2px)}
+
+.pcard-top{display:flex;align-items:flex-start;gap:13px}
+.pcard-id{min-width:0;flex:1}
+.pcard-name{
+  font-size:15.5px;font-weight:800;letter-spacing:-.35px;line-height:1.2;
+  color:var(--ui-foreground);
+  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pcard-sub{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;
+}
+.pcard-role{
+  font-size:12.5px;color:var(--ui-muted-foreground);line-height:1.4;
+  min-height:18px;
+}
+.pcard-pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pcard-pills .pill{font-size:11px;padding:3px 9px}
+.pcard-more{font-size:11px;color:var(--ui-muted-foreground);font-weight:600;padding:0 3px}
+
+.pcard-mix{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.pcard-ft{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:11px;border-top:1px solid var(--edge);
+}
+.pcard-metrics{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.pcard-metrics .cnt{font:700 15px 'JetBrains Mono',monospace;letter-spacing:-.4px}
+.pcard-metrics .pct{font:600 11.5px 'JetBrains Mono',monospace;color:var(--ui-muted-foreground)}
+.pcard-right{display:flex;align-items:center;gap:8px;flex:none}
+.pcard-sz{font:600 11.5px 'JetBrains Mono',monospace;color:var(--ui-muted-foreground)}
+.arrow-btn{
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:var(--cell-2);color:var(--ui-foreground);font-size:13px;font-weight:700;
+  transition:transform .18s,background .18s,color .18s;
+}
+
+/* Compact List Mode for Individuals */
+.plist{display:flex;flex-direction:column;gap:8px}
+.plist-row{
+  display:grid;
+  grid-template-columns:minmax(220px,1.5fr) minmax(160px,1fr) minmax(120px,.8fr) auto;
+  gap:14px;align-items:center;
+  padding:12px 16px;border-radius:16px;cursor:pointer;margin:0;
+  background:var(--glass);border:1px solid var(--edge);
+  box-shadow:var(--sheen);
+  transition:transform .14s,border-color .14s,background .14s;
+}
+.plist-row:hover{border-color:var(--edge-hi);background:color-mix(in srgb,var(--rn-surface-elevated) 92%,transparent);transform:translateX(2px)}
+
+/* Heatmap — fits all 8 categories + Total cleanly without desktop clipping */
+.hm{table-layout:fixed;width:100%;min-width:660px}
+.hm th,.hm td{padding:5px 3px;text-align:center}
+.hm th.hmn,.hm td.hmn{width:23%;text-align:left;padding:6px 10px 6px 14px;font-weight:600}
+.hm th.hmt,.hm td.hmt{width:54px;padding-right:14px}
+.hm-cat-lbl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.1}
+.hm-cat-lbl i{width:7px;height:7px;border-radius:50%;display:block}
+.hm-sub{display:block;font-size:10.5px;font-weight:400;color:var(--ui-muted-foreground);margin-top:1px}
+.hmb{
+  display:inline-grid;place-items:center;width:100%;height:28px;
+  border-radius:8px;border:0;font:700 11px 'JetBrains Mono',monospace;padding:0!important;
+}
+.hmb.z{background:var(--cell)!important;color:var(--ui-muted-foreground);opacity:.38;font-weight:400;pointer-events:none}
+.audit-rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.audit-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 12px;border-radius:12px;
+  background:var(--cell);border:1px solid var(--edge);
+  font-size:12px;line-height:1.45;color:var(--ui-muted-foreground);
+}
+.audit-row b{color:var(--ui-foreground)}
+.top-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:5px;
+}
+.top-rank{
+  width:28px;flex:none;text-align:center;
+  font:700 11px 'JetBrains Mono',monospace;
+  padding:2px 0;border-radius:7px;
+  background:var(--cell-2);color:var(--ui-muted-foreground);
+}
+.top-rank.r1{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#b45309,#fbbf24)}
+.top-rank.r2{background:color-mix(in srgb,#94a3b8 20%,transparent);color:light-dark(#475569,#e2e8f0)}
+.top-rank.r3{background:color-mix(in srgb,#ea580c 16%,transparent);color:light-dark(#c2410c,#fdba74)}
+.top-name{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Floating / Side Dock */
+#dock{
+  z-index:5;position:absolute;bottom:12px;left:12px;right:12px;
+  margin:auto;max-width:440px;display:flex;gap:8px;align-items:center;
+}
+#tabs{
+  flex:1;display:flex;padding:6px;border-radius:24px;
+  background:var(--glass);border:1px solid var(--edge);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--sheen),0 14px 40px -12px #0007;
+}
+#app #tabs button{flex:1;border:0;background:none;padding:9px 0;border-radius:18px;font-size:13px;font-weight:600;box-shadow:none}
+#app #tabs button.on{background:var(--ui-foreground);color:var(--ui-background)}
+#tabs svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app #fab{
+  width:52px;height:52px;flex:none;border:0;border-radius:20px;padding:0;
+  color:#fff;font-size:19px;font-weight:700;
+  background:linear-gradient(135deg,var(--rn-accent),var(--rn-purple));
+  box-shadow:0 12px 30px -8px var(--rn-accent);
+}
+
+/* Sheet Drawer & Shade */
+#shade{position:absolute;inset:0;background:#0007;backdrop-filter:blur(5px);z-index:10}
+#sheet{
+  position:absolute;left:0;right:0;bottom:0;margin:auto;
+  max-width:680px;max-height:88%;
+  overflow-y:auto;overscroll-behavior:contain;
+  background:var(--rn-surface-elevated);
+  border:1px solid var(--edge);
+  border-radius:28px 28px 0 0;
+  padding:22px;
+  transform:translateY(106%);
+  transition:transform .38s cubic-bezier(.2,1.08,.3,1);
+  z-index:11;
+  box-shadow:0 -20px 60px -18px #0009;
+}
+#sheet.open{transform:none}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sheet-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.skpi{background:var(--cell);border:1px solid var(--edge);border-radius:14px;padding:10px;text-align:center}
+.skpi .k{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted-foreground);font-weight:700}
+.skpi .v{font:700 15px 'JetBrains Mono',monospace;margin-top:2px}
+.sheet-media{display:flex;justify-content:center;align-items:center;background:var(--rn-surface-sunken);border-radius:18px;padding:10px;border:1px solid var(--edge);min-height:240px}
+.sheet-media img,.sheet-media video{max-width:100%;max-height:60vh;border-radius:12px;display:block}
+.sitem{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 12px;border-radius:14px;background:var(--cell);
+  border:1px solid var(--edge);border-left:3px solid var(--ic,var(--rn-accent));
+  margin-bottom:7px;transition:background .12s,border-color .12s;
+}
+.sitem:hover{background:var(--cell-2);border-color:var(--edge-hi);border-left-color:var(--ic,var(--rn-accent))}
+
+/* Toast */
+#toast{
+  position:absolute;left:16px;right:16px;bottom:84px;max-width:360px;margin:auto;
+  display:flex;gap:10px;align-items:center;justify-content:center;
+  padding:10px 16px;border-radius:18px;
+  background:var(--ui-foreground);color:var(--ui-background);
+  font-weight:600;font-size:12.5px;
+  box-shadow:0 14px 40px -12px #0008;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:.26s;z-index:12;
+  pointer-events:none;
+}
+#toast.show{opacity:1;visibility:visible;transform:none}
+
+/* Responsive Breakpoints */
+@media(max-width:1100px){
+  .filters{grid-template-columns:1fr 1fr 1fr}
+  .plist-row{grid-template-columns:1.4fr 1fr auto}
+  .plist-row .pl-hide{display:none}
+}
+@media(max-width:600px){
+  .filters{grid-template-columns:1fr}
+  .hbtn .hlbl{display:none}
+  .ringbox{width:148px;height:148px}
+  .ringbox .big{font-size:28px}
+  .pgrid{grid-template-columns:1fr}
+  .plist-row{grid-template-columns:1fr auto}
+  .plist-row .pl-mid{display:none}
+  .sheet-kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:600px){
+  #app{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #app header{grid-column:2;grid-row:1;padding:18px 24px 10px}
+  main{grid-column:2;grid-row:2;padding:0 24px}
+  #dock{
+    position:static;grid-column:1;grid-row:1/3;flex-direction:column;
+    margin:0;padding:14px 10px;max-width:none;height:100%;
+    border-right:1px solid var(--edge);background:var(--glass);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  #tabs{flex:none;flex-direction:column;gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;width:100%}
+  #app #tabs button{flex:none;padding:12px 0;border-radius:15px}
+  #app #fab{width:100%;height:48px;margin-top:auto}
+  .pane{padding-bottom:32px}
+  #toast{bottom:22px;left:96px}
+  #sheet{top:0;left:auto;margin:0;width:min(540px,92vw);max-width:none;max-height:none;height:100%;border-radius:28px 0 0 28px;transform:translateX(106%)}
+}
+@media(min-width:1024px){
+  #app{grid-template-columns:218px minmax(0,1fr)}
+  #app #tabs button{justify-content:flex-start;gap:12px;padding:11px 14px}
+  #tabs [data-v=overview]::after{content:"Overview"}
+  #tabs [data-v=cats]::after{content:"Categories"}
+  #tabs [data-v=lead]::after{content:"Leaderboard"}
+  #tabs [data-v=files]::after{content:"File Catalog"}
+  #tabs [data-v=people]::after{content:"Individuals"}
+  #app #fab::after{content:"  Search";font-size:13px;font-weight:700}
+  #toast{left:238px}
+  .brand-dock{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;width:100%}
+}
+.brand-dock{display:none}
+.brand-sq{
+  width:36px;height:36px;border-radius:12px;flex:none;
+  display:grid;place-items:center;font:800 13px 'JetBrains Mono',monospace;
+  color:#fff;background:linear-gradient(135deg,var(--rn-accent),var(--rn-purple));
+  box-shadow:0 6px 18px -6px var(--rn-accent);
+}
+
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes spin{from{opacity:0;transform:rotate(-110deg) scale(.86)}}
+@media(prefers-reduced-motion:reduce){#app *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title-wrap">
+      <div class="title-ico" id="titleIco"></div>
+      <div id="title"></div>
+    </div>
+    <button class="hbtn" id="btnCsv" title="Export full CSV"><span>⬇</span><span class="hlbl">CSV</span></button>
+    <button class="hbtn ico" id="btnTheme" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <main>
+    <section class="pane" id="v-overview"></section>
+    <section class="pane hide" id="v-cats"></section>
+    <section class="pane hide" id="v-lead"></section>
+
+    <section class="pane hide" id="v-files">
+      <div class="card" style="padding:14px 16px">
+        <div class="filters">
+          <input id="fSearch" placeholder="Search title, file, owner... (/)" aria-label="Search files">
+          <select id="fCat" aria-label="Category"></select>
+          <select id="fSub" aria-label="Subfolder"></select>
+          <select id="fOwner" aria-label="Contributor"></select>
+          <select id="fType" aria-label="Format"></select>
+          <select id="fSort" aria-label="Sort order">
+            <option value="id-asc">S.No ↑</option>
+            <option value="size-desc">Size ↓</option>
+            <option value="size-asc">Size ↑</option>
+            <option value="title-asc">Title A–Z</option>
+            <option value="owner-asc">Owner A–Z</option>
+          </select>
+        </div>
+        <div class="flex" style="justify-content:space-between;margin-top:11px;padding-top:11px;border-top:1px solid var(--edge)">
+          <div class="flex" style="gap:6px">
+            <span id="fCount" class="mono mut" style="font-weight:700"></span>
+            <span id="fChips" class="pill-wrap"></span>
+          </div>
+          <div class="flex" style="gap:6px">
+            <div class="seg">
+              <button class="on" data-fview="grouped">Grouped</button>
+              <button data-fview="flat">Flat</button>
+            </div>
+            <button class="sm" id="btnExpCat">Expand</button>
+            <button class="sm" id="btnColCat">Collapse</button>
+            <button class="sm on" id="btnCsvFilt">⬇ CSV</button>
+          </div>
+        </div>
+      </div>
+      <div id="filesOut"></div>
+    </section>
+
+    <section class="pane hide" id="v-people">
+      <div class="people-stats" id="peopleStats"></div>
+      <div class="card" style="padding:13px 16px">
+        <div class="flex" style="justify-content:space-between;gap:10px">
+          <div class="swrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="pSearch" placeholder="Search contributor, role, or certificate..." aria-label="Search contributors">
+            <button class="sx hide" id="pClear" aria-label="Clear search">×</button>
+          </div>
+          <div class="flex" style="gap:8px">
+            <div class="seg">
+              <button class="on" data-pview="grid" title="Card grid">Cards</button>
+              <button data-pview="list" title="Compact list">List</button>
+            </div>
+            <select id="pSort" aria-label="Sort profiles">
+              <option value="count-desc">Most Records</option>
+              <option value="size-desc">Largest Size</option>
+              <option value="breadth-desc">Most Categories</option>
+              <option value="name-asc">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="pill-wrap" id="pCatBar" style="margin-top:11px;padding-top:11px;border-top:1px solid var(--edge)"></div>
+      </div>
+      <div id="peopleOut"></div>
+    </section>
+  </main>
+
+  <div id="dock">
+    <div class="brand-dock">
+      <span class="brand-sq">Q3</span>
+      <div style="min-width:0">
+        <div class="b" style="font-size:13.5px;line-height:1.1">TCET Report</div>
+        <div class="mut" style="font-size:10.5px">Q3 2026 · 92 files</div>
+      </div>
+    </div>
+    <nav id="tabs" aria-label="Primary views">
+      <button data-v="overview" aria-label="Overview" class="on"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+      <button data-v="cats" aria-label="Categories"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9h-9V3zM16 3.9A9 9 0 0120.1 8H16V3.9z"/></svg></button>
+      <button data-v="lead" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg></button>
+      <button data-v="files" aria-label="File Catalog"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></button>
+      <button data-v="people" aria-label="Individuals"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg></button>
+    </nav>
+    <button id="fab" aria-label="Quick search catalog">⌕</button>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="shade" class="hide"></div>
+  <div id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var RECORDS = [{"id": 1, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Agentic AI Hackathon Certificate - Saniya", "type": "JPEG", "sizeKB": 83.8, "fileName": "Agentic AI Hackathon Certificate - Saniya.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg"}, {"id": 2, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Adulla Abhishek", "title": "AI BuildFest 2026 Certificate - Adulla Abhishek", "type": "JPG", "sizeKB": 87.4, "fileName": "AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "indPath": "By Individual/Adulla Abhishek/Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg"}, {"id": 3, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Ajay Katherla", "title": "AI BuildFest 2026 Certificate - Ajay Katherla", "type": "JPEG", "sizeKB": 36.7, "fileName": "AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "indPath": "By Individual/Ajay Katherla/Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg"}, {"id": 4, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Anusha Dadi", "title": "AI BuildFest 2026 Certificate - Anusha Dadi", "type": "PNG", "sizeKB": 88.4, "fileName": "AI BuildFest 2026 Certificate - Anusha Dadi.png", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png", "indPath": "By Individual/Anusha Dadi/Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png"}, {"id": 5, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "ALGOTHON_26 - Algoxilla - BY SAICHARAN", "type": "PDF", "sizeKB": 2110.4, "fileName": "ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/General Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf"}, {"id": 6, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Hackday Dec Certificate - Saniya MD", "type": "JPEG", "sizeKB": 73.7, "fileName": "Hackday Dec Certificate - Saniya MD.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Hackday Dec Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Hackday Dec Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Hackday Dec Certificate - Saniya MD.jpeg"}, {"id": 7, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Hacknowa Global Hackathon 2026 Certificate - Saniya MD", "type": "JPEG", "sizeKB": 112.5, "fileName": "Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg"}, {"id": 8, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1462.3, "fileName": "HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 9, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "HacXLerate 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1991, "fileName": "HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 10, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 2003, "fileName": "IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 11, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Megathon 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1385, "fileName": "Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 12, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1417.7, "fileName": "Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 13, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1504.4, "fileName": "Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 14, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Ajay Katherla", "title": "VJ Hackathon 2026 Certificate - Ajay Katherla", "type": "JPG", "sizeKB": 82, "fileName": "VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "catPath": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "indPath": "By Individual/Ajay Katherla/Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg"}, {"id": 15, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 2290.5, "fileName": "VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 16, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "CodeAxis Round 2 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf"}, {"id": 17, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Anusha Dadi", "title": "CodeNova India 2026 Certificate - Anusha Dadi", "type": "PNG", "sizeKB": 123.8, "fileName": "CodeNova India 2026 Certificate - Anusha Dadi.png", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeNova India 2026 Certificate - Anusha Dadi.png", "indPath": "By Individual/Anusha Dadi/Hackathons/CodeNova India 2026 Certificate - Anusha Dadi.png", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeNova India 2026 Certificate - Anusha Dadi.png"}, {"id": 18, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "CodeVerse India 2026 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf"}, {"id": 19, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf"}, {"id": 20, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 21, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.9, "fileName": "Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": false, "href": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 22, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 23, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 24, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 25, "category": "Online Courses", "subfolder": "Ahrefs", "owner": "Sai Charan Bhuthkuri", "title": "Answer Engine Optimization (AEO) Course Certificate BY CHRAN", "type": "PNG", "sizeKB": 127.9, "fileName": "Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "catPath": "By categories/02_Online_Courses/Ahrefs/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "catExists": true, "href": "By categories/02_Online_Courses/Ahrefs/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png"}, {"id": 26, "category": "Online Courses", "subfolder": "Assessments & Other", "owner": "Dunga Anusha", "title": "Brillnex Technologies Certificate - Dunga Anusha", "type": "JPEG", "sizeKB": 146.5, "fileName": "Brillnex Technologies Certificate - Dunga Anusha.jpeg", "catPath": "By categories/02_Online_Courses/Assessments & Other/Brillnex Technologies Certificate - Dunga Anusha.jpeg", "indPath": "By Individual/Dunga Anusha/Certifications/Brillnex Technologies Certificate - Dunga Anusha.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/Assessments & Other/Brillnex Technologies Certificate - Dunga Anusha.jpeg"}, {"id": 27, "category": "Online Courses", "subfolder": "Elevance Skills Training", "owner": "Dunga Anusha", "title": "Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha", "type": "PDF", "sizeKB": 21081.1, "fileName": "Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Elevance Skills Training/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Elevance Skills Training/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf"}, {"id": 28, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Agile Project Management Certificate BY CHRAN", "type": "PDF", "sizeKB": 146.6, "fileName": "HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf"}, {"id": 29, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - AI for Business Professionals Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.1, "fileName": "HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf"}, {"id": 30, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Business Email Certificate BY CHRAN", "type": "PDF", "sizeKB": 139.1, "fileName": "HP LIFE - Business Email Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Business Email Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Business Email Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Business Email Certificate BY CHRAN.pdf"}, {"id": 31, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN", "type": "PDF", "sizeKB": 145.8, "fileName": "HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf"}, {"id": 32, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN", "type": "PDF", "sizeKB": 149.7, "fileName": "HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf"}, {"id": 33, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Data Storytelling Basics Certificate BY CHRAN", "type": "PDF", "sizeKB": 146.9, "fileName": "HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf"}, {"id": 34, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.8, "fileName": "HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf"}, {"id": 35, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN", "type": "PDF", "sizeKB": 147.8, "fileName": "HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf"}, {"id": 36, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.4, "fileName": "HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf"}, {"id": 37, "category": "Online Courses", "subfolder": "IBM SkillsBuild", "owner": "Saniya MD", "title": "Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD", "type": "JPG", "sizeKB": 86.4, "fileName": "Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "catPath": "By categories/02_Online_Courses/IBM SkillsBuild/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Online Courses/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "catExists": true, "href": "By categories/02_Online_Courses/IBM SkillsBuild/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg"}, {"id": 38, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Sunaina Sadaf", "title": "Advanced Data Structures Certificate - Sunaina Sadaf", "type": "JPEG", "sizeKB": 50.9, "fileName": "Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "indPath": "By Individual/Sunaina Sadaf/Online Courses/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg"}, {"id": 39, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Gaddam Lakshmi", "title": "Cyber Security 101 Certificate - Laxmi Gaddam", "type": "PNG", "sizeKB": 596.6, "fileName": "Cyber Security 101 Certificate - Laxmi Gaddam.png", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Cyber Security 101 Certificate - Laxmi Gaddam.png", "indPath": "By Individual/Gaddam Lakshmi/Online Courses/Cyber Security 101 Certificate - Laxmi Gaddam.png", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Cyber Security 101 Certificate - Laxmi Gaddam.png"}, {"id": 40, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "AI Shiksha Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 782.3, "fileName": "AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 41, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 784.6, "fileName": "Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 42, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 783.4, "fileName": "Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 43, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Digital Suraksha Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 789.9, "fileName": "Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 44, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Paisa Samajh Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 779.2, "fileName": "Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 45, "category": "Online Courses", "subfolder": "MongoDB", "owner": "Namani Shivani", "title": "CRUD Operations in MongoDB Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 45.3, "fileName": "CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "catPath": "By categories/02_Online_Courses/MongoDB/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Online Courses/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/MongoDB/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg"}, {"id": 46, "category": "Online Courses", "subfolder": "Sololearn", "owner": "Saniya MD", "title": "Introduction to Python Certificate - Saniya", "type": "JPEG", "sizeKB": 75.5, "fileName": "Introduction to Python Certificate - Saniya.jpeg", "catPath": "By categories/02_Online_Courses/Sololearn/Introduction to Python Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Online Courses/Introduction to Python Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/Sololearn/Introduction to Python Certificate - Saniya.jpeg"}, {"id": 47, "category": "Online Courses", "subfolder": "Sololearn", "owner": "Chinthala Navya", "title": "Python Developer Certificate - Chinthala Navya", "type": "JPG", "sizeKB": 86.2, "fileName": "Python Developer Certificate - Chinthala Navya.jpg", "catPath": "By categories/02_Online_Courses/Sololearn/Python Developer Certificate - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Online Courses/Python Developer Certificate - Chinthala Navya.jpg", "catExists": true, "href": "By categories/02_Online_Courses/Sololearn/Python Developer Certificate - Chinthala Navya.jpg"}, {"id": 48, "category": "Online Courses", "subfolder": "UNDP Nature for Life", "owner": "Saniya MD", "title": "Nature for Prosperity Certificate - Saniya MD", "type": "JPEG", "sizeKB": 65.8, "fileName": "Nature for Prosperity Certificate - Saniya MD.jpeg", "catPath": "By categories/02_Online_Courses/UNDP Nature for Life/Nature for Prosperity Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Online Courses/Nature for Prosperity Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/UNDP Nature for Life/Nature for Prosperity Certificate - Saniya MD.jpeg"}, {"id": 49, "category": "FDPs", "subfolder": "ATAL FDPs", "owner": "Gaddam Lakshmi", "title": "ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 151.1, "fileName": "ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/ATAL FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/ATAL FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png"}, {"id": 50, "category": "FDPs", "subfolder": "ATAL FDPs", "owner": "Gaddam Lakshmi", "title": "ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi", "type": "PNG", "sizeKB": 158.8, "fileName": "ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/ATAL FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/ATAL FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png"}, {"id": 51, "category": "FDPs", "subfolder": "Generative AI FDPs", "owner": "Gaddam Lakshmi", "title": "Generative AI FDP Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 1432.3, "fileName": "Generative AI FDP Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png"}, {"id": 52, "category": "FDPs", "subfolder": "Generative AI FDPs", "owner": "Syed Khaja Pasha", "title": "Generative AI FDP Certificate - Syed Khaja Pasha", "type": "PNG", "sizeKB": 1429.8, "fileName": "Generative AI FDP Certificate - Syed Khaja Pasha.png", "catPath": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png", "indPath": "By Individual/Syed Khaja Pasha/FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png", "catExists": true, "href": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png"}, {"id": 53, "category": "FDPs", "subfolder": "The Human Behind the Teacher (IQAC FDP)", "owner": "Poodari Lavanya", "title": "Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya", "type": "PDF", "sizeKB": 246.1, "fileName": "Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "catPath": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "indPath": "By Individual/Poodari Lavanya/FDPs/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "catExists": true, "href": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf"}, {"id": 54, "category": "FDPs", "subfolder": "The Human Behind the Teacher (IQAC FDP)", "owner": "Gaddam Lakshmi", "title": "The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 1423.9, "fileName": "The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png"}, {"id": 55, "category": "Workshops & Webinars", "subfolder": "GenAI Tools Workshop (InfraOne)", "owner": "Gattu Kiran Kumar", "title": "GenAI Tools Workshop Certificate - Gattu Kiran Kumar", "type": "JPEG", "sizeKB": 42.2, "fileName": "GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "catPath": "By categories/04_Workshops_and_Webinars/GenAI Tools Workshop (InfraOne)/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "indPath": "By Individual/Gattu Kiran Kumar/Workshops/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/GenAI Tools Workshop (InfraOne)/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg"}, {"id": 56, "category": "Workshops & Webinars", "subfolder": "Google Student Ambassador Events", "owner": "Chinthala Navya", "title": "My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya", "type": "JPG", "sizeKB": 92.8, "fileName": "My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "catPath": "By categories/04_Workshops_and_Webinars/Google Student Ambassador Events/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/Google Student Ambassador Events/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg"}, {"id": 57, "category": "Workshops & Webinars", "subfolder": "MSME National Workshop", "owner": "Ashok Kasarapu", "title": "MSME National Workshop Certificate - Ashok Kasarapu", "type": "JPEG", "sizeKB": 161.5, "fileName": "MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "catPath": "By categories/04_Workshops_and_Webinars/MSME National Workshop/MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "indPath": "By Individual/Ashok Kasarapu/Workshops/MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/MSME National Workshop/MSME National Workshop Certificate - Ashok Kasarapu.jpeg"}, {"id": 58, "category": "Internships", "subfolder": "ElevanceSkills", "owner": "Dunga Anusha", "title": "Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha", "type": "PDF", "sizeKB": 173.5, "fileName": "Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "catPath": "By categories/05_Internships/ElevanceSkills/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Internships/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "catExists": true, "href": "By categories/05_Internships/ElevanceSkills/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf"}, {"id": 59, "category": "Internships", "subfolder": "SAM AI Technologies", "owner": "Chinthala Navya", "title": "Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya", "type": "JPG", "sizeKB": 179, "fileName": "Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "catPath": "By categories/05_Internships/SAM AI Technologies/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Internships/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "catExists": true, "href": "By categories/05_Internships/SAM AI Technologies/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg"}, {"id": 60, "category": "Internships", "subfolder": "YuvaIntern / Certificates & Success Story", "owner": "Namani Shivani", "title": "Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani", "type": "JPG", "sizeKB": 85.7, "fileName": "Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Internships/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg"}, {"id": 61, "category": "Internships", "subfolder": "YuvaIntern / Certificates & Success Story", "owner": "Namani Shivani", "title": "YuvaIntern Junior Python Developer Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 150.1, "fileName": "YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "catPath": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Internships/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg"}, {"id": 62, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Sai Charan Bhuthkuri", "title": "Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri", "type": "PDF", "sizeKB": 193.7, "fileName": "Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Internships/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"}, {"id": 63, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Manaswini Deekonda", "title": "Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda", "type": "PDF", "sizeKB": 193.9, "fileName": "Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "indPath": "By Individual/Manaswini Deekonda/Internships/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf"}, {"id": 64, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 152.3, "fileName": "Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 65, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Chinthala Navya", "title": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya", "type": "JPG", "sizeKB": 142.6, "fileName": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Internships/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg"}, {"id": 66, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 157, "fileName": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 67, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Sai Charan Bhuthkuri", "title": "Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri", "type": "PDF", "sizeKB": 193.8, "fileName": "Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Internships/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"}, {"id": 68, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 136.4, "fileName": "Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 69, "category": "Campus Ambassador & Leadership", "subfolder": "CampusCrew Ambassador", "owner": "Chinthala Navya", "title": "CampusCrew Ambassador Card - Chinthala Navya", "type": "JPG", "sizeKB": 117.1, "fileName": "CampusCrew Ambassador Card - Chinthala Navya.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Ambassador Card - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/CampusCrew Ambassador Card - Chinthala Navya.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Ambassador Card - Chinthala Navya.jpg"}, {"id": 70, "category": "Campus Ambassador & Leadership", "subfolder": "CampusCrew Ambassador", "owner": "Chinthala Navya", "title": "CampusCrew Certificate of Excellence - Chinthala Navya", "type": "JPG", "sizeKB": 69.4, "fileName": "CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Certificate of Excellence - Chinthala Navya.jpg"}, {"id": 71, "category": "Campus Ambassador & Leadership", "subfolder": "GeeksforGeeks Campus Mantri", "owner": "Namani Shivani", "title": "Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani", "type": "JPG", "sizeKB": 99.1, "fileName": "Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg"}, {"id": 72, "category": "Campus Ambassador & Leadership", "subfolder": "GeeksforGeeks Campus Mantri", "owner": "Namani Shivani", "title": "Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani", "type": "JPG", "sizeKB": 120.3, "fileName": "Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg"}, {"id": 73, "category": "Campus Ambassador & Leadership", "subfolder": "Google Gemini Student Ambassador", "owner": "Namani Shivani", "title": "Google Gemini Student Ambassador - Namani Shivani", "type": "JPEG", "sizeKB": 259, "fileName": "Google Gemini Student Ambassador - Namani Shivani.jpeg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/Google Gemini Student Ambassador/Google Gemini Student Ambassador - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Other Activities/Google Gemini Student Ambassador - Namani Shivani.jpeg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/Google Gemini Student Ambassador/Google Gemini Student Ambassador - Namani Shivani.jpeg"}, {"id": 74, "category": "Campus Ambassador & Leadership", "subfolder": "IIT Roorkee - Cognizance 2027", "owner": "Saniya MD", "title": "Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD", "type": "JPG", "sizeKB": 187.9, "fileName": "Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/IIT Roorkee - Cognizance 2027/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Other Activities/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/IIT Roorkee - Cognizance 2027/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg"}, {"id": 75, "category": "Campus Ambassador & Leadership", "subfolder": "MyGov Campus Ambassador", "owner": "Saniya MD", "title": "Offer Letter - MyGov Campus Ambassador - Saniya MD", "type": "PDF", "sizeKB": 34.8, "fileName": "Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/MyGov Campus Ambassador/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "indPath": "By Individual/Saniya MD/Other Activities/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/MyGov Campus Ambassador/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf"}, {"id": 76, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Saniya MD", "title": "Tata Imagination Challenge 2026 Certificate - Saniya", "type": "JPEG", "sizeKB": 74.4, "fileName": "Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Other Activities/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg"}, {"id": 77, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Saniya MD", "title": "Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD", "type": "JPEG", "sizeKB": 66.1, "fileName": "Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Other Activities/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg"}, {"id": 78, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Namani Shivani", "title": "Unstop Quizverse 2026 Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 45.8, "fileName": "Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Other Activities/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg"}, {"id": 79, "category": "Competitions & Open Source", "subfolder": "NVIDIA 6G Developer Program", "owner": "Saniya MD", "title": "NVIDIA 6G Developer Program Approval - Saniya MD", "type": "PDF", "sizeKB": 83.1, "fileName": "NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "catPath": "By categories/07_Competitions_and_Open_Source/NVIDIA 6G Developer Program/NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "indPath": "By Individual/Saniya MD/Other Activities/NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/NVIDIA 6G Developer Program/NVIDIA 6G Developer Program Approval - Saniya MD.pdf"}, {"id": 80, "category": "Competitions & Open Source", "subfolder": "Open Source Programs", "owner": "Namani Shivani", "title": "Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani", "type": "JPG", "sizeKB": 71.9, "fileName": "Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "catPath": "By categories/07_Competitions_and_Open_Source/Open Source Programs/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Open Source Programs/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg"}, {"id": 81, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Prajakranthi_Yuva_Sangam_Saniya_Selection", "type": "JPG", "sizeKB": 118, "fileName": "Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "indPath": "By Individual/Saniya MD/Outreach Programs/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg"}, {"id": 82, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Yuva Sangam Phase VII - Visit to Assam from Telangana", "type": "PDF", "sizeKB": 75.9, "fileName": "Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "indPath": "By Individual/Saniya MD/Outreach Programs/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf"}, {"id": 83, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Yuva_Sangam_Trinity_College_News_Article", "type": "JPG", "sizeKB": 78.5, "fileName": "Yuva_Sangam_Trinity_College_News_Article.jpg", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva_Sangam_Trinity_College_News_Article.jpg", "indPath": "By Individual/Saniya MD/Outreach Programs/Yuva_Sangam_Trinity_College_News_Article.jpg", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva_Sangam_Trinity_College_News_Article.jpg"}, {"id": 84, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle)", "type": "JPEG", "sizeKB": 104.4, "fileName": "Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg"}, {"id": 85, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle)", "type": "JPEG", "sizeKB": 99.2, "fileName": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg"}, {"id": 86, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle)", "type": "MP4", "sizeKB": 15534.5, "fileName": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4"}, {"id": 87, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle)", "type": "JPEG", "sizeKB": 101, "fileName": "Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg"}, {"id": 88, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Zilla Parishad High School Pothkapally - Workshop Group Photo", "type": "JPEG", "sizeKB": 131, "fileName": "Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg"}, {"id": 89, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Reports", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "3 august 2026  R", "type": "DOCX", "sizeKB": 5308, "fileName": "3 august 2026  R.docx", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/3 august 2026  R.docx", "indPath": "By Individual/Common Documents/General Reports/3 august 2026  R.docx", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/3 august 2026  R.docx"}, {"id": 90, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Reports", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Dice activity -1 report", "type": "DOCX", "sizeKB": 7896.1, "fileName": "Dice activity -1 report.docx", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/Dice activity -1 report.docx", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Dice activity -1 report.docx", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/Dice activity -1 report.docx"}, {"id": 91, "category": "Online Courses", "subfolder": "IndiaAI & Simplilearn SkillUP", "owner": "Sai Charan Bhuthkuri", "title": "Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri", "type": "JPG", "sizeKB": 181.8, "fileName": "Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "catPath": "By categories/02_Online_Courses/IndiaAI & Simplilearn SkillUP/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "catExists": true, "href": "By categories/02_Online_Courses/IndiaAI & Simplilearn SkillUP/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg"}, {"id": 92, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Sunaina Sadaf", "title": "Machine Learning Using Python Certificate - Sunaina Sadaf", "type": "PDF", "sizeKB": 203.4, "fileName": "Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "indPath": "By Individual/Sunaina Sadaf/Online Courses/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf"}];
+
+var CAT_ORDER = [
+  "Hackathons","Online Courses","FDPs","Workshops & Webinars",
+  "Internships","Campus Ambassador & Leadership","Competitions & Open Source","Outreach Programs"
+];
+var CAT_COLOR = {
+  "Hackathons":"purple",
+  "Online Courses":"blue",
+  "FDPs":"cyan",
+  "Workshops & Webinars":"indigo",
+  "Internships":"green",
+  "Campus Ambassador & Leadership":"pink",
+  "Competitions & Open Source":"yellow",
+  "Outreach Programs":"orange"
+};
+var CAT_CODE = {
+  "Hackathons":"01_Hackathons",
+  "Online Courses":"02_Online_Courses",
+  "FDPs":"03_FDPs",
+  "Workshops & Webinars":"04_Workshops_and_Webinars",
+  "Internships":"05_Internships",
+  "Campus Ambassador & Leadership":"06_Campus_Ambassador_and_Leadership",
+  "Competitions & Open Source":"07_Competitions_and_Open_Source",
+  "Outreach Programs":"08_Outreach_Programs"
+};
+var FMT_COLOR = { PDF:"red", PNG:"blue", JPG:"green", JPEG:"teal", DOCX:"indigo", MP4:"orange" };
+
+var VIEW_ICONS = {
+  overview:'<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
+  cats:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9h-9V3zM16 3.9A9 9 0 0120.1 8H16V3.9z"/></svg>',
+  lead:'<svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>',
+  files:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>',
+  people:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0"/></svg>'
+};
+
+var OWNER_INFO = {
+  "Sai Charan Bhuthkuri":{
+    folder:"By Individual/Sai Charan Bhuthkuri",
+    role:"Top Overall · Hackathons, Courses & Internships",
+    tag:"Top Contributor",
+    hl:"Top overall contributor — 11 hackathons (Megathon, VJ Hackathon, IEEE Tech for Good, HackWithHyderabad 3.0), 16 online courses (HP LIFE, IndiaDigital, IndiaAI & Simplilearn SkillUP, Ahrefs AEO), + 2 YuvaIntern winter internship offers (Cyber Security, SEO)."
+  },
+  "Saniya MD":{
+    folder:"By Individual/Saniya MD",
+    role:"Widest Breadth · Yuva Sangam, 6G & Ambassador",
+    tag:"6 Categories",
+    hl:"Widest breadth (6 categories) — Yuva Sangam Phase VII (Assam, 1.30L+ applicants), NVIDIA 6G Developer Program, MyGov & IIT Roorkee Campus Ambassador, 3 hackathons, 3 YuvaIntern offers."
+  },
+  "Dunga Anusha":{
+    folder:"By Individual/Dunga Anusha",
+    role:"Design & Analytics · Adobe, Data Analyst & Tableau",
+    tag:"Design & Data",
+    hl:"Design & analytics focus — 5 Adobe Digital Academy & Ladli Foundation courses, Data Analyst training (21.1 MB), Brillnex assessment, and Tableau Internship offer."
+  },
+  "Namani Shivani":{
+    folder:"By Individual/Namani Shivani",
+    role:"Gemini Student Ambassador · GfG Mantri & Python",
+    tag:"Leadership",
+    hl:"Google Gemini Student Ambassador (GID: 16727), GeeksforGeeks Campus Mantri (+ LoR), Junior Python Developer Internship, Open Source Connect India 2026, MongoDB CRUD, Unstop Quizverse 2026."
+  },
+  "TCET Outreach Team (Syed Khaja Pasha)":{
+    folder:"By Individual/Common Documents",
+    role:"ZPHS Pothkapalle IIC DICE Activity-1 · 68 reached",
+    note:"1 event · 7 proofs",
+    hl:"1 outreach activity documented with 7 proof files (4 photos, 1 video, 2 DOCX reports) — IIC DICE Activity-1 at ZPHS Pothkapalle (68 participants: 61 students, 7 teachers)."
+  },
+  "Chinthala Navya":{
+    folder:"By Individual/Chinthala Navya",
+    role:"AI & Python Internships · CampusCrew Ambassador",
+    hl:"Strong growth (6 records) — YuvaIntern Python offer, SAM AI Technologies AI Intern offer, CampusCrew Ambassador Card (UID: 112 268) & Excellence Certificate, Google GSA My 2027, Sololearn Python."
+  },
+  "Gaddam Lakshmi":{
+    folder:"By Individual/Gaddam Lakshmi",
+    role:"Faculty Development · 2 ATAL FDPs & GenAI",
+    hl:"Strong faculty development profile — 2 ATAL FDPs (AI Biotechnology, AI & Robotics), Generative AI FDP, IQAC FDP webinar, and IEM-UEM Cyber Security 101."
+  },
+  "Ajay Katherla":{
+    folder:"By Individual/Ajay Katherla",
+    role:"AI BuildFest & VJ Hackathon 2026 (Team Seven)",
+    hl:"Participated in 2 hackathons — AI BuildFest 2026 (Team 7) and VJ Hackathon 2026 (Abstract Review, Team Seven, VNR VJIET)."
+  },
+  "Anusha Dadi":{
+    folder:"By Individual/Anusha Dadi",
+    role:"CodeNova India & AI BuildFest 2026",
+    hl:"Participated in 2 hackathons — CodeNova India 2026 (WeCodeCoders) and AI BuildFest 2026 (Frontend Arena, Team 7)."
+  },
+  "Adulla Abhishek":{
+    folder:"By Individual/Adulla Abhishek",
+    role:"AI BuildFest 2026 Participant",
+    hl:"Participated in AI BuildFest 2026."
+  },
+  "Ashok Kasarapu":{
+    folder:"By Individual/Ashok Kasarapu",
+    role:"MSME National Workshop",
+    hl:"Completed MSME National Workshop."
+  },
+  "Gattu Kiran Kumar":{
+    folder:"By Individual/Gattu Kiran Kumar",
+    role:"GenAI Tools Workshop (InfraOne)",
+    hl:"Completed GenAI Tools Workshop (InfraOne)."
+  },
+  "Manaswini Deekonda":{
+    folder:"By Individual/Manaswini Deekonda",
+    role:"YuvaIntern Data Analytics Intern Offer",
+    hl:"Received Data Analytics Winter Internship offer (YuvaIntern)."
+  },
+  "Poodari Lavanya":{
+    folder:"By Individual/Poodari Lavanya",
+    role:"IQAC FDP — Human Behind the Teacher",
+    hl:"Participated in The Human Behind the Teacher (IQAC FDP)."
+  },
+  "Sunaina Sadaf":{
+    folder:"By Individual/Sunaina Sadaf",
+    role:"Advanced Data Structures & ML Using Python (IEM-UEM)",
+    hl:"Completed 2 IEM-UEM Online Learning courses: Advanced Data Structures and Machine Learning Using Python (Dec 29, 2026, ID: IEM-A3BB851961)."
+  },
+  "Syed Khaja Pasha":{
+    folder:"By Individual/Syed Khaja Pasha",
+    role:"Generative AI FDP · Outreach Team Lead",
+    hl:"Completed Generative AI FDP (individual record; also leads TCET Outreach Team records above)."
+  }
+};
+
+/* Helpers */
+var el = function(id){ return document.getElementById(id); };
+var app = el("app");
+var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[m];}); };
+var enc = function(p){ return String(p).split("/").map(encodeURIComponent).join("/"); };
+var fmtKB = function(kb){ return Number(kb).toLocaleString("en-IN",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB"; };
+var fmtSZ = function(kb){ return kb>=1024 ? (kb/1024).toFixed(2)+" MB" : fmtKB(kb); };
+var shortCat = function(c){ return ({"Campus Ambassador & Leadership":"Leadership","Competitions & Open Source":"Competitions","Workshops & Webinars":"Workshops","Outreach Programs":"Outreach","Online Courses":"Courses"})[c]||c; };
+var cv = function(name){ return "var(--rn-"+name+")"; };
+var catColor = function(c){ return cv(CAT_COLOR[c]||"blue"); };
+var rgb = function(v){ var i=document.createElement("i"); i.style.color=v; app.appendChild(i); var c=getComputedStyle(i).color; i.remove(); return c; };
+var initials = function(n){ var p=n.replace(/\(.*?\)/g,"").trim().split(/\s+/); return (p[0]?p[0][0]:"")+(p[1]?p[1][0]:(p[0]?p[0][1]:"")); };
+var canPrev = function(t){ return ["PNG","JPG","JPEG","MP4"].indexOf(t)>=0; };
+var toastT;
+function toast(msg){ var t=el("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("show");},2600); }
+
+/* Aggregations */
+var TOTAL = RECORDS.length;
+var TOTAL_KB = RECORDS.reduce(function(s,r){return s+r.sizeKB;},0);
+var allSubMap = {}; RECORDS.forEach(function(r){allSubMap[r.subfolder]=1;});
+var TOTAL_SUBS = Object.keys(allSubMap).length;
+
+var catStats = CAT_ORDER.map(function(name){
+  var items = RECORDS.filter(function(r){return r.category===name;});
+  var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
+  var subs = {}; items.forEach(function(r){subs[r.subfolder]=1;});
+  var oc = {}; items.forEach(function(r){oc[r.owner]=(oc[r.owner]||0)+1;});
+  var top = Object.keys(oc).sort(function(a,b){return oc[b]-oc[a];})[0] || "—";
+  return {
+    name:name, code:CAT_CODE[name], col:catColor(name), colorKey:CAT_COLOR[name],
+    count:items.length, share:items.length/TOTAL*100,
+    sizeKB:kb, sizeShare:kb/TOTAL_KB*100,
+    subfolders:Object.keys(subs).length, topOwner:top, topCnt:oc[top]||0, items:items
+  };
+});
+
+var ownerMap = {};
+RECORDS.forEach(function(r){ (ownerMap[r.owner]=ownerMap[r.owner]||[]).push(r); });
+var ownerStats = Object.keys(ownerMap).map(function(owner){
+  var items = ownerMap[owner];
+  var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
+  var byCat = {}; items.forEach(function(r){byCat[r.category]=(byCat[r.category]||0)+1;});
+  var cats = Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+  var fmts = {}; items.forEach(function(r){fmts[r.type]=(fmts[r.type]||0)+1;});
+  return {
+    owner:owner, count:items.length, share:items.length/TOTAL*100,
+    sizeKB:kb, sizeShare:kb/TOTAL_KB*100, byCat:byCat, cats:cats, fmts:fmts,
+    topCat:cats[0], topColor:catColor(cats[0]),
+    breadth:cats.length, items:items,
+    info:OWNER_INFO[owner]||{folder:"By Individual",role:"",hl:""}
+  };
+}).sort(function(a,b){return b.count-a.count||b.sizeKB-a.sizeKB||a.owner.localeCompare(b.owner);});
+ownerStats.forEach(function(o,i){o.rank=i+1;});
+
+var fmtMap = {};
+RECORDS.forEach(function(r){ var f=fmtMap[r.type]||(fmtMap[r.type]={type:r.type,count:0,sizeKB:0}); f.count++; f.sizeKB+=r.sizeKB; });
+var fmtStats = Object.keys(fmtMap).map(function(k){
+  var f=fmtMap[k]; f.share=f.count/TOTAL*100; f.sizeShare=f.sizeKB/TOTAL_KB*100; f.col=cv(FMT_COLOR[k]||"gray"); return f;
+}).sort(function(a,b){return b.count-a.count;});
+
+function conicFromPairs(pairs){
+  var tot = pairs.reduce(function(s,p){return s+p[0];},0)||1;
+  var deg=0, stops=[];
+  pairs.forEach(function(p){
+    var span = p[0]/tot*360;
+    stops.push(p[1]+" "+deg.toFixed(1)+"deg "+(deg+span).toFixed(1)+"deg");
+    deg+=span;
+  });
+  return "conic-gradient("+stops.join(",")+")";
+}
+function rankBadge(rank){
+  if(rank===1) return '<span class="meta-badge gold">🥇 #1</span>';
+  if(rank===2) return '<span class="meta-badge silver">🥈 #2</span>';
+  if(rank===3) return '<span class="meta-badge bronze">🥉 #3</span>';
+  return '<span class="meta-badge mono">#'+rank+'</span>';
+}
+
+/* State */
+var S = {
+  view:"overview",
+  catMetric:"count",
+  catSort:{k:"count",d:"desc"},
+  lbScope:"top8",
+  lbSort:{k:"count",d:"desc"},
+  lbQ:"", lbCat:null,
+  fView:"grouped",
+  fOpen:{Hackathons:true,"Online Courses":true},
+  f:{q:"",cat:"",sub:"",owner:"",type:"",sort:"id-asc"},
+  flatSort:{k:"id",d:"asc"},
+  pQ:"", pSort:"count-desc", pCat:"", pView:"grid",
+  prevList:[], prevIdx:-1
+};
+var charts = [];
+function killCharts(){ charts.forEach(function(c){try{c.destroy();}catch(e){}}); charts=[]; }
+
+/* Theme toggle */
+var themePref = "";
+try{ themePref = localStorage.getItem("q3-rn-theme")||""; }catch(e){}
+function applyTheme(t){
+  app.classList.remove("light","dark");
+  if(t==="light"||t==="dark") app.classList.add(t);
+  el("btnTheme").textContent = t==="dark" ? "☀" : t==="light" ? "☾" : "◐";
+  try{ localStorage.setItem("q3-rn-theme",t); }catch(e){}
+}
+applyTheme(themePref);
+el("btnTheme").onclick = function(){
+  var isDark = app.classList.contains("dark") || (!app.classList.contains("light") && matchMedia("(prefers-color-scheme:dark)").matches);
+  applyTheme(isDark ? "light" : "dark");
+  render();
+};
+
+/* Navigation */
+var TITLES = {
+  overview:["Q3 2026 Report","Trinity College of Engineering & Technology (Autonomous), Peddapalli · Synced Dec 29, 2026"],
+  cats:["Category Breakdown","Distribution & storage across 8 organized folders · click to filter catalog"],
+  lead:["Contributor Leaderboard","Rankings across 16 profiles (15 named + Outreach Team)"],
+  files:["Complete File Catalog","Search, filter, preview inline & export all 92 verified records"],
+  people:["Individual Contributions","All 16 portfolios — click any contributor to inspect records in the drawer"]
+};
+function goTab(v){
+  S.view=v;
+  ["overview","cats","lead","files","people"].forEach(function(x){
+    el("v-"+x).classList.toggle("hide",x!==v);
+  });
+  document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on",b.dataset.v===v); });
+  el("titleIco").innerHTML = VIEW_ICONS[v];
+  el("title").innerHTML = esc(TITLES[v][0])+'<span class="mut">'+esc(TITLES[v][1])+'</span>';
+  el("v-"+v).scrollTop = 0;
+  render();
+}
+document.querySelectorAll("#tabs button").forEach(function(b){ b.onclick=function(){goTab(b.dataset.v);}; });
+el("fab").onclick = function(){ goTab("files"); setTimeout(function(){el("fSearch").focus();},120); };
+
+/* Sheet Drawer */
+function closeSheet(){ el("sheet").classList.remove("open"); el("shade").classList.add("hide"); el("sheet").innerHTML=""; }
+el("shade").onclick = closeSheet;
+
+function openProfileSheet(owner, filterCat){
+  var o = ownerStats.find(function(x){return x.owner===owner;});
+  if(!o) return;
+  var pairs = o.cats.map(function(c){return [o.byCat[c],catColor(c)];});
+  var items = filterCat ? o.items.filter(function(r){return r.category===filterCat;}) : o.items;
+  var fmtChips = Object.keys(o.fmts).sort(function(a,b){return o.fmts[b]-o.fmts[a];}).map(function(t){
+    return '<span class="tbadge t-'+t+'">'+t+' '+o.fmts[t]+'</span>';
+  }).join(" ");
+
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div class="flex" style="gap:13px;flex-wrap:nowrap;min-width:0">'+
+        '<div class="mini-orb" style="width:58px;height:58px"><div class="orb" style="background:'+conicFromPairs(pairs)+'"></div><span class="orb-core" style="width:40px;height:40px">'+esc(initials(o.owner))+'</span></div>'+
+        '<div style="min-width:0"><b style="font-size:18px;letter-spacing:-.45px;display:block;line-height:1.2">'+esc(o.owner)+'</b><div class="pcard-sub">'+rankBadge(o.rank)+(o.info.note?'<span class="meta-badge event">'+esc(o.info.note)+'</span>':'')+'</div></div>'+
+      '</div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="sheet-kpis">'+
+      '<div class="skpi"><div class="k">Records</div><div class="v">'+o.count+'</div></div>'+
+      '<div class="skpi"><div class="k">Share</div><div class="v">'+o.share.toFixed(1)+'%</div></div>'+
+      '<div class="skpi"><div class="k">Storage</div><div class="v">'+fmtSZ(o.sizeKB).replace(" MB","M").replace(" KB","K")+'</div></div>'+
+      '<div class="skpi"><div class="k">Categories</div><div class="v">'+o.breadth+'/8</div></div>'+
+    '</div>'+
+    '<div class="card" style="padding:12px 14px;border-radius:16px;margin-bottom:12px;font-size:12.5px;line-height:1.45">'+esc(o.info.hl)+'<div class="flex" style="gap:5px;margin-top:9px">'+fmtChips+'</div></div>'+
+    '<div class="flex" style="justify-content:space-between;margin-bottom:12px;gap:6px">'+
+      '<div class="flex" style="gap:6px">'+
+        '<a class="sm" style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+enc(o.info.folder+"/")+'">Open Folder ↗</a>'+
+        '<button class="sm" id="shToCat">Filter in Catalog</button>'+
+      '</div>'+
+      '<button class="sm" id="shCopy">Copy Name</button>'+
+    '</div>'+
+    (o.cats.length>1?'<div class="pill-wrap" style="margin-bottom:12px">'+
+      '<button class="pill click'+(!filterCat?" active":"")+'" data-sc="">All ('+o.count+')</button>'+
+      o.cats.map(function(c){return '<button class="pill click'+(filterCat===c?" active":"")+'" data-sc="'+esc(c)+'"><i style="background:'+catColor(c)+'"></i>'+esc(shortCat(c))+' '+o.byCat[c]+'</button>';}).join("")+
+    '</div>':'')+
+    '<div>'+items.map(function(r){
+      return '<div class="sitem" style="--ic:'+catColor(r.category)+'">'+
+        '<div style="min-width:0;flex:1">'+
+          '<span class="doc-t">'+esc(r.title)+(!r.catExists?'<span class="wtag" title="Linked to verified By Individual copy">MAX_PATH</span>':'')+'</span>'+
+          '<span class="doc-s"><span class="tbadge t-'+r.type+'" style="margin-right:6px">'+r.type+'</span>'+esc(shortCat(r.category))+' · <span class="mono">'+fmtKB(r.sizeKB)+'</span></span>'+
+        '</div>'+
+        '<div class="flex" style="gap:5px;flex:none">'+
+          (canPrev(r.type)?'<button class="sm" data-prev="'+r.id+'" title="Preview inline">👁</button>':'')+
+          '<a class="sm" style="padding:5px 9px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+enc(r.href)+'" target="_blank" rel="noopener">↗</a>'+
+        '</div>'+
+      '</div>';
+    }).join("")+'</div>';
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  el("shToCat").onclick = function(){ closeSheet(); jumpCatalog({owner:owner,cat:filterCat||""}); };
+  el("shCopy").onclick = function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(owner).then(function(){toast("Copied: "+owner);}).catch(function(){toast(owner);});
+    else toast(owner);
+  };
+  el("sheet").querySelectorAll("[data-sc]").forEach(function(b){ b.onclick=function(){ openProfileSheet(owner,b.dataset.sc); }; });
+  el("sheet").querySelectorAll("[data-prev]").forEach(function(b){ b.onclick=function(){ openPreview(Number(b.dataset.prev), items.filter(function(x){return canPrev(x.type);})); }; });
+}
+
+function openPreview(id, pool){
+  S.prevList = (pool && pool.length ? pool : getFiltered().filter(function(r){return canPrev(r.type);}));
+  S.prevIdx = S.prevList.findIndex(function(r){return r.id===id;});
+  if(S.prevIdx<0){ var single=RECORDS.find(function(r){return r.id===id;}); if(!single)return; S.prevList=[single]; S.prevIdx=0; }
+  drawPreview();
+}
+function drawPreview(){
+  var r = S.prevList[S.prevIdx]; if(!r)return;
+  var url = enc(r.href);
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div style="min-width:0"><b style="font-size:15px;display:block;line-height:1.3">'+esc(r.title)+'</b><span class="mut mono">'+esc(r.owner)+' · '+esc(shortCat(r.category))+' · '+r.type+' · '+fmtKB(r.sizeKB)+'</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="sheet-media">'+(r.type==="MP4"?'<video controls autoplay preload="metadata" src="'+url+'"></video>':'<img src="'+url+'" alt="'+esc(r.title)+'">')+'</div>'+
+    '<div class="flex" style="justify-content:space-between;margin-top:14px">'+
+      '<div class="flex"><button class="sm" id="pvPrev"'+(S.prevIdx<=0?' disabled':'')+'>‹ Prev</button><button class="sm" id="pvNext"'+(S.prevIdx>=S.prevList.length-1?' disabled':'')+'>Next ›</button><span class="mut mono">'+(S.prevIdx+1)+' / '+S.prevList.length+'</span></div>'+
+      '<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>'+
+    '</div>';
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  el("pvPrev").onclick = function(){ if(S.prevIdx>0){S.prevIdx--;drawPreview();} };
+  el("pvNext").onclick = function(){ if(S.prevIdx<S.prevList.length-1){S.prevIdx++;drawPreview();} };
+}
+
+/* CSV Export */
+function exportCSV(rows, name){
+  var hdr = ["S.No","Category","Subfolder","Owner","Title","Type","Size (KB)","File Name","Verified Path"];
+  var q = function(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; };
+  var csv = [hdr.map(q).join(",")].concat(rows.map(function(r){ return [r.id,r.category,r.subfolder,r.owner,r.title,r.type,r.sizeKB,r.fileName,r.href].map(q).join(","); })).join("\r\n");
+  var blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  var a = document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},200);
+  toast("Exported "+rows.length+" records to CSV");
+}
+el("btnCsv").onclick = function(){ exportCSV(RECORDS,"Q3_2026_All_92_Records.csv"); };
+el("btnCsvFilt").onclick = function(){ exportCSV(getFiltered(),"Q3_2026_Filtered_Records.csv"); };
+
+/* Jump Helper */
+function jumpCatalog(opts){
+  S.f = {q:opts.q||"",cat:opts.cat||"",sub:opts.sub||"",owner:opts.owner||"",type:opts.type||"",sort:S.f.sort};
+  el("fSearch").value = S.f.q;
+  el("fCat").value = S.f.cat;
+  updateSubDropdown();
+  el("fSub").value = S.f.sub;
+  el("fOwner").value = S.f.owner;
+  el("fType").value = S.f.type;
+  if(S.f.cat) S.fOpen[S.f.cat]=true;
+  goTab("files");
+}
+
+function drawChart(id, cfg, fallbackFn){
+  var c = el(id); if(!c) return;
+  if(window.Chart) charts.push(new Chart(c, cfg));
+  else if(fallbackFn) c.parentNode.innerHTML = '<div class="svg-fallback">'+fallbackFn()+'</div>';
+}
+
+/* VIEW 0: OVERVIEW */
+function renderOverview(){
+  var sortedCats = catStats.slice().sort(function(a,b){return b.count-a.count;});
+  var orbBg = conicFromPairs(sortedCats.map(function(c){return [c.count,c.col];}));
+  var top5 = ownerStats.slice(0,5);
+  var out = el("v-overview");
+  out.innerHTML =
+    '<div class="card hero">'+
+      '<div class="ringbox"><div class="orb" style="background:'+orbBg+'"></div><div class="big">'+TOTAL+'</div><div class="mut">records · 8 cats</div></div>'+
+      '<div class="hero-info">'+
+        '<div class="pill-wrap" style="margin-bottom:10px">'+
+          '<span class="pill"><i style="background:var(--rn-green)"></i>92 / 92 in By Individual</span>'+
+          '<span class="pill"><i style="background:var(--rn-orange)"></i>68 Outreach Reach</span>'+
+          '<span class="pill"><i style="background:var(--rn-purple)"></i>'+fmtSZ(TOTAL_KB)+'</span>'+
+        '</div>'+
+        '<div class="pill-wrap" style="margin-bottom:12px">'+sortedCats.map(function(c){
+          return '<button class="pill click" data-ovcat="'+esc(c.name)+'"><i style="background:'+c.col+'"></i>'+esc(shortCat(c.name))+' '+c.count+'</button>';
+        }).join("")+'</div>'+
+        '<div class="flex" style="gap:7px">'+
+          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;text-decoration:none" href="By%20categories/Q3_Complete_Report.xlsx">Excel Workbook</a>'+
+          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20Individual/Q3_Individual_Report.docx">Word Report</a>'+
+          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20categories/">By Category</a>'+
+          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20Individual/">By Individual</a>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="kpis">'+
+      [['Total Records',TOTAL,'92 in By Individual','--rn-blue'],['Categories','8',TOTAL_SUBS+' subfolders','--rn-purple'],['Contributors','16','15 named + Team','--rn-green'],['Total Storage',fmtSZ(TOTAL_KB),TOTAL_KB.toLocaleString('en-IN',{maximumFractionDigits:1})+' KB','--rn-cyan'],['File Formats','6',fmtStats[0].type+' leads ('+fmtStats[0].count+')','--rn-pink'],['Top Contributor',ownerStats[0].count,ownerStats[0].owner.split(' ')[0]+' ('+ownerStats[0].share.toFixed(1)+'%)','--rn-orange']].map(function(k){
+        return '<div class="card" style="--kc:var('+k[3]+')"><span class="mut">'+esc(k[0])+'</span><b class="kv">'+esc(k[1])+'</b><span class="mut">'+esc(k[2])+'</span></div>';
+      }).join("")+
+    '</div>'+
+    '<div class="two">'+
+      '<div class="card">'+
+        '<div class="card-head"><div><b>Outreach &amp; National Exchange</b><span class="mut">Key institutional impact records</span></div></div>'+
+        '<div class="goal" style="margin-top:2px">'+
+          '<div class="goal-top"><span>IIC DICE Activity-1 · ZPHS Pothkapalle (06-11-2026)</span><span class="meta-badge accent mono">68 total</span></div>'+
+          '<div class="strip" style="height:9px"><i style="width:35.3%;background:var(--rn-blue)" title="24 Male Students"></i><i style="width:54.4%;background:var(--rn-pink)" title="37 Female Students"></i><i style="width:8.8%;background:var(--rn-green)" title="6 Male Teachers"></i><i style="width:1.5%;min-width:6px;background:var(--rn-yellow)" title="1 Female Teacher"></i></div>'+
+          '<div class="pill-wrap" style="margin-top:9px">'+
+            '<span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:var(--rn-blue)"></i>24M Students</span>'+
+            '<span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:var(--rn-pink)"></i>37F Students</span>'+
+            '<span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:var(--rn-green)"></i>6M Teachers</span>'+
+            '<span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:var(--rn-yellow)"></i>1F Teacher</span>'+
+          '</div>'+
+          '<div class="mut" style="margin-top:6px">Led by <b>Syed Khaja Pasha</b> (Asst. Prof., TCET) · 1 event documented with 7 proof files</div>'+
+        '</div>'+
+        '<div style="height:1px;background:var(--edge);margin:14px 0"></div>'+
+        '<div><b style="font-size:13.5px">Yuva Sangam Phase VII (Assam Exchange)</b><div class="mut" style="margin-top:4px;line-height:1.45">IIT Guwahati / UoH · Saniya MD shortlisted among <b>1.30+ lakh</b> applicants; featured in <i>Prajakranthi</i> &amp; <i>Mana Telangana</i>.</div></div>'+
+        '<div class="flex" style="margin-top:13px"><button class="sm" data-jump-ys="1">View Yuva Sangam →</button><button class="sm" data-jump-zphs="1">View ZPHS Proofs →</button></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="card-head"><div><b>Top Contributors</b><span class="mut">Click any row to inspect records</span></div><button class="sm" id="ovAllLead">All 16 →</button></div>'+
+        top5.map(function(o){
+          var rcls = o.rank<=3 ? " r"+o.rank : "";
+          var rtxt = o.rank===1?"#1":o.rank===2?"#2":o.rank===3?"#3":"#"+o.rank;
+          return '<div class="goal" style="cursor:pointer;margin-top:11px" data-ovp="'+esc(o.owner)+'">'+
+            '<div class="top-row"><span class="top-rank'+rcls+'">'+rtxt+'</span><span class="top-name" title="'+esc(o.owner)+'">'+esc(o.owner)+'</span><span class="mono" style="font-size:11.5px;flex:none"><b>'+o.count+'</b> <span class="mut">('+o.share.toFixed(1)+'%)</span></span></div>'+
+            '<span class="strip" style="margin-left:38px"><i style="width:'+(o.count/ownerStats[0].count*100).toFixed(1)+'%;background:linear-gradient(90deg,var(--rn-accent),var(--rn-purple))"></i></span>'+
+          '</div>';
+        }).join("")+
+      '</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="card-head" style="margin-bottom:4px"><div><b>Audit &amp; Sync Notes</b><span class="mut">Verified against Excel workbook &amp; local filesystem</span></div><span class="meta-badge event">1 MAX_PATH fallback</span></div>'+
+      '<div class="audit-rows">'+
+        '<div class="audit-row"><span class="meta-badge accent mono" style="flex:none;margin-top:1px">92 / 92</span><div><b>By Individual/</b> contains all 92 verified achievement files across 16 folders (15 named + <code>Common Documents</code>).</div></div>'+
+        '<div class="audit-row"><span class="meta-badge event" style="flex:none;margin-top:1px">MAX_PATH</span><div><b>By categories/</b> holds 90 files because 1 Adobe PDF exceeds Windows’ 260-char path limit (266 chars) — automatically linked to its verified copy in <code>By Individual/Dunga Anusha/</code>.</div></div>'+
+        '<div class="audit-row"><span class="meta-badge" style="flex:none;margin-top:1px">Dec 29</span><div>Latest sync: <b>+1</b> <i>Machine Learning Using Python</i> (Sunaina Sadaf, IEM-UEM, ID: IEM-A3BB851961). Prior (Dec 28): <b>+1</b> <i>Yuva AI for All</i> &amp; <b>+2</b> YuvaIntern offers (Sai Charan), <b>+5</b> Chinthala Navya, <b>+1</b> Ajay Katherla (VJ Hackathon 2026).</div></div>'+
+      '</div>'+
+    '</div>';
+  out.querySelectorAll("[data-ovcat]").forEach(function(b){ b.onclick=function(){jumpCatalog({cat:b.dataset.ovcat});}; });
+  out.querySelectorAll("[data-ovp]").forEach(function(d){ d.onclick=function(){openProfileSheet(d.dataset.ovp);}; });
+  out.querySelector("[data-jump-ys]").onclick = function(){ jumpCatalog({cat:"Outreach Programs",owner:"Saniya MD"}); };
+  out.querySelector("[data-jump-zphs]").onclick = function(){ jumpCatalog({cat:"Outreach Programs",owner:"TCET Outreach Team (Syed Khaja Pasha)"}); };
+  el("ovAllLead").onclick = function(){ goTab("lead"); };
+}
+
+/* VIEW 1: CATEGORY BREAKDOWN */
+function renderCats(){
+  var isSize = S.catMetric==="size";
+  var sorted = catStats.slice().sort(function(a,b){ return isSize ? b.sizeKB-a.sizeKB : b.count-a.count; });
+  var sk = S.catSort.k, sm = S.catSort.d==="asc"?1:-1;
+  var trows = catStats.slice().sort(function(a,b){ return typeof a[sk]==="string" ? a[sk].localeCompare(b[sk])*sm : (a[sk]-b[sk])*sm; });
+  var sCls = function(k){ return "sort"+(sk===k?" "+S.catSort.d:""); };
+  var maxCnt = Math.max.apply(null,catStats.map(function(c){return c.count;}));
+  var topC = catStats.slice().sort(function(a,b){return b.count-a.count;})[0];
+  var topS = catStats.slice().sort(function(a,b){return b.sizeKB-a.sizeKB;})[0];
+  var topSub = catStats.slice().sort(function(a,b){return b.subfolders-a.subfolders;})[0];
+  var out = el("v-cats");
+
+  out.innerHTML =
+    '<div class="flex" style="justify-content:space-between;margin-bottom:13px">'+
+      '<div class="seg"><button class="'+(isSize?"":"on")+'" data-cm="count">By File Count</button><button class="'+(isSize?"on":"")+'" data-cm="size">By Storage Size</button></div>'+
+      '<span class="mut mono">Total: '+TOTAL+' files · '+fmtSZ(TOTAL_KB)+'</span>'+
+    '</div>'+
+    '<div class="two">'+
+      '<div class="card"><div class="card-head"><div><b>'+(isSize?"Storage by Category (MB)":"Files by Category")+'</b><span class="mut">Click a bar to filter Catalog</span></div></div><div class="box tall"><canvas id="cBar"></canvas></div></div>'+
+      '<div class="card"><div class="card-head"><div><b>Category Share</b><span class="mut">Hover or click segments</span></div></div><div class="box tall"><canvas id="cDonut"></canvas></div></div>'+
+    '</div>'+
+    '<div class="two">'+
+      '<div class="card"><div class="card-head"><div><b>File Type Distribution</b><span class="mut">Click any format to filter Catalog</span></div></div>'+
+        fmtStats.map(function(f){
+          var maxF = Math.max.apply(null,fmtStats.map(function(x){return isSize?x.sizeKB:x.count;}));
+          var pct = (isSize?f.sizeKB:f.count)/maxF*100;
+          return '<div class="goal" style="cursor:pointer" data-ft="'+f.type+'"><div class="goal-top"><span class="tbadge t-'+f.type+'">'+f.type+'</span><span class="mono">'+(isSize?fmtSZ(f.sizeKB)+' ('+f.sizeShare.toFixed(1)+'%)':f.count+' files ('+f.share.toFixed(1)+'%)')+'</span></div><span class="strip"><i style="width:'+Math.max(2,pct).toFixed(1)+'%;background:'+f.col+'"></i></span></div>';
+        }).join("")+
+      '</div>'+
+      '<div class="card"><div class="card-head"><div><b>Quick Insights</b><span class="mut">Computed live from '+TOTAL+' records</span></div></div>'+
+        '<div class="kpis" style="grid-template-columns:1fr 1fr;margin:0">'+
+          '<div class="card" style="padding:13px;border-radius:16px;--kc:'+topC.col+'"><span class="mut">Most Files</span><b style="display:block;font-size:17px;margin-top:3px">'+esc(shortCat(topC.name))+'</b><span class="mut mono">'+topC.count+' ('+topC.share.toFixed(1)+'%)</span></div>'+
+          '<div class="card" style="padding:13px;border-radius:16px;--kc:'+topS.col+'"><span class="mut">Heaviest Storage</span><b style="display:block;font-size:17px;margin-top:3px">'+esc(shortCat(topS.name))+'</b><span class="mut mono">'+fmtSZ(topS.sizeKB)+' ('+topS.sizeShare.toFixed(1)+'%)</span></div>'+
+          '<div class="card" style="padding:13px;border-radius:16px;--kc:'+topSub.col+'"><span class="mut">Most Subfolders</span><b style="display:block;font-size:17px;margin-top:3px">'+topSub.subfolders+' folders</b><span class="mut">'+esc(topSub.name)+'</span></div>'+
+          '<div class="card" style="padding:13px;border-radius:16px;--kc:var(--rn-green)"><span class="mut">Avg / Profile</span><b style="display:block;font-size:17px;margin-top:3px">'+(TOTAL/ownerStats.length).toFixed(1)+' files</b><span class="mut mono">Median: 2</span></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="card" style="padding:8px 4px 4px"><div class="twrap"><table><thead><tr>'+
+      '<th class="'+sCls("name")+'" data-cs="name">Category</th>'+
+      '<th>Folder</th>'+
+      '<th class="'+sCls("count")+' r" data-cs="count">Files</th>'+
+      '<th style="min-width:100px">Volume</th>'+
+      '<th class="'+sCls("share")+' r" data-cs="share">Share</th>'+
+      '<th class="'+sCls("sizeKB")+' r" data-cs="sizeKB">Size</th>'+
+      '<th class="'+sCls("sizeShare")+' r" data-cs="sizeShare">Size %</th>'+
+      '<th class="'+sCls("subfolders")+' c" data-cs="subfolders">Subs</th>'+
+      '<th>Top Owner</th><th></th>'+
+    '</tr></thead><tbody>'+trows.map(function(c){
+      return '<tr>'+
+        '<td><span class="pill"><i style="background:'+c.col+'"></i>'+esc(c.name)+'</span></td>'+
+        '<td><a class="mono" style="font-size:11px" href="'+enc("By categories/"+c.code+"/")+'">'+esc(c.code)+'</a></td>'+
+        '<td class="r mono b">'+c.count+'</td>'+
+        '<td><span class="strip"><i style="width:'+(c.count/maxCnt*100).toFixed(1)+'%;background:'+c.col+'"></i></span></td>'+
+        '<td class="r mono">'+c.share.toFixed(1)+'%</td>'+
+        '<td class="r mono">'+fmtSZ(c.sizeKB)+'</td>'+
+        '<td class="r mono">'+c.sizeShare.toFixed(1)+'%</td>'+
+        '<td class="c mono">'+c.subfolders+'</td>'+
+        '<td style="font-size:12px">'+esc(c.topOwner)+' <span class="mut">('+c.topCnt+')</span></td>'+
+        '<td class="r"><button class="sm" data-jc="'+esc(c.name)+'">View</button></td>'+
+      '</tr>';
+    }).join("")+'</tbody><tfoot><tr>'+
+      '<td colspan="2">TOTAL · 8 Folders</td><td class="r mono">'+TOTAL+'</td><td></td><td class="r mono">100.0%</td><td class="r mono">'+fmtSZ(TOTAL_KB)+'</td><td class="r mono">100.0%</td><td class="c mono">'+TOTAL_SUBS+'</td><td colspan="2"></td>'+
+    '</tr></tfoot></table></div></div>';
+
+  out.querySelectorAll("[data-cm]").forEach(function(b){ b.onclick=function(){S.catMetric=b.dataset.cm;renderCats();}; });
+  out.querySelectorAll("[data-ft]").forEach(function(b){ b.onclick=function(){jumpCatalog({type:b.dataset.ft});}; });
+  out.querySelectorAll("[data-jc]").forEach(function(b){ b.onclick=function(){jumpCatalog({cat:b.dataset.jc});}; });
+  out.querySelectorAll("[data-cs]").forEach(function(th){ th.onclick=function(){
+    var k=th.dataset.cs;
+    S.catSort = S.catSort.k===k ? {k:k,d:S.catSort.d==="asc"?"desc":"asc"} : {k:k,d:k==="name"?"asc":"desc"};
+    renderCats();
+  }; });
+
+  killCharts();
+  var mut = rgb("var(--ui-muted-foreground)"), line = rgb("var(--ui-border)");
+  var labels = sorted.map(function(c){return shortCat(c.name);});
+  var vals = sorted.map(function(c){return isSize ? Number((c.sizeKB/1024).toFixed(2)) : c.count;});
+  var colors = sorted.map(function(c){return rgb(c.col);});
+  var maxV = Math.max.apply(null,vals)||1;
+
+  drawChart("cBar",{
+    type:"bar",
+    data:{labels:labels,datasets:[{label:isSize?"MB":"Files",data:vals,backgroundColor:colors,borderRadius:8,borderSkipped:false}]},
+    options:{
+      indexAxis:"y",maintainAspectRatio:false,animation:{duration:450},
+      onClick:function(e,els){ if(els.length) jumpCatalog({cat:sorted[els[0].index].name}); },
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return isSize?ctx.parsed.x+" MB":ctx.parsed.x+" files";}}}},
+      scales:{x:{beginAtZero:true,ticks:{color:mut},grid:{color:line}},y:{ticks:{color:mut},grid:{display:false}}}
+    }
+  },function(){
+    return sorted.map(function(c,i){
+      return '<div class="goal"><div class="goal-top"><span>'+esc(labels[i])+'</span><span class="mono">'+vals[i]+(isSize?" MB":"")+'</span></div><span class="strip"><i style="width:'+(vals[i]/maxV*100)+'%;background:'+c.col+'"></i></span></div>';
+    }).join("");
+  });
+
+  drawChart("cDonut",{
+    type:"doughnut",
+    data:{labels:labels,datasets:[{data:vals,backgroundColor:colors,borderWidth:0,borderRadius:6}]},
+    options:{
+      maintainAspectRatio:false,cutout:"66%",animation:{duration:500},
+      onClick:function(e,els){ if(els.length) jumpCatalog({cat:sorted[els[0].index].name}); },
+      plugins:{legend:{position:"right",labels:{color:mut,boxWidth:10,font:{family:"'Bricolage Grotesque',sans-serif",size:11}}}}
+    }
+  },function(){
+    return '<div style="display:flex;align-items:center;gap:16px;height:100%;justify-content:center"><div class="orb" style="width:170px;height:170px;flex:none;background:'+conicFromPairs(sorted.map(function(c,i){return [vals[i],c.col];}))+'"></div><div>'+sorted.map(function(c){return '<div style="font-size:11.5px;margin:3px 0"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:'+c.col+'"></i>'+esc(shortCat(c.name))+' <b>'+(isSize?c.sizeShare:c.share).toFixed(1)+'%</b></div>';}).join("")+'</div></div>';
+  });
+}
+
+/* VIEW 2: LEADERBOARD */
+function renderLead(){
+  var out = el("v-lead");
+  var medals = ["🥇","🥈","🥉"];
+  var sk = S.lbSort.k, sm = S.lbSort.d==="asc"?1:-1;
+  var q = S.lbQ.trim().toLowerCase();
+  var trows = ownerStats.filter(function(o){
+    return !q || o.owner.toLowerCase().indexOf(q)>=0 || o.cats.some(function(c){return c.toLowerCase().indexOf(q)>=0;});
+  }).sort(function(a,b){ return sk==="owner"?a.owner.localeCompare(b.owner)*sm:(a[sk]-b[sk])*sm||a.rank-b.rank; });
+  var sCls = function(k){ return "sort"+(sk===k?" "+S.lbSort.d:""); };
+  var maxCnt = ownerStats[0].count;
+  var scopeList = S.lbScope==="top8" ? ownerStats.slice(0,8) : ownerStats;
+  var maxCell = Math.max.apply(null,ownerStats.map(function(o){return Math.max.apply(null,CAT_ORDER.map(function(c){return o.byCat[c]||0;}));}));
+
+  out.innerHTML =
+    '<div class="podium">'+ownerStats.slice(0,3).map(function(o,i){
+      var pairs = o.cats.map(function(c){return [o.byCat[c],catColor(c)];});
+      return '<div class="card pod" style="--paccent:'+o.topColor+'" data-op="'+esc(o.owner)+'">'+
+        '<div class="pod-top">'+
+          '<div class="mini-orb"><div class="orb" style="background:'+conicFromPairs(pairs)+'"></div><span class="orb-core">'+esc(initials(o.owner))+'</span></div>'+
+          '<div style="min-width:0"><b style="font-size:15.5px;letter-spacing:-.3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(o.owner)+'</b><span class="mut">'+esc(o.info.tag||"Top "+o.rank)+'</span></div>'+
+          '<span class="medal">'+medals[i]+'</span>'+
+        '</div>'+
+        '<div class="pod-stats"><div><span class="mut">Files</span><b>'+o.count+'</b></div><div><span class="mut">Share</span><b>'+o.share.toFixed(1)+'%</b></div><div><span class="mut">Cats</span><b>'+o.breadth+'/8</b></div><div><span class="mut">Size</span><b>'+fmtSZ(o.sizeKB).replace(" MB","M").replace(" KB","K")+'</b></div></div>'+
+      '</div>';
+    }).join("")+'</div>'+
+    '<div class="card">'+
+      '<div class="card-head"><div><b>Contribution Composition by Category</b><span class="mut">Click category pills to highlight · click bars to filter Catalog</span></div>'+
+        '<div class="seg"><button class="'+(S.lbScope==="top8"?"on":"")+'" data-sc="top8">Top 8</button><button class="'+(S.lbScope==="all"?"on":"")+'" data-sc="all">All 16</button></div>'+
+      '</div>'+
+      '<div class="pill-wrap" style="margin-bottom:6px">'+CAT_ORDER.map(function(c){
+        var act = S.lbCat===c;
+        return '<button class="pill click'+(act?" active":"")+'" data-lbc="'+esc(c)+'" style="'+(S.lbCat&&!act?"opacity:.4":"")+'"><i style="background:'+catColor(c)+'"></i>'+esc(shortCat(c))+'</button>';
+      }).join("")+(S.lbCat?'<button class="pill click" data-lbc="">✕ Clear</button>':'')+'</div>'+
+      '<div class="box '+(S.lbScope==="all"?"xl":"tall")+'"><canvas id="cStack"></canvas></div>'+
+    '</div>'+
+    '<div class="card" style="padding:14px 4px 4px">'+
+      '<div class="flex" style="justify-content:space-between;padding:0 14px 12px">'+
+        '<b style="font-size:15px">All 16 Contributors</b>'+
+        '<input id="lbQ" value="'+esc(S.lbQ)+'" placeholder="Find contributor..." style="max-width:220px;padding:6px 11px;font-size:12px" aria-label="Search leaderboard">'+
+      '</div>'+
+      '<div class="twrap"><table><thead><tr>'+
+        '<th class="c">Rank</th><th class="'+sCls("owner")+'" data-ls="owner">Participant / Owner</th>'+
+        '<th class="'+sCls("count")+' r" data-ls="count">Files</th><th style="min-width:90px">Vol</th>'+
+        '<th class="'+sCls("share")+' r" data-ls="share">Share</th><th class="'+sCls("sizeKB")+' r" data-ls="sizeKB">Size</th>'+
+        '<th class="'+sCls("breadth")+' c" data-ls="breadth">Cats</th><th>Active Categories</th><th></th>'+
+      '</tr></thead><tbody>'+trows.map(function(o){
+        return '<tr>'+
+          '<td class="c mono b">'+(o.rank<=3?medals[o.rank-1]+" "+o.rank:o.rank)+'</td>'+
+          '<td><b>'+esc(o.owner)+'</b>'+(o.info.note?' <span class="meta-badge event">'+esc(o.info.note)+'</span>':'')+'</td>'+
+          '<td class="r mono b">'+o.count+'</td>'+
+          '<td><span class="strip"><i style="width:'+(o.count/maxCnt*100).toFixed(1)+'%;background:linear-gradient(90deg,var(--rn-accent),var(--rn-purple))"></i></span></td>'+
+          '<td class="r mono">'+o.share.toFixed(1)+'%</td>'+
+          '<td class="r mono">'+fmtSZ(o.sizeKB)+'</td>'+
+          '<td class="c mono b">'+o.breadth+'<span class="mut">/8</span></td>'+
+          '<td><div class="pill-wrap">'+o.cats.map(function(c){
+            return '<button class="pill click" style="font-size:10.5px;padding:2px 8px" data-co="'+esc(c)+'|'+esc(o.owner)+'"><i style="background:'+catColor(c)+'"></i>'+esc(shortCat(c))+' '+o.byCat[c]+'</button>';
+          }).join("")+'</div></td>'+
+          '<td class="r"><button class="sm" data-op="'+esc(o.owner)+'">Profile</button></td>'+
+        '</tr>';
+      }).join("")+'</tbody></table></div>'+
+    '</div>'+
+    '<div class="card" style="padding:14px 4px 8px">'+
+      '<div style="padding:0 14px 10px"><b style="font-size:15px">Activity Matrix</b> <span class="mut">All 8 categories · click any non-zero cell to filter File Catalog</span></div>'+
+      '<div class="twrap"><table class="hm"><thead><tr><th class="hmn">Contributor</th>'+CAT_ORDER.map(function(c){
+        var abbr = ({"Hackathons":"Hack","Online Courses":"Course","FDPs":"FDP","Workshops & Webinars":"Wksp","Internships":"Intern","Campus Ambassador & Leadership":"Lead","Competitions & Open Source":"Comp","Outreach Programs":"Outr"})[c]||shortCat(c);
+        return '<th title="'+esc(c)+'"><span class="hm-cat-lbl"><i style="background:'+catColor(c)+'"></i>'+esc(abbr)+'</span></th>';
+      }).join("")+'<th class="hmt">Total</th></tr></thead><tbody>'+
+        ownerStats.map(function(o){
+          var nm = o.owner.indexOf("TCET Outreach Team")===0
+            ? 'TCET Outreach Team<span class="hm-sub">Syed Khaja Pasha</span>'
+            : esc(o.owner);
+          return '<tr><td class="hmn" title="'+esc(o.owner)+'">'+nm+'</td>'+CAT_ORDER.map(function(c){
+            var n=o.byCat[c]||0;
+            if(!n) return '<td><button class="hmb z" disabled>·</button></td>';
+            var a = 0.22 + Math.sqrt(n/maxCell)*0.72;
+            return '<td><button class="hmb" style="background:color-mix(in srgb,var(--rn-accent) '+Math.round(a*100)+'%,transparent);color:'+(a>0.52?'#fff':'var(--ui-foreground)')+'" data-co="'+esc(c)+'|'+esc(o.owner)+'" title="'+esc(o.owner)+' · '+esc(c)+': '+n+'">'+n+'</button></td>';
+          }).join("")+'<td class="hmt mono b">'+o.count+'</td></tr>';
+        }).join("")+
+      '</tbody><tfoot><tr><td class="hmn">Category Total</td>'+CAT_ORDER.map(function(c){
+        var tot = catStats.find(function(x){return x.name===c;}).count;
+        return '<td class="mono">'+tot+'</td>';
+      }).join("")+'<td class="hmt mono">'+TOTAL+'</td></tr></tfoot></table></div>'+
+    '</div>';
+
+  out.querySelectorAll("[data-op]").forEach(function(b){ b.onclick=function(){openProfileSheet(b.dataset.op);}; });
+  out.querySelectorAll("[data-sc]").forEach(function(b){ b.onclick=function(){S.lbScope=b.dataset.sc;renderLead();}; });
+  out.querySelectorAll("[data-lbc]").forEach(function(b){ b.onclick=function(){var c=b.dataset.lbc; S.lbCat=(!c||S.lbCat===c)?null:c; renderLead();}; });
+  out.querySelectorAll("[data-co]").forEach(function(b){ b.onclick=function(){var p=b.dataset.co.split("|"); jumpCatalog({cat:p[0],owner:p[1]});}; });
+  out.querySelectorAll("[data-ls]").forEach(function(th){ th.onclick=function(){
+    var k=th.dataset.ls;
+    S.lbSort = S.lbSort.k===k ? {k:k,d:S.lbSort.d==="asc"?"desc":"asc"} : {k:k,d:k==="owner"?"asc":"desc"};
+    renderLead();
+  }; });
+  var qi = el("lbQ");
+  qi.oninput = function(){
+    var pos = qi.selectionStart; S.lbQ = qi.value; renderLead();
+    var qi2 = el("lbQ"); if(qi2){ qi2.focus(); qi2.setSelectionRange(pos,pos); }
+  };
+
+  killCharts();
+  var mut = rgb("var(--ui-muted-foreground)"), line = rgb("var(--ui-border)");
+  var datasets = CAT_ORDER.map(function(c){
+    return {
+      label:shortCat(c),
+      data:scopeList.map(function(o){return o.byCat[c]||0;}),
+      backgroundColor:rgb(catColor(c)),
+      borderRadius:4,
+      hidden:!!(S.lbCat && S.lbCat!==c)
+    };
+  });
+  drawChart("cStack",{
+    type:"bar",
+    data:{labels:scopeList.map(function(o){return o.owner.length>20?o.owner.slice(0,18)+"…":o.owner;}),datasets:datasets},
+    options:{
+      indexAxis:"y",maintainAspectRatio:false,animation:{duration:400},
+      onClick:function(e,els){ if(els.length) jumpCatalog({owner:scopeList[els[0].index].owner,cat:CAT_ORDER[els[0].datasetIndex]}); },
+      plugins:{legend:{display:false}},
+      scales:{x:{stacked:true,beginAtZero:true,ticks:{color:mut},grid:{color:line}},y:{stacked:true,ticks:{color:mut},grid:{display:false}}}
+    }
+  },function(){
+    return scopeList.map(function(o){
+      return '<div class="goal"><div class="goal-top"><span>'+esc(o.owner)+'</span><span class="mono">'+o.count+'</span></div><div class="strip">'+CAT_ORDER.map(function(c){var n=o.byCat[c]||0; return n?'<i style="width:'+(n/maxCnt*100).toFixed(1)+'%;background:'+catColor(c)+'"></i>':'';}).join("")+'</div></div>';
+    }).join("");
+  });
+}
+
+/* VIEW 3: FILE CATALOG */
+function initCatalogDropdowns(){
+  el("fCat").innerHTML = '<option value="">All Categories (8)</option>'+CAT_ORDER.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("");
+  el("fOwner").innerHTML = '<option value="">All Contributors (16)</option>'+ownerStats.map(function(o){return '<option value="'+esc(o.owner)+'">'+esc(o.owner)+' ('+o.count+')</option>';}).join("");
+  el("fType").innerHTML = '<option value="">All Formats (6)</option>'+fmtStats.map(function(f){return '<option value="'+f.type+'">'+f.type+' ('+f.count+')</option>';}).join("");
+  updateSubDropdown();
+}
+function updateSubDropdown(){
+  var pool = S.f.cat ? RECORDS.filter(function(r){return r.category===S.f.cat;}) : RECORDS;
+  var m = {}; pool.forEach(function(r){m[r.subfolder]=1;});
+  var subs = Object.keys(m).sort();
+  if(S.f.sub && subs.indexOf(S.f.sub)<0) S.f.sub="";
+  el("fSub").innerHTML = '<option value="">All Subfolders ('+subs.length+')</option>'+subs.map(function(s){return '<option value="'+esc(s)+'"'+(S.f.sub===s?" selected":"")+'>'+esc(s)+'</option>';}).join("");
+}
+function getFiltered(){
+  var q = S.f.q.trim().toLowerCase();
+  var list = RECORDS.filter(function(r){
+    if(S.f.cat && r.category!==S.f.cat) return false;
+    if(S.f.sub && r.subfolder!==S.f.sub) return false;
+    if(S.f.owner && r.owner!==S.f.owner) return false;
+    if(S.f.type && r.type!==S.f.type) return false;
+    if(q && (r.title+" "+r.fileName+" "+r.owner+" "+r.category+" "+r.subfolder+" "+r.type).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var pair = (S.fView==="flat" ? S.flatSort.k+"-"+S.flatSort.d : S.f.sort).split("-");
+  var k=pair[0], m=pair[1]==="asc"?1:-1;
+  return list.sort(function(a,b){
+    if(k==="id") return (a.id-b.id)*m;
+    if(k==="size"||k==="sizeKB") return (a.sizeKB-b.sizeKB)*m;
+    if(k==="title") return a.title.localeCompare(b.title)*m;
+    if(k==="owner") return a.owner.localeCompare(b.owner)*m||a.id-b.id;
+    if(k==="category") return a.category.localeCompare(b.category)*m||a.id-b.id;
+    if(k==="type") return a.type.localeCompare(b.type)*m||a.id-b.id;
+    return a.id-b.id;
+  });
+}
+function fileRow(r, showCat){
+  return '<tr>'+
+    '<td class="c mono mut">'+r.id+'</td>'+
+    (showCat?'<td><span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:'+catColor(r.category)+'"></i>'+esc(shortCat(r.category))+'</span></td>':'')+
+    '<td class="mut" style="max-width:170px">'+esc(r.subfolder)+'</td>'+
+    '<td style="white-space:nowrap;font-weight:600">'+esc(r.owner)+'</td>'+
+    '<td style="max-width:380px"><span class="doc-t">'+esc(r.title)+(!r.catExists?'<span class="wtag" title="Windows 266-char MAX_PATH — linked to By Individual copy">MAX_PATH</span>':'')+'</span><span class="doc-s">'+esc(r.fileName)+'</span></td>'+
+    '<td class="c"><span class="tbadge t-'+r.type+'">'+r.type+'</span></td>'+
+    '<td class="r mono" style="white-space:nowrap">'+fmtKB(r.sizeKB)+'</td>'+
+    '<td class="r" style="white-space:nowrap">'+(canPrev(r.type)?'<button class="sm" data-pv="'+r.id+'" title="Preview">👁</button> ':'')+'<a class="sm" style="display:inline-flex;padding:5px 9px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+enc(r.href)+'" target="_blank" rel="noopener">↗</a></td>'+
+  '</tr>';
+}
+function renderFiles(){
+  var list = getFiltered();
+  var kb = list.reduce(function(s,r){return s+r.sizeKB;},0);
+  var hasF = !!(S.f.q||S.f.cat||S.f.sub||S.f.owner||S.f.type);
+  el("fCount").textContent = list.length+" / "+TOTAL+" · "+fmtSZ(kb);
+  var chips = [];
+  if(S.f.q) chips.push(["q",'“'+S.f.q+'”']);
+  if(S.f.cat) chips.push(["cat",shortCat(S.f.cat)]);
+  if(S.f.sub) chips.push(["sub",S.f.sub]);
+  if(S.f.owner) chips.push(["owner",S.f.owner]);
+  if(S.f.type) chips.push(["type",S.f.type]);
+  el("fChips").innerHTML = chips.map(function(c){
+    return '<button class="pill active click" style="padding:2px 9px;font-size:11px" data-clr="'+c[0]+'">'+esc(c[1])+' ×</button>';
+  }).join("") + (chips.length?'<button class="sm" id="clrAll">Reset</button>':'');
+  el("fChips").querySelectorAll("[data-clr]").forEach(function(b){ b.onclick=function(){
+    var k=b.dataset.clr; S.f[k]="";
+    if(k==="q") el("fSearch").value="";
+    if(k==="cat"){ el("fCat").value=""; updateSubDropdown(); }
+    if(k==="sub") el("fSub").value="";
+    if(k==="owner") el("fOwner").value="";
+    if(k==="type") el("fType").value="";
+    renderFiles();
+  }; });
+  if(el("clrAll")) el("clrAll").onclick = function(){ jumpCatalog({}); };
+
+  el("btnExpCat").classList.toggle("hide",S.fView!=="grouped");
+  el("btnColCat").classList.toggle("hide",S.fView!=="grouped");
+  var out = el("filesOut");
+  if(!list.length){
+    out.innerHTML = '<div class="card" style="text-align:center;padding:42px"><b style="font-size:16px">No matching records</b><div class="mut" style="margin:6px 0 14px">Try changing your search or clearing filters.</div><button class="on" id="noResRst">Reset Filters</button></div>';
+    el("noResRst").onclick = function(){ jumpCatalog({}); };
+    return;
+  }
+  if(S.fView==="flat"){
+    var sCls = function(k){ return "sort"+(S.flatSort.k===k?" "+S.flatSort.d:""); };
+    out.innerHTML = '<div class="card" style="padding:8px 4px 4px"><div class="twrap"><table><thead><tr>'+
+      '<th class="'+sCls("id")+' c" data-fs="id">#</th><th class="'+sCls("category")+'" data-fs="category">Category</th><th>Subfolder</th><th class="'+sCls("owner")+'" data-fs="owner">Owner</th><th class="'+sCls("title")+'" data-fs="title">Document</th><th class="'+sCls("type")+' c" data-fs="type">Type</th><th class="'+sCls("sizeKB")+' r" data-fs="sizeKB">Size</th><th class="r">Open</th>'+
+    '</tr></thead><tbody>'+list.map(function(r){return fileRow(r,true);}).join("")+'</tbody></table></div></div>';
+    out.querySelectorAll("[data-fs]").forEach(function(th){ th.onclick=function(){
+      var k=th.dataset.fs;
+      S.flatSort = S.flatSort.k===k ? {k:k,d:S.flatSort.d==="asc"?"desc":"asc"} : {k:k,d:k==="sizeKB"?"desc":"asc"};
+      renderFiles();
+    }; });
+  } else {
+    out.innerHTML = CAT_ORDER.map(function(cat){
+      var items = list.filter(function(r){return r.category===cat;});
+      if(!items.length) return "";
+      var gkb = items.reduce(function(s,r){return s+r.sizeKB;},0);
+      var open = hasF || !!S.fOpen[cat];
+      return '<div class="acc'+(open?" open":"")+'" data-ac="'+esc(cat)+'">'+
+        '<button class="acc-h">'+
+          '<div class="flex" style="gap:10px"><span class="chev">▶</span><i style="width:9px;height:9px;border-radius:50%;background:'+catColor(cat)+';display:inline-block"></i><b style="font-size:14.5px">'+esc(cat)+'</b><span class="mut mono" style="font-size:10.5px">'+esc(CAT_CODE[cat])+'</span></div>'+
+          '<span class="mut mono"><b>'+items.length+'</b> files · '+fmtSZ(gkb)+'</span>'+
+        '</button>'+
+        '<div class="acc-b"><div class="twrap"><table><thead><tr><th class="c">#</th><th>Subfolder</th><th>Owner</th><th>Document</th><th class="c">Type</th><th class="r">Size</th><th class="r">Open</th></tr></thead><tbody>'+
+          items.map(function(r){return fileRow(r,false);}).join("")+
+        '</tbody></table></div></div>'+
+      '</div>';
+    }).join("");
+    out.querySelectorAll(".acc-h").forEach(function(b){ b.onclick=function(){
+      var a=b.parentNode, c=a.dataset.ac, o=!a.classList.contains("open");
+      a.classList.toggle("open",o); S.fOpen[c]=o;
+    }; });
+  }
+  out.querySelectorAll("[data-pv]").forEach(function(b){ b.onclick=function(){ openPreview(Number(b.dataset.pv)); }; });
+}
+
+/* VIEW 4: INDIVIDUALS (Upgraded Cards + Category Filter + List View) */
+function renderPeople(){
+  var multiCnt = ownerStats.filter(function(o){return o.breadth>=3;}).length;
+  var top3Share = ownerStats.slice(0,3).reduce(function(s,o){return s+o.share;},0);
+  el("peopleStats").innerHTML =
+    '<span class="pstat"><b>'+ownerStats.length+'</b> profiles (15 named + Team)</span>'+
+    '<span class="pstat"><b>'+multiCnt+'</b> active in 3+ categories</span>'+
+    '<span class="pstat">Top 3 hold <b>'+top3Share.toFixed(1)+'%</b> of records</span>'+
+    '<span class="pstat">Avg <b>'+(TOTAL/ownerStats.length).toFixed(1)+'</b> files / profile</span>';
+
+  el("pCatBar").innerHTML =
+    '<button class="pill click'+(!S.pCat?" active":"")+'" data-pcat="">All ('+ownerStats.length+')</button>'+
+    '<button class="pill click'+(S.pCat==="__multi"?" active":"")+'" data-pcat="__multi"><i style="background:var(--rn-green)"></i>Multi-Category 3+ ('+multiCnt+')</button>'+
+    CAT_ORDER.map(function(c){
+      var cnt = ownerStats.filter(function(o){return o.byCat[c];}).length;
+      return '<button class="pill click'+(S.pCat===c?" active":"")+'" data-pcat="'+esc(c)+'"><i style="background:'+catColor(c)+'"></i>'+esc(shortCat(c))+' ('+cnt+')</button>';
+    }).join("");
+  el("pCatBar").querySelectorAll("[data-pcat]").forEach(function(b){ b.onclick=function(){S.pCat=b.dataset.pcat;renderPeople();}; });
+
+  el("pClear").classList.toggle("hide",!S.pQ);
+
+  var q = S.pQ.trim().toLowerCase();
+  var list = ownerStats.filter(function(o){
+    if(S.pCat==="__multi" && o.breadth<3) return false;
+    if(S.pCat && S.pCat!=="__multi" && !o.byCat[S.pCat]) return false;
+    if(q && (o.owner+" "+o.info.role+" "+o.info.hl+" "+o.items.map(function(i){return i.title;}).join(" ")).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  }).slice();
+
+  if(S.pSort==="size-desc") list.sort(function(a,b){return b.sizeKB-a.sizeKB;});
+  else if(S.pSort==="breadth-desc") list.sort(function(a,b){return b.breadth-a.breadth||b.count-a.count;});
+  else if(S.pSort==="name-asc") list.sort(function(a,b){return a.owner.localeCompare(b.owner);});
+
+  var out = el("peopleOut");
+  if(!list.length){
+    out.innerHTML = '<div class="card" style="text-align:center;padding:42px"><b style="font-size:16px">No matching contributors</b><div class="mut" style="margin:6px 0 14px">Try clearing your search or category filter.</div><button class="on" id="pNoRes">Show All 16</button></div>';
+    el("pNoRes").onclick = function(){ S.pQ=""; S.pCat=""; el("pSearch").value=""; renderPeople(); };
+    return;
+  }
+
+  if(S.pView==="list"){
+    out.innerHTML = '<div class="plist">'+list.map(function(o){
+      var pairs = o.cats.map(function(c){return [o.byCat[c],catColor(c)];});
+      return '<div class="plist-row" data-op="'+esc(o.owner)+'">'+
+        '<div class="flex" style="gap:11px;flex-wrap:nowrap;min-width:0">'+
+          '<div class="mini-orb" style="width:42px;height:42px"><div class="orb" style="background:'+conicFromPairs(pairs)+'"></div><span class="orb-core" style="width:29px;height:29px;font-size:10px">'+esc(initials(o.owner))+'</span></div>'+
+          '<div style="min-width:0"><div class="b" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(o.owner)+'</div><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(o.info.role)+'</div></div>'+
+        '</div>'+
+        '<div class="pl-mid"><div class="strip thin" style="margin-bottom:5px">'+o.cats.map(function(c){return '<i style="width:'+(o.byCat[c]/o.count*100).toFixed(1)+'%;background:'+catColor(c)+'"></i>';}).join("")+'</div><div class="mut">'+o.breadth+' categor'+(o.breadth===1?"y":"ies")+(o.info.note?' · '+esc(o.info.note):'')+'</div></div>'+
+        '<div class="pl-hide" style="text-align:right"><div class="mono b">'+o.count+' file'+(o.count===1?"":"s")+'</div><div class="mut mono">'+fmtSZ(o.sizeKB)+'</div></div>'+
+        '<div class="flex" style="gap:8px;flex-wrap:nowrap">'+rankBadge(o.rank)+'<span class="arrow-btn">→</span></div>'+
+      '</div>';
+    }).join("")+'</div>';
+  } else {
+    out.innerHTML = '<div class="pgrid">'+list.map(function(o){
+      var pairs = o.cats.map(function(c){return [o.byCat[c],catColor(c)];});
+      var mixSegs = o.cats.map(function(c){
+        return '<i style="width:'+(o.byCat[c]/o.count*100).toFixed(1)+'%;background:'+catColor(c)+'" title="'+esc(c)+': '+o.byCat[c]+'"></i>';
+      }).join("");
+      return '<div class="card pcard" style="--paccent:'+o.topColor+'" data-op="'+esc(o.owner)+'">'+
+        '<div class="pcard-top">'+
+          '<div class="mini-orb"><div class="orb" style="background:'+conicFromPairs(pairs)+'"></div><span class="orb-core">'+esc(initials(o.owner))+'</span></div>'+
+          '<div class="pcard-id">'+
+            '<div class="pcard-name">'+esc(o.owner)+'</div>'+
+            '<div class="pcard-sub">'+
+              rankBadge(o.rank)+
+              '<span class="meta-badge">'+o.breadth+' categor'+(o.breadth===1?"y":"ies")+'</span>'+
+              (o.info.note?'<span class="meta-badge event">'+esc(o.info.note)+'</span>':'')+
+            '</div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="pcard-role">'+esc(o.info.role)+'</div>'+
+        '<div class="pcard-pills">'+
+          o.cats.slice(0,3).map(function(c){return '<span class="pill"><i style="background:'+catColor(c)+'"></i>'+esc(shortCat(c))+' '+o.byCat[c]+'</span>';}).join("")+
+          (o.cats.length>3?'<span class="pcard-more">+'+(o.cats.length-3)+' more</span>':'')+
+        '</div>'+
+        '<div class="pcard-mix">'+
+          '<div class="strip thin">'+mixSegs+'</div>'+
+          '<div class="pcard-ft">'+
+            '<div class="pcard-metrics"><span class="cnt">'+o.count+' file'+(o.count===1?"":"s")+'</span><span class="pct">'+o.share.toFixed(1)+'%</span></div>'+
+            '<div class="pcard-right"><span class="pcard-sz">'+fmtSZ(o.sizeKB)+'</span><span class="arrow-btn">→</span></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    }).join("")+'</div>';
+  }
+
+  out.querySelectorAll("[data-op]").forEach(function(c){ c.onclick=function(){openProfileSheet(c.dataset.op);}; });
+}
+
+/* Wire Catalog & People controls */
+initCatalogDropdowns();
+el("fSearch").oninput = function(e){ S.f.q=e.target.value; renderFiles(); };
+el("fCat").onchange = function(e){ S.f.cat=e.target.value; updateSubDropdown(); renderFiles(); };
+el("fSub").onchange = function(e){ S.f.sub=e.target.value; renderFiles(); };
+el("fOwner").onchange = function(e){ S.f.owner=e.target.value; renderFiles(); };
+el("fType").onchange = function(e){ S.f.type=e.target.value; renderFiles(); };
+el("fSort").onchange = function(e){ S.f.sort=e.target.value; var p=e.target.value.split("-"); S.flatSort={k:p[0]==="size"?"sizeKB":p[0],d:p[1]}; renderFiles(); };
+document.querySelectorAll("[data-fview]").forEach(function(b){ b.onclick=function(){
+  document.querySelectorAll("[data-fview]").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); S.fView=b.dataset.fview; renderFiles();
+}; });
+el("btnExpCat").onclick = function(){ CAT_ORDER.forEach(function(c){S.fOpen[c]=true;}); renderFiles(); };
+el("btnColCat").onclick = function(){ S.fOpen={}; renderFiles(); };
+
+el("pSearch").oninput = function(e){ S.pQ=e.target.value; renderPeople(); };
+el("pClear").onclick = function(){ S.pQ=""; el("pSearch").value=""; renderPeople(); el("pSearch").focus(); };
+el("pSort").onchange = function(e){ S.pSort=e.target.value; renderPeople(); };
+document.querySelectorAll("[data-pview]").forEach(function(b){ b.onclick=function(){
+  document.querySelectorAll("[data-pview]").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); S.pView=b.dataset.pview; renderPeople();
+}; });
+
+/* Keyboard */
+document.addEventListener("keydown",function(e){
+  if(el("sheet").classList.contains("open")){
+    if(e.key==="Escape") closeSheet();
+    else if(e.key==="ArrowLeft" && el("pvPrev") && S.prevIdx>0){ S.prevIdx--; drawPreview(); }
+    else if(e.key==="ArrowRight" && el("pvNext") && S.prevIdx<S.prevList.length-1){ S.prevIdx++; drawPreview(); }
+    return;
+  }
+  if(e.key==="/" && ["INPUT","SELECT","TEXTAREA"].indexOf(document.activeElement.tagName)<0){
+    e.preventDefault(); goTab("files"); setTimeout(function(){el("fSearch").focus();},120);
+  }
+});
+
+function render(){
+  killCharts();
+  if(S.view==="overview") renderOverview();
+  else if(S.view==="cats") renderCats();
+  else if(S.view==="lead") renderLead();
+  else if(S.view==="files") renderFiles();
+  else if(S.view==="people") renderPeople();
+}
+
+goTab("overview");
+})();
+</script>
+</body>
+</html>
