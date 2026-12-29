@@ -1,0 +1,10 @@
+{
+  "name": "TCET Q3 2026 Achievement Report",
+  "short_name": "TCET Q3",
+  "description": "Offline-ready dashboard for Trinity College of Engineering & Technology Q3 2026 achievements, courses, hackathons, and reports.",
+  "start_url": "./Q3_2026_Dashboard.html",
+  "display": "standalone",
+  "background_color": "#0a0b0f",
+  "theme_color": "#2563eb",
+  "icons": []
+}

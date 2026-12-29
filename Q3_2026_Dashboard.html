@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q3 2026 Report — TCET Dashboard</title>
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 <style>
 html,body{margin:0;padding:0!important;background:transparent;height:100%}
 #app{
@@ -292,8 +298,14 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
 .t-PNG{color:var(--rn-blue);background:color-mix(in srgb,var(--rn-blue) 14%,transparent)}
 .t-JPG{color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 14%,transparent)}
 .t-JPEG{color:var(--rn-teal);background:color-mix(in srgb,var(--rn-teal) 14%,transparent)}
-.t-DOCX{color:var(--rn-indigo);background:color-mix(in srgb,var(--rn-indigo) 14%,transparent)}
-.t-MP4{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent)}
+.t-DOCX,.t-DOC{color:var(--rn-indigo);background:color-mix(in srgb,var(--rn-indigo) 14%,transparent)}
+.t-XLSX,.t-XLS,.t-ODS,.t-CSV,.t-TSV{color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 14%,transparent)}
+.t-PPTX,.t-PPT{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 14%,transparent)}
+.t-WEBP,.t-GIF,.t-SVG,.t-BMP,.t-ICO,.t-AVIF{color:var(--rn-cyan);background:color-mix(in srgb,var(--rn-cyan) 14%,transparent)}
+.t-MP4,.t-WEBM,.t-OGV,.t-MOV{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent)}
+.t-MP3,.t-WAV,.t-OGG,.t-M4A,.t-AAC,.t-FLAC{color:var(--rn-pink);background:color-mix(in srgb,var(--rn-pink) 14%,transparent)}
+.t-TXT,.t-MD,.t-JSON,.t-XML,.t-HTML,.t-CSS,.t-JS,.t-TS,.t-PY,.t-YAML,.t-YML,.t-LOG,.t-SQL,.t-SH,.t-INI,.t-RTF{color:var(--rn-purple);background:color-mix(in srgb,var(--rn-purple) 14%,transparent)}
+.t-ZIP,.t-RAR,.t-7Z{color:var(--rn-yellow);background:color-mix(in srgb,var(--rn-yellow) 16%,transparent)}
 .wtag{
   display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:5px;
   color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent);
@@ -455,28 +467,63 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
 }
 
 /* Sheet Drawer & Shade */
-#shade{position:absolute;inset:0;background:#0007;backdrop-filter:blur(5px);z-index:10}
+#shade{position:fixed;inset:0;background:rgba(5,7,14,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:20}
 #sheet{
-  position:absolute;left:0;right:0;bottom:0;margin:auto;
-  max-width:680px;max-height:88%;
+  position:fixed;inset:0;margin:auto;
+  width:min(760px,calc(100vw - 32px));
+  height:fit-content;max-height:88vh;
   overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--edge-hi) transparent;
   background:var(--rn-surface-elevated);
-  border:1px solid var(--edge);
-  border-radius:28px 28px 0 0;
-  padding:22px;
-  transform:translateY(106%);
-  transition:transform .38s cubic-bezier(.2,1.08,.3,1);
-  z-index:11;
-  box-shadow:0 -20px 60px -18px #0009;
+  border:1px solid var(--edge-hi);
+  border-radius:24px;
+  padding:22px 24px;
+  transform:scale(.96);opacity:0;pointer-events:none;
+  transition:transform .2s cubic-bezier(.2,1,.3,1),opacity .18s ease;
+  z-index:21;
+  box-shadow:0 32px 90px -20px #000c,0 0 0 1px color-mix(in srgb,var(--rn-accent) 8%,transparent);
 }
-#sheet.open{transform:none}
+#sheet::-webkit-scrollbar{width:6px}
+#sheet::-webkit-scrollbar-thumb{background:var(--edge-hi);border-radius:99px}
+#sheet::-webkit-scrollbar-track{background:transparent}
+#sheet.open{transform:scale(1);opacity:1;pointer-events:auto}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sheet-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .skpi{background:var(--cell);border:1px solid var(--edge);border-radius:14px;padding:10px;text-align:center}
 .skpi .k{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted-foreground);font-weight:700}
 .skpi .v{font:700 15px 'JetBrains Mono',monospace;margin-top:2px}
-.sheet-media{display:flex;justify-content:center;align-items:center;background:var(--rn-surface-sunken);border-radius:18px;padding:10px;border:1px solid var(--edge);min-height:240px}
-.sheet-media img,.sheet-media video{max-width:100%;max-height:60vh;border-radius:12px;display:block}
+.sheet-media{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--rn-surface-sunken);border-radius:18px;padding:10px;border:1px solid var(--edge);min-height:240px;position:relative;overflow:hidden}
+.sheet-media.pv-stretch{display:block;padding:0;min-height:420px;max-height:68vh;overflow:auto}
+.sheet-media img,.sheet-media video{max-width:100%;max-height:62vh;border-radius:12px;display:block;transition:transform .15s ease}
+.sheet-media.pv-img-zoom{display:block;overflow:auto;max-height:65vh}
+.sheet-media.pv-img-zoom img{max-width:none;max-height:none;margin:0 auto}
+.pv-frame{width:100%;height:66vh;min-height:420px;border:0;border-radius:14px;display:block;background:#fff}
+.pv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;background:var(--cell);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:4}
+.pv-doc{padding:20px 24px;color:var(--ui-foreground);font-size:13.5px;line-height:1.6;max-width:860px;margin:0 auto}
+.pv-doc h1,.pv-doc h2,.pv-doc h3,.pv-doc h4{margin:16px 0 8px;line-height:1.25}
+.pv-doc p{margin:0 0 10px}
+.pv-doc img{max-width:100%;height:auto;border-radius:10px;margin:10px 0}
+.pv-doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px;display:block;overflow-x:auto}
+.pv-doc th,.pv-doc td{border:1px solid var(--edge);padding:6px 9px;text-align:left;vertical-align:top}
+.pv-doc th{background:var(--cell);font-weight:700}
+.pv-sheet-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pv-sheet-tabs button{padding:4px 10px;font-size:11.5px;border-radius:9px}
+.pv-sheet-tabs button.active{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent}
+.pv-table-wrap{overflow:auto;max-height:calc(66vh - 48px)}
+.pv-table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+.pv-table th,.pv-table td{border:1px solid var(--edge);padding:5px 9px;white-space:nowrap;text-align:left;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.pv-table thead th{position:sticky;top:0;background:var(--cell-2);font-weight:700;z-index:2;color:var(--ui-foreground)}
+.pv-table tbody td.pv-rn{position:sticky;left:0;background:var(--cell);color:var(--ui-muted-foreground);text-align:center;min-width:36px;z-index:1;font-weight:600}
+.pv-table tbody tr:hover td{background:color-mix(in srgb,var(--rn-accent) 8%,transparent)}
+.pv-code{margin:0;padding:14px 16px;font:500 12px/1.55 'JetBrains Mono',monospace;white-space:pre;overflow:auto;max-height:calc(66vh - 44px);color:var(--ui-foreground)}
+.pv-audio{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 20px;width:100%}
+.pv-audio audio{width:min(460px,100%)}
+.pv-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px 20px;max-width:520px;margin:0 auto}
+.pv-fallback .pv-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--cell-2);border:1px solid var(--edge)}
+.pv-fallback b{font-size:14.5px}
+.pv-fallback p{margin:0;color:var(--ui-muted-foreground);font-size:12.5px;line-height:1.5}
+.pv-drop{border:1.5px dashed var(--edge-hi);border-radius:14px;padding:12px 16px;background:var(--cell);margin-top:4px;font-size:12px;color:var(--ui-muted-foreground);width:100%;max-width:440px}
+.pv-drop.drag{border-color:var(--rn-accent);background:color-mix(in srgb,var(--rn-accent) 10%,transparent);color:var(--ui-foreground)}
 .sitem{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:11px 12px;border-radius:14px;background:var(--cell);
@@ -497,6 +544,119 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
   pointer-events:none;
 }
 #toast.show{opacity:1;visibility:visible;transform:none}
+.net-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--rn-green);flex:none}
+#netPill.is-offline .net-dot{background:var(--rn-orange)}
+#netPill.is-syncing .net-dot{background:var(--rn-blue);animation:netPulse 1s ease-in-out infinite}
+@keyframes netPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--cell);border:1px solid var(--edge);margin-bottom:8px;font-size:12.5px}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ui-foreground);color:var(--ui-background);padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}
+:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--rn-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#app[data-density="compact"] .card{padding:12px 14px;border-radius:16px}
+#app[data-density="compact"] td,#app[data-density="compact"] th{padding-top:6px;padding-bottom:6px;font-size:11.5px}
+#app[data-density="compact"] .sitem{padding:7px 10px;margin-bottom:5px}
+#cmdShade{position:fixed;inset:0;background:rgba(5,7,14,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:11vh 16px 20px}
+#cmdShade.hide{display:none}
+#cmdBox{width:min(600px,100%);background:var(--rn-surface-elevated);color:var(--ui-foreground);border:1px solid var(--edge-hi);border-radius:20px;box-shadow:0 32px 90px -22px #000c,0 0 0 1px color-mix(in srgb,var(--rn-accent) 8%,transparent);overflow:hidden;display:flex;flex-direction:column;max-height:74vh}
+#cmdHead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--edge)}
+#app #cmdInput{flex:1;min-width:0;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ui-foreground);font-size:15px;font-weight:500;padding:4px 0!important;border-radius:0!important;outline:none!important;font-family:inherit}
+#app #cmdInput:focus,#app #cmdInput:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+#cmdList{overflow-y:auto;overflow-x:hidden;padding:6px 8px 8px;max-height:52vh;scrollbar-width:thin;scrollbar-color:var(--edge-hi) transparent}
+#cmdList::-webkit-scrollbar{width:6px}
+#cmdList::-webkit-scrollbar-thumb{background:var(--edge-hi);border-radius:99px}
+#cmdList::-webkit-scrollbar-track{background:transparent}
+.cmd-grp{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ui-muted-foreground);font-weight:700;padding:10px 12px 5px}
+#app .cmd-it{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:11px;border:0;box-shadow:none;background:transparent;color:var(--ui-foreground);text-align:left;cursor:pointer;font-size:13px;font-weight:500;margin:1px 0;transition:background .12s ease}
+#app .cmd-it:hover,#app .cmd-it.sel{background:color-mix(in srgb,var(--rn-accent) 13%,transparent);color:var(--ui-foreground);border:0}
+#app .cmd-it:focus-visible{outline:2px solid var(--rn-accent);outline-offset:-2px}
+#app .cmd-it .cmd-main{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#app .cmd-it .cmd-t{font-weight:600;font-size:13.2px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#app .cmd-it .cmd-sub{font-size:11.3px;line-height:1.3;color:var(--ui-muted-foreground);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cmd-kbd{font:600 10.5px 'JetBrains Mono',monospace;padding:3px 7px;border-radius:7px;background:var(--cell-2);border:1px solid var(--edge);color:var(--ui-muted-foreground);flex:none;white-space:nowrap}
+#cmdFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;border-top:1px solid var(--edge);background:var(--cell);font-size:11.2px;color:var(--ui-muted-foreground)}
+#dropOverlay{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--rn-accent) 16%,rgba(8,10,18,.78));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none}
+#dropOverlay.hide{display:none}
+.drop-card{border:2.5px dashed rgba(255,255,255,.75);border-radius:26px;padding:42px 36px;text-align:center;color:#fff;max-width:460px;background:rgba(15,23,42,.45)}
+.drop-card b{display:block;font-size:20px;margin:10px 0 6px}
+.drop-card span{font-size:13px;opacity:.88}
+.kbd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--edge);font-size:12.5px}
+.kbd-row:last-child{border-bottom:0}
+.diff-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.diff-pick select{width:100%;min-width:0}
+.diff-tbl{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--cell)}
+.diff-row{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;padding:8px 10px;border-bottom:1px solid var(--edge);font-size:12px;align-items:center}
+.diff-row:last-child{border-bottom:0}
+.diff-row.diff-hd{background:var(--cell-2);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted-foreground)}
+.diff-row.diff-chg{background:color-mix(in srgb,var(--rn-orange) 10%,transparent)}
+.diff-row.diff-same{opacity:.78}
+.diff-k{font-weight:700;color:var(--ui-muted-foreground);font-size:11px}
+.diff-delta{font:700 11px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--rn-accent) 14%,transparent);color:var(--rn-accent)}
+@media(max-width:600px){.diff-pick{grid-template-columns:1fr}.diff-row{grid-template-columns:72px 1fr 1fr;font-size:11px}}
+.sheet-head b{display:block;font-size:16px;line-height:1.25}
+.sheet-head .mut{display:block;margin-top:2px;font-size:12.5px;line-height:1.35}
+#sheet.sheet-center{
+  inset:0!important;margin:auto!important;
+  width:min(600px,calc(100vw - 32px))!important;
+  height:fit-content!important;max-height:88vh!important;
+  border-radius:24px!important;padding:22px 24px!important;
+  border:1px solid var(--edge-hi)!important;
+  box-shadow:0 32px 90px -20px #000c,0 0 0 1px color-mix(in srgb,var(--rn-accent) 8%,transparent)!important;
+  transform:scale(.96);opacity:0;pointer-events:none;
+  transition:transform .18s ease,opacity .18s ease;
+}
+#sheet.sheet-center.open{transform:scale(1);opacity:1;pointer-events:auto}
+.up-dz{border:1.8px dashed var(--edge-hi);border-radius:18px;padding:24px 18px;text-align:center;background:color-mix(in srgb,var(--rn-accent) 3%,var(--cell));cursor:pointer;transition:border-color .16s,background .16s,transform .12s;margin-bottom:16px}
+.up-dz:hover,.up-dz.drag{border-color:var(--rn-accent);background:color-mix(in srgb,var(--rn-accent) 10%,transparent);transform:translateY(-1px)}
+.up-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin:0 auto 10px;background:color-mix(in srgb,var(--rn-accent) 13%,transparent);border:1px solid color-mix(in srgb,var(--rn-accent) 26%,transparent)}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.up-fld{display:flex;flex-direction:column;gap:5px}
+.up-fld label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ui-muted-foreground)}
+.up-fld select,.up-fld input{width:100%;min-width:0;height:40px;padding:0 12px;border-radius:12px}
+/* Modern Styled Dropdowns (<select> & ::picker) */
+#app select{
+  background-color:var(--rn-surface-elevated);
+  color:var(--ui-foreground);
+  border:1px solid var(--edge-hi);
+  border-radius:12px;
+  cursor:pointer;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+#app select:hover{border-color:color-mix(in srgb,var(--rn-accent) 45%,var(--edge-hi));background-color:var(--cell)}
+#app select:focus-visible{border-color:var(--rn-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--rn-accent) 18%,transparent);outline:none}
+#app select option{background:var(--rn-surface-elevated);color:var(--ui-foreground);padding:8px 12px;font-weight:500}
+@supports (appearance:base-select){
+  #app select,#app select::picker(select){appearance:base-select}
+  #app select{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;line-height:1.25}
+  #app select::picker-icon{color:var(--ui-muted-foreground);transition:transform .16s ease;font-size:11px}
+  #app select:open::picker-icon{transform:rotate(180deg);color:var(--rn-accent)}
+  #app select::picker(select){
+    position-area:bottom span-right;
+    position-try-fallbacks:none;
+    margin:6px 0 0;padding:5px;
+    min-width:anchor-size(width);max-width:min(420px,calc(100vw - 32px));
+    max-height:min(340px,44vh);overflow-y:auto;
+    background:var(--rn-surface-elevated);
+    color:var(--ui-foreground);
+    border:1px solid var(--edge-hi);
+    border-radius:14px;
+    box-shadow:0 20px 54px -16px #000b,0 0 0 1px color-mix(in srgb,var(--rn-accent) 8%,transparent);
+    scrollbar-width:thin;scrollbar-color:var(--edge-hi) transparent;
+  }
+  #app select option{
+    border-radius:9px;padding:7px 10px;margin:1px 0;font-size:12.5px;font-weight:500;
+    cursor:pointer;transition:background .1s ease,color .1s ease;
+  }
+  #app select option:hover,#app select option:focus{background:color-mix(in srgb,var(--rn-accent) 13%,transparent);color:var(--ui-foreground);outline:none}
+  #app select option:checked{background:color-mix(in srgb,var(--rn-accent) 16%,transparent);color:var(--rn-accent);font-weight:700}
+  #app select option::checkmark{color:var(--rn-accent);font-weight:800;margin-right:6px}
+}
+.up-path{font:500 11px/1.5 'JetBrains Mono',monospace;background:var(--cell);border:1px solid var(--edge);border-radius:14px;padding:11px 13px;color:var(--ui-muted-foreground);margin:10px 0 16px;word-break:break-all}
+.up-path b{color:var(--ui-foreground)}
+.up-tag{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:5px;color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 15%,transparent)}
+@media(max-width:600px){.up-grid{grid-template-columns:1fr}#sheet.sheet-center{padding:18px 16px!important}}
+.hbtn .kbd-hint{font:600 10px 'JetBrains Mono',monospace;opacity:.7;padding:1px 5px;border-radius:5px;border:1px solid var(--edge);margin-left:2px}
+@media(max-width:600px){.hbtn .kbd-hint{display:none}}
 
 /* Responsive Breakpoints */
 @media(max-width:1100px){
@@ -529,7 +689,6 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
   #app #fab{width:100%;height:48px;margin-top:auto}
   .pane{padding-bottom:32px}
   #toast{bottom:22px;left:96px}
-  #sheet{top:0;left:auto;margin:0;width:min(540px,92vw);max-width:none;max-height:none;height:100%;border-radius:28px 0 0 28px;transform:translateX(106%)}
 }
 @media(min-width:1024px){
   #app{grid-template-columns:218px minmax(0,1fr)}
@@ -558,16 +717,30 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
 </head>
 <body>
 <div id="app">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <input type="file" id="globalFileInput" style="display:none" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.bmp,.pdf,.docx,.doc,.xlsx,.xls,.ods,.csv,.tsv,.txt,.md,.json,.xml,.html,.css,.js,.py,.mp4,.webm,.mp3,.wav,.ogg,.m4a,.pptx,.ppt,.zip">
+  <div id="dropOverlay" class="hide" aria-hidden="true"><div class="drop-card"><div style="font-size:44px">📂</div><b>Drop to Preview Instantly</b><span>Supports PNG, JPG, PDF, DOCX, XLSX, XLS, CSV, TXT, MP4, MP3 &amp; more</span></div></div>
+  <div id="cmdShade" class="hide" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div id="cmdBox">
+      <div id="cmdHead"><span aria-hidden="true" style="opacity:.7">⌕</span><input id="cmdInput" placeholder="Jump to any file, contributor, category, or action…" autocomplete="off" aria-label="Command search" aria-controls="cmdList"><span class="cmd-kbd">ESC</span></div>
+      <div id="cmdList" role="listbox"></div>
+      <div id="cmdFoot"><span><span class="cmd-kbd">↑↓</span> navigate · <span class="cmd-kbd">Enter</span> open</span><span class="flex" style="gap:8px"><button class="sm" id="cmdAllBtn" style="padding:3px 9px;font-size:11px;border-radius:7px">All Commands</button><span>TCET Q3 · 92 records</span></span></div>
+    </div>
+  </div>
   <header>
     <div class="title-wrap">
       <div class="title-ico" id="titleIco"></div>
       <div id="title"></div>
     </div>
+    <button class="hbtn" id="btnUpload" title="Upload &amp; organize files (Ctrl+U)" aria-label="Upload and organize files"><span>＋</span><span class="hlbl">Upload</span></button>
+    <button class="hbtn" id="btnCmd" title="Quick search &amp; commands (Ctrl+K)" aria-label="Open command palette"><span>⌕</span><span class="hlbl">Search</span><span class="kbd-hint">Ctrl K</span></button>
+    <button class="hbtn" id="btnDensity" title="Toggle compact/comfortable density" aria-label="Toggle layout density"><span>▤</span><span class="hlbl" id="denLbl">Comfy</span></button>
+    <button class="hbtn" id="netPill" title="Offline status &amp; sync" aria-label="Offline status and sync"><span class="net-dot"></span><span class="hlbl" id="netLbl">Online</span></button>
     <button class="hbtn" id="btnCsv" title="Export full CSV"><span>⬇</span><span class="hlbl">CSV</span></button>
     <button class="hbtn ico" id="btnTheme" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
   </header>
 
-  <main>
+  <main id="mainContent" tabindex="-1">
     <section class="pane" id="v-overview"></section>
     <section class="pane hide" id="v-cats"></section>
     <section class="pane hide" id="v-lead"></section>
@@ -662,7 +835,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--ce
 (function(){
 "use strict";
 
-var RECORDS = [{"id": 1, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Agentic AI Hackathon Certificate - Saniya", "type": "JPEG", "sizeKB": 83.8, "fileName": "Agentic AI Hackathon Certificate - Saniya.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Agentic AI Hackathon Certificate - Saniya.jpeg"}, {"id": 2, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Adulla Abhishek", "title": "AI BuildFest 2026 Certificate - Adulla Abhishek", "type": "JPG", "sizeKB": 87.4, "fileName": "AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "indPath": "By Individual/Adulla Abhishek/Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Adulla Abhishek.jpg"}, {"id": 3, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Ajay Katherla", "title": "AI BuildFest 2026 Certificate - Ajay Katherla", "type": "JPEG", "sizeKB": 36.7, "fileName": "AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "indPath": "By Individual/Ajay Katherla/Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Ajay Katherla.jpeg"}, {"id": 4, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Anusha Dadi", "title": "AI BuildFest 2026 Certificate - Anusha Dadi", "type": "PNG", "sizeKB": 88.4, "fileName": "AI BuildFest 2026 Certificate - Anusha Dadi.png", "catPath": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png", "indPath": "By Individual/Anusha Dadi/Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/AI BuildFest 2026 Certificate - Anusha Dadi.png"}, {"id": 5, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "ALGOTHON_26 - Algoxilla - BY SAICHARAN", "type": "PDF", "sizeKB": 2110.4, "fileName": "ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/General Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf"}, {"id": 6, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Hackday Dec Certificate - Saniya MD", "type": "JPEG", "sizeKB": 73.7, "fileName": "Hackday Dec Certificate - Saniya MD.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Hackday Dec Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Hackday Dec Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Hackday Dec Certificate - Saniya MD.jpeg"}, {"id": 7, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Saniya MD", "title": "Hacknowa Global Hackathon 2026 Certificate - Saniya MD", "type": "JPEG", "sizeKB": 112.5, "fileName": "Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "catPath": "By categories/01_Hackathons/General Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg"}, {"id": 8, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1462.3, "fileName": "HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 9, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "HacXLerate 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1991, "fileName": "HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 10, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 2003, "fileName": "IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 11, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Megathon 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1385, "fileName": "Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Megathon 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 12, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1417.7, "fileName": "Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 13, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 1504.4, "fileName": "Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png"}, {"id": 14, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Ajay Katherla", "title": "VJ Hackathon 2026 Certificate - Ajay Katherla", "type": "JPG", "sizeKB": 82, "fileName": "VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "catPath": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "indPath": "By Individual/Ajay Katherla/Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Ajay Katherla.jpg"}, {"id": 15, "category": "Hackathons", "subfolder": "General Hackathons", "owner": "Sai Charan Bhuthkuri", "title": "VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan", "type": "PNG", "sizeKB": 2290.5, "fileName": "VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catPath": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png", "catExists": true, "href": "By categories/01_Hackathons/General Hackathons/VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png"}, {"id": 16, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "CodeAxis Round 2 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf"}, {"id": 17, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Anusha Dadi", "title": "CodeNova India 2026 Certificate - Anusha Dadi", "type": "PNG", "sizeKB": 123.8, "fileName": "CodeNova India 2026 Certificate - Anusha Dadi.png", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeNova India 2026 Certificate - Anusha Dadi.png", "indPath": "By Individual/Anusha Dadi/Hackathons/CodeNova India 2026 Certificate - Anusha Dadi.png", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeNova India 2026 Certificate - Anusha Dadi.png"}, {"id": 18, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "CodeVerse India 2026 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf"}, {"id": 19, "category": "Hackathons", "subfolder": "WeCodeCoders", "owner": "Sai Charan Bhuthkuri", "title": "WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN", "type": "PDF", "sizeKB": 466.4, "fileName": "WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "catPath": "By categories/01_Hackathons/WeCodeCoders/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Hackathons/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf", "catExists": true, "href": "By categories/01_Hackathons/WeCodeCoders/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf"}, {"id": 20, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 21, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.9, "fileName": "Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": false, "href": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 22, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 23, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 24, "category": "Online Courses", "subfolder": "Adobe Digital Academy & Ladli Foundation", "owner": "Dunga Anusha", "title": "Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha", "type": "PDF", "sizeKB": 208.8, "fileName": "Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation/Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf"}, {"id": 25, "category": "Online Courses", "subfolder": "Ahrefs", "owner": "Sai Charan Bhuthkuri", "title": "Answer Engine Optimization (AEO) Course Certificate BY CHRAN", "type": "PNG", "sizeKB": 127.9, "fileName": "Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "catPath": "By categories/02_Online_Courses/Ahrefs/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png", "catExists": true, "href": "By categories/02_Online_Courses/Ahrefs/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png"}, {"id": 26, "category": "Online Courses", "subfolder": "Assessments & Other", "owner": "Dunga Anusha", "title": "Brillnex Technologies Certificate - Dunga Anusha", "type": "JPEG", "sizeKB": 146.5, "fileName": "Brillnex Technologies Certificate - Dunga Anusha.jpeg", "catPath": "By categories/02_Online_Courses/Assessments & Other/Brillnex Technologies Certificate - Dunga Anusha.jpeg", "indPath": "By Individual/Dunga Anusha/Certifications/Brillnex Technologies Certificate - Dunga Anusha.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/Assessments & Other/Brillnex Technologies Certificate - Dunga Anusha.jpeg"}, {"id": 27, "category": "Online Courses", "subfolder": "Elevance Skills Training", "owner": "Dunga Anusha", "title": "Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha", "type": "PDF", "sizeKB": 21081.1, "fileName": "Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "catPath": "By categories/02_Online_Courses/Elevance Skills Training/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Online Courses/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf", "catExists": true, "href": "By categories/02_Online_Courses/Elevance Skills Training/Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf"}, {"id": 28, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Agile Project Management Certificate BY CHRAN", "type": "PDF", "sizeKB": 146.6, "fileName": "HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf"}, {"id": 29, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - AI for Business Professionals Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.1, "fileName": "HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf"}, {"id": 30, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Business Email Certificate BY CHRAN", "type": "PDF", "sizeKB": 139.1, "fileName": "HP LIFE - Business Email Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Business Email Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Business Email Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Business Email Certificate BY CHRAN.pdf"}, {"id": 31, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN", "type": "PDF", "sizeKB": 145.8, "fileName": "HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf"}, {"id": 32, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN", "type": "PDF", "sizeKB": 149.7, "fileName": "HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf"}, {"id": 33, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Data Storytelling Basics Certificate BY CHRAN", "type": "PDF", "sizeKB": 146.9, "fileName": "HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf"}, {"id": 34, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.8, "fileName": "HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf"}, {"id": 35, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN", "type": "PDF", "sizeKB": 147.8, "fileName": "HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf"}, {"id": 36, "category": "Online Courses", "subfolder": "HP LIFE", "owner": "Sai Charan Bhuthkuri", "title": "HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN", "type": "PDF", "sizeKB": 144.4, "fileName": "HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "catPath": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf", "catExists": true, "href": "By categories/02_Online_Courses/HP LIFE/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf"}, {"id": 37, "category": "Online Courses", "subfolder": "IBM SkillsBuild", "owner": "Saniya MD", "title": "Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD", "type": "JPG", "sizeKB": 86.4, "fileName": "Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "catPath": "By categories/02_Online_Courses/IBM SkillsBuild/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Online Courses/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg", "catExists": true, "href": "By categories/02_Online_Courses/IBM SkillsBuild/Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg"}, {"id": 38, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Sunaina Sadaf", "title": "Advanced Data Structures Certificate - Sunaina Sadaf", "type": "JPEG", "sizeKB": 50.9, "fileName": "Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "indPath": "By Individual/Sunaina Sadaf/Online Courses/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Advanced Data Structures Certificate - Sunaina Sadaf.jpeg"}, {"id": 39, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Gaddam Lakshmi", "title": "Cyber Security 101 Certificate - Laxmi Gaddam", "type": "PNG", "sizeKB": 596.6, "fileName": "Cyber Security 101 Certificate - Laxmi Gaddam.png", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Cyber Security 101 Certificate - Laxmi Gaddam.png", "indPath": "By Individual/Gaddam Lakshmi/Online Courses/Cyber Security 101 Certificate - Laxmi Gaddam.png", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Cyber Security 101 Certificate - Laxmi Gaddam.png"}, {"id": 40, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "AI Shiksha Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 782.3, "fileName": "AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 41, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 784.6, "fileName": "Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 42, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 783.4, "fileName": "Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 43, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Digital Suraksha Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 789.9, "fileName": "Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 44, "category": "Online Courses", "subfolder": "IndiaDigital", "owner": "Sai Charan Bhuthkuri", "title": "Paisa Samajh Course Certificate - Sai Charan Bhuthkuri", "type": "PNG", "sizeKB": 779.2, "fileName": "Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "catPath": "By categories/02_Online_Courses/IndiaDigital/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png", "catExists": true, "href": "By categories/02_Online_Courses/IndiaDigital/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png"}, {"id": 45, "category": "Online Courses", "subfolder": "MongoDB", "owner": "Namani Shivani", "title": "CRUD Operations in MongoDB Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 45.3, "fileName": "CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "catPath": "By categories/02_Online_Courses/MongoDB/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Online Courses/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/MongoDB/CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg"}, {"id": 46, "category": "Online Courses", "subfolder": "Sololearn", "owner": "Saniya MD", "title": "Introduction to Python Certificate - Saniya", "type": "JPEG", "sizeKB": 75.5, "fileName": "Introduction to Python Certificate - Saniya.jpeg", "catPath": "By categories/02_Online_Courses/Sololearn/Introduction to Python Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Online Courses/Introduction to Python Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/Sololearn/Introduction to Python Certificate - Saniya.jpeg"}, {"id": 47, "category": "Online Courses", "subfolder": "Sololearn", "owner": "Chinthala Navya", "title": "Python Developer Certificate - Chinthala Navya", "type": "JPG", "sizeKB": 86.2, "fileName": "Python Developer Certificate - Chinthala Navya.jpg", "catPath": "By categories/02_Online_Courses/Sololearn/Python Developer Certificate - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Online Courses/Python Developer Certificate - Chinthala Navya.jpg", "catExists": true, "href": "By categories/02_Online_Courses/Sololearn/Python Developer Certificate - Chinthala Navya.jpg"}, {"id": 48, "category": "Online Courses", "subfolder": "UNDP Nature for Life", "owner": "Saniya MD", "title": "Nature for Prosperity Certificate - Saniya MD", "type": "JPEG", "sizeKB": 65.8, "fileName": "Nature for Prosperity Certificate - Saniya MD.jpeg", "catPath": "By categories/02_Online_Courses/UNDP Nature for Life/Nature for Prosperity Certificate - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Online Courses/Nature for Prosperity Certificate - Saniya MD.jpeg", "catExists": true, "href": "By categories/02_Online_Courses/UNDP Nature for Life/Nature for Prosperity Certificate - Saniya MD.jpeg"}, {"id": 49, "category": "FDPs", "subfolder": "ATAL FDPs", "owner": "Gaddam Lakshmi", "title": "ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 151.1, "fileName": "ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/ATAL FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/ATAL FDPs/ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png"}, {"id": 50, "category": "FDPs", "subfolder": "ATAL FDPs", "owner": "Gaddam Lakshmi", "title": "ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi", "type": "PNG", "sizeKB": 158.8, "fileName": "ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/ATAL FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/ATAL FDPs/ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png"}, {"id": 51, "category": "FDPs", "subfolder": "Generative AI FDPs", "owner": "Gaddam Lakshmi", "title": "Generative AI FDP Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 1432.3, "fileName": "Generative AI FDP Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Gaddam Lakshmi.png"}, {"id": 52, "category": "FDPs", "subfolder": "Generative AI FDPs", "owner": "Syed Khaja Pasha", "title": "Generative AI FDP Certificate - Syed Khaja Pasha", "type": "PNG", "sizeKB": 1429.8, "fileName": "Generative AI FDP Certificate - Syed Khaja Pasha.png", "catPath": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png", "indPath": "By Individual/Syed Khaja Pasha/FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png", "catExists": true, "href": "By categories/03_FDPs/Generative AI FDPs/Generative AI FDP Certificate - Syed Khaja Pasha.png"}, {"id": 53, "category": "FDPs", "subfolder": "The Human Behind the Teacher (IQAC FDP)", "owner": "Poodari Lavanya", "title": "Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya", "type": "PDF", "sizeKB": 246.1, "fileName": "Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "catPath": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "indPath": "By Individual/Poodari Lavanya/FDPs/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf", "catExists": true, "href": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf"}, {"id": 54, "category": "FDPs", "subfolder": "The Human Behind the Teacher (IQAC FDP)", "owner": "Gaddam Lakshmi", "title": "The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi", "type": "PNG", "sizeKB": 1423.9, "fileName": "The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "catPath": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "indPath": "By Individual/Gaddam Lakshmi/FDPs/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png", "catExists": true, "href": "By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)/The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png"}, {"id": 55, "category": "Workshops & Webinars", "subfolder": "GenAI Tools Workshop (InfraOne)", "owner": "Gattu Kiran Kumar", "title": "GenAI Tools Workshop Certificate - Gattu Kiran Kumar", "type": "JPEG", "sizeKB": 42.2, "fileName": "GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "catPath": "By categories/04_Workshops_and_Webinars/GenAI Tools Workshop (InfraOne)/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "indPath": "By Individual/Gattu Kiran Kumar/Workshops/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/GenAI Tools Workshop (InfraOne)/GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg"}, {"id": 56, "category": "Workshops & Webinars", "subfolder": "Google Student Ambassador Events", "owner": "Chinthala Navya", "title": "My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya", "type": "JPG", "sizeKB": 92.8, "fileName": "My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "catPath": "By categories/04_Workshops_and_Webinars/Google Student Ambassador Events/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/Google Student Ambassador Events/My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg"}, {"id": 57, "category": "Workshops & Webinars", "subfolder": "MSME National Workshop", "owner": "Ashok Kasarapu", "title": "MSME National Workshop Certificate - Ashok Kasarapu", "type": "JPEG", "sizeKB": 161.5, "fileName": "MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "catPath": "By categories/04_Workshops_and_Webinars/MSME National Workshop/MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "indPath": "By Individual/Ashok Kasarapu/Workshops/MSME National Workshop Certificate - Ashok Kasarapu.jpeg", "catExists": true, "href": "By categories/04_Workshops_and_Webinars/MSME National Workshop/MSME National Workshop Certificate - Ashok Kasarapu.jpeg"}, {"id": 58, "category": "Internships", "subfolder": "ElevanceSkills", "owner": "Dunga Anusha", "title": "Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha", "type": "PDF", "sizeKB": 173.5, "fileName": "Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "catPath": "By categories/05_Internships/ElevanceSkills/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "indPath": "By Individual/Dunga Anusha/Internships/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf", "catExists": true, "href": "By categories/05_Internships/ElevanceSkills/Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf"}, {"id": 59, "category": "Internships", "subfolder": "SAM AI Technologies", "owner": "Chinthala Navya", "title": "Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya", "type": "JPG", "sizeKB": 179, "fileName": "Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "catPath": "By categories/05_Internships/SAM AI Technologies/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Internships/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg", "catExists": true, "href": "By categories/05_Internships/SAM AI Technologies/Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg"}, {"id": 60, "category": "Internships", "subfolder": "YuvaIntern / Certificates & Success Story", "owner": "Namani Shivani", "title": "Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani", "type": "JPG", "sizeKB": 85.7, "fileName": "Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Internships/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg"}, {"id": 61, "category": "Internships", "subfolder": "YuvaIntern / Certificates & Success Story", "owner": "Namani Shivani", "title": "YuvaIntern Junior Python Developer Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 150.1, "fileName": "YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "catPath": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Internships/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Certificates & Success Story/YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg"}, {"id": 62, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Sai Charan Bhuthkuri", "title": "Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri", "type": "PDF", "sizeKB": 193.7, "fileName": "Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Internships/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"}, {"id": 63, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Manaswini Deekonda", "title": "Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda", "type": "PDF", "sizeKB": 193.9, "fileName": "Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "indPath": "By Individual/Manaswini Deekonda/Internships/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf"}, {"id": 64, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 152.3, "fileName": "Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 65, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Chinthala Navya", "title": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya", "type": "JPG", "sizeKB": 142.6, "fileName": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Internships/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg"}, {"id": 66, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 157, "fileName": "Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 67, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Sai Charan Bhuthkuri", "title": "Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri", "type": "PDF", "sizeKB": 193.8, "fileName": "Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "indPath": "By Individual/Sai Charan Bhuthkuri/Internships/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"}, {"id": 68, "category": "Internships", "subfolder": "YuvaIntern / Offer Letters", "owner": "Saniya MD", "title": "Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD", "type": "JPG", "sizeKB": 136.4, "fileName": "Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "catPath": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Internships/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg", "catExists": true, "href": "By categories/05_Internships/YuvaIntern/Offer Letters/Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg"}, {"id": 69, "category": "Campus Ambassador & Leadership", "subfolder": "CampusCrew Ambassador", "owner": "Chinthala Navya", "title": "CampusCrew Ambassador Card - Chinthala Navya", "type": "JPG", "sizeKB": 117.1, "fileName": "CampusCrew Ambassador Card - Chinthala Navya.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Ambassador Card - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/CampusCrew Ambassador Card - Chinthala Navya.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Ambassador Card - Chinthala Navya.jpg"}, {"id": 70, "category": "Campus Ambassador & Leadership", "subfolder": "CampusCrew Ambassador", "owner": "Chinthala Navya", "title": "CampusCrew Certificate of Excellence - Chinthala Navya", "type": "JPG", "sizeKB": 69.4, "fileName": "CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "indPath": "By Individual/Chinthala Navya/Other Activities/CampusCrew Certificate of Excellence - Chinthala Navya.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador/CampusCrew Certificate of Excellence - Chinthala Navya.jpg"}, {"id": 71, "category": "Campus Ambassador & Leadership", "subfolder": "GeeksforGeeks Campus Mantri", "owner": "Namani Shivani", "title": "Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani", "type": "JPG", "sizeKB": 99.1, "fileName": "Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg"}, {"id": 72, "category": "Campus Ambassador & Leadership", "subfolder": "GeeksforGeeks Campus Mantri", "owner": "Namani Shivani", "title": "Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani", "type": "JPG", "sizeKB": 120.3, "fileName": "Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri/Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg"}, {"id": 73, "category": "Campus Ambassador & Leadership", "subfolder": "Google Gemini Student Ambassador", "owner": "Namani Shivani", "title": "Google Gemini Student Ambassador - Namani Shivani", "type": "JPEG", "sizeKB": 259, "fileName": "Google Gemini Student Ambassador - Namani Shivani.jpeg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/Google Gemini Student Ambassador/Google Gemini Student Ambassador - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Other Activities/Google Gemini Student Ambassador - Namani Shivani.jpeg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/Google Gemini Student Ambassador/Google Gemini Student Ambassador - Namani Shivani.jpeg"}, {"id": 74, "category": "Campus Ambassador & Leadership", "subfolder": "IIT Roorkee - Cognizance 2027", "owner": "Saniya MD", "title": "Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD", "type": "JPG", "sizeKB": 187.9, "fileName": "Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/IIT Roorkee - Cognizance 2027/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "indPath": "By Individual/Saniya MD/Other Activities/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/IIT Roorkee - Cognizance 2027/Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg"}, {"id": 75, "category": "Campus Ambassador & Leadership", "subfolder": "MyGov Campus Ambassador", "owner": "Saniya MD", "title": "Offer Letter - MyGov Campus Ambassador - Saniya MD", "type": "PDF", "sizeKB": 34.8, "fileName": "Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "catPath": "By categories/06_Campus_Ambassador_and_Leadership/MyGov Campus Ambassador/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "indPath": "By Individual/Saniya MD/Other Activities/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf", "catExists": true, "href": "By categories/06_Campus_Ambassador_and_Leadership/MyGov Campus Ambassador/Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf"}, {"id": 76, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Saniya MD", "title": "Tata Imagination Challenge 2026 Certificate - Saniya", "type": "JPEG", "sizeKB": 74.4, "fileName": "Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "indPath": "By Individual/Saniya MD/Other Activities/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Tata Imagination Challenge 2026 Certificate - Saniya.jpeg"}, {"id": 77, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Saniya MD", "title": "Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD", "type": "JPEG", "sizeKB": 66.1, "fileName": "Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "indPath": "By Individual/Saniya MD/Other Activities/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg"}, {"id": 78, "category": "Competitions & Open Source", "subfolder": "Competitions", "owner": "Namani Shivani", "title": "Unstop Quizverse 2026 Certificate - Namani Shivani", "type": "JPEG", "sizeKB": 45.8, "fileName": "Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "catPath": "By categories/07_Competitions_and_Open_Source/Competitions/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "indPath": "By Individual/Namani Shivani/Other Activities/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Competitions/Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg"}, {"id": 79, "category": "Competitions & Open Source", "subfolder": "NVIDIA 6G Developer Program", "owner": "Saniya MD", "title": "NVIDIA 6G Developer Program Approval - Saniya MD", "type": "PDF", "sizeKB": 83.1, "fileName": "NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "catPath": "By categories/07_Competitions_and_Open_Source/NVIDIA 6G Developer Program/NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "indPath": "By Individual/Saniya MD/Other Activities/NVIDIA 6G Developer Program Approval - Saniya MD.pdf", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/NVIDIA 6G Developer Program/NVIDIA 6G Developer Program Approval - Saniya MD.pdf"}, {"id": 80, "category": "Competitions & Open Source", "subfolder": "Open Source Programs", "owner": "Namani Shivani", "title": "Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani", "type": "JPG", "sizeKB": 71.9, "fileName": "Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "catPath": "By categories/07_Competitions_and_Open_Source/Open Source Programs/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "indPath": "By Individual/Namani Shivani/Other Activities/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg", "catExists": true, "href": "By categories/07_Competitions_and_Open_Source/Open Source Programs/Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg"}, {"id": 81, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Prajakranthi_Yuva_Sangam_Saniya_Selection", "type": "JPG", "sizeKB": 118, "fileName": "Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "indPath": "By Individual/Saniya MD/Outreach Programs/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg"}, {"id": 82, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Yuva Sangam Phase VII - Visit to Assam from Telangana", "type": "PDF", "sizeKB": 75.9, "fileName": "Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "indPath": "By Individual/Saniya MD/Outreach Programs/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf"}, {"id": 83, "category": "Outreach Programs", "subfolder": "Yuva Sangam Phase VII (Assam Exchange)", "owner": "Saniya MD", "title": "Yuva_Sangam_Trinity_College_News_Article", "type": "JPG", "sizeKB": 78.5, "fileName": "Yuva_Sangam_Trinity_College_News_Article.jpg", "catPath": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva_Sangam_Trinity_College_News_Article.jpg", "indPath": "By Individual/Saniya MD/Outreach Programs/Yuva_Sangam_Trinity_College_News_Article.jpg", "catExists": true, "href": "By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)/Yuva_Sangam_Trinity_College_News_Article.jpg"}, {"id": 84, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle)", "type": "JPEG", "sizeKB": 104.4, "fileName": "Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg"}, {"id": 85, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle)", "type": "JPEG", "sizeKB": 99.2, "fileName": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg"}, {"id": 86, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle)", "type": "MP4", "sizeKB": 15534.5, "fileName": "Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4"}, {"id": 87, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle)", "type": "JPEG", "sizeKB": 101, "fileName": "Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg"}, {"id": 88, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Media", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Zilla Parishad High School Pothkapally - Workshop Group Photo", "type": "JPEG", "sizeKB": 131, "fileName": "Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media/Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg"}, {"id": 89, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Reports", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "3 august 2026  R", "type": "DOCX", "sizeKB": 5308, "fileName": "3 august 2026  R.docx", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/3 august 2026  R.docx", "indPath": "By Individual/Common Documents/General Reports/3 august 2026  R.docx", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/3 august 2026  R.docx"}, {"id": 90, "category": "Outreach Programs", "subfolder": "ZPHS – Potkapalli Activity-1 / Reports", "owner": "TCET Outreach Team (Syed Khaja Pasha)", "title": "Dice activity -1 report", "type": "DOCX", "sizeKB": 7896.1, "fileName": "Dice activity -1 report.docx", "catPath": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/Dice activity -1 report.docx", "indPath": "By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)/Dice activity -1 report.docx", "catExists": true, "href": "By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports/Dice activity -1 report.docx"}, {"id": 91, "category": "Online Courses", "subfolder": "IndiaAI & Simplilearn SkillUP", "owner": "Sai Charan Bhuthkuri", "title": "Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri", "type": "JPG", "sizeKB": 181.8, "fileName": "Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "catPath": "By categories/02_Online_Courses/IndiaAI & Simplilearn SkillUP/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "indPath": "By Individual/Sai Charan Bhuthkuri/Online Courses/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg", "catExists": true, "href": "By categories/02_Online_Courses/IndiaAI & Simplilearn SkillUP/Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg"}, {"id": 92, "category": "Online Courses", "subfolder": "IEM-UEM Online Learning", "owner": "Sunaina Sadaf", "title": "Machine Learning Using Python Certificate - Sunaina Sadaf", "type": "PDF", "sizeKB": 203.4, "fileName": "Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "catPath": "By categories/02_Online_Courses/IEM-UEM Online Learning/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "indPath": "By Individual/Sunaina Sadaf/Online Courses/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf", "catExists": true, "href": "By categories/02_Online_Courses/IEM-UEM Online Learning/Machine Learning Using Python Certificate - Sunaina Sadaf.pdf"}];
+var _C=["Hackathons","Online Courses","FDPs","Workshops & Webinars","Internships","Campus Ambassador & Leadership","Competitions & Open Source","Outreach Programs"],_S=["General Hackathons","WeCodeCoders","Adobe Digital Academy & Ladli Foundation","Ahrefs","Assessments & Other","Elevance Skills Training","HP LIFE","IBM SkillsBuild","IEM-UEM Online Learning","IndiaDigital","MongoDB","Sololearn","UNDP Nature for Life","ATAL FDPs","Generative AI FDPs","The Human Behind the Teacher (IQAC FDP)","GenAI Tools Workshop (InfraOne)","Google Student Ambassador Events","MSME National Workshop","ElevanceSkills","SAM AI Technologies","YuvaIntern / Certificates & Success Story","YuvaIntern / Offer Letters","CampusCrew Ambassador","GeeksforGeeks Campus Mantri","Google Gemini Student Ambassador","IIT Roorkee - Cognizance 2027","MyGov Campus Ambassador","Competitions","NVIDIA 6G Developer Program","Open Source Programs","Yuva Sangam Phase VII (Assam Exchange)","ZPHS – Potkapalli Activity-1 / Media","ZPHS – Potkapalli Activity-1 / Reports","IndiaAI & Simplilearn SkillUP"],_O=["Saniya MD","Adulla Abhishek","Ajay Katherla","Anusha Dadi","Sai Charan Bhuthkuri","Dunga Anusha","Sunaina Sadaf","Gaddam Lakshmi","Namani Shivani","Chinthala Navya","Syed Khaja Pasha","Poodari Lavanya","Gattu Kiran Kumar","Ashok Kasarapu","Manaswini Deekonda","TCET Outreach Team (Syed Khaja Pasha)"],_T=["JPEG","JPG","PNG","PDF","MP4","DOCX"],_CD=["By categories/01_Hackathons/General Hackathons","By categories/01_Hackathons/WeCodeCoders","By categories/02_Online_Courses/Adobe Digital Academy & Ladli Foundation","By categories/02_Online_Courses/Ahrefs","By categories/02_Online_Courses/Assessments & Other","By categories/02_Online_Courses/Elevance Skills Training","By categories/02_Online_Courses/HP LIFE","By categories/02_Online_Courses/IBM SkillsBuild","By categories/02_Online_Courses/IEM-UEM Online Learning","By categories/02_Online_Courses/IndiaDigital","By categories/02_Online_Courses/MongoDB","By categories/02_Online_Courses/Sololearn","By categories/02_Online_Courses/UNDP Nature for Life","By categories/03_FDPs/ATAL FDPs","By categories/03_FDPs/Generative AI FDPs","By categories/03_FDPs/The Human Behind the Teacher (IQAC FDP)","By categories/04_Workshops_and_Webinars/GenAI Tools Workshop (InfraOne)","By categories/04_Workshops_and_Webinars/Google Student Ambassador Events","By categories/04_Workshops_and_Webinars/MSME National Workshop","By categories/05_Internships/ElevanceSkills","By categories/05_Internships/SAM AI Technologies","By categories/05_Internships/YuvaIntern/Certificates & Success Story","By categories/05_Internships/YuvaIntern/Offer Letters","By categories/06_Campus_Ambassador_and_Leadership/CampusCrew Ambassador","By categories/06_Campus_Ambassador_and_Leadership/GeeksforGeeks Campus Mantri","By categories/06_Campus_Ambassador_and_Leadership/Google Gemini Student Ambassador","By categories/06_Campus_Ambassador_and_Leadership/IIT Roorkee - Cognizance 2027","By categories/06_Campus_Ambassador_and_Leadership/MyGov Campus Ambassador","By categories/07_Competitions_and_Open_Source/Competitions","By categories/07_Competitions_and_Open_Source/NVIDIA 6G Developer Program","By categories/07_Competitions_and_Open_Source/Open Source Programs","By categories/08_Outreach_Programs/Yuva Sangam Phase VII (Assam Exchange)","By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Media","By categories/08_Outreach_Programs/ZPHS – Potkapalli Activity-1/Reports","By categories/02_Online_Courses/IndiaAI & Simplilearn SkillUP"],_ID=["By Individual/Saniya MD/Hackathons","By Individual/Adulla Abhishek/Hackathons","By Individual/Ajay Katherla/Hackathons","By Individual/Anusha Dadi/Hackathons","By Individual/Sai Charan Bhuthkuri/Hackathons","By Individual/Dunga Anusha/Online Courses","By Individual/Sai Charan Bhuthkuri/Online Courses","By Individual/Dunga Anusha/Certifications","By Individual/Saniya MD/Online Courses","By Individual/Sunaina Sadaf/Online Courses","By Individual/Gaddam Lakshmi/Online Courses","By Individual/Namani Shivani/Online Courses","By Individual/Chinthala Navya/Online Courses","By Individual/Gaddam Lakshmi/FDPs","By Individual/Syed Khaja Pasha/FDPs","By Individual/Poodari Lavanya/FDPs","By Individual/Gattu Kiran Kumar/Workshops","By Individual/Chinthala Navya/Other Activities","By Individual/Ashok Kasarapu/Workshops","By Individual/Dunga Anusha/Internships","By Individual/Chinthala Navya/Internships","By Individual/Namani Shivani/Internships","By Individual/Sai Charan Bhuthkuri/Internships","By Individual/Manaswini Deekonda/Internships","By Individual/Saniya MD/Internships","By Individual/Namani Shivani/Other Activities","By Individual/Saniya MD/Other Activities","By Individual/Saniya MD/Outreach Programs","By Individual/Common Documents/Institutional Records/ZPHS - Potkapalli Activity-1 (IIC DICE)","By Individual/Common Documents/General Reports"],_R=[[1,0,0,0,0,83.8,"Agentic AI Hackathon Certificate - Saniya.jpeg",0,0,0],[2,0,0,1,1,87.4,"AI BuildFest 2026 Certificate - Adulla Abhishek.jpg",0,1,0],[3,0,0,2,0,36.7,"AI BuildFest 2026 Certificate - Ajay Katherla.jpeg",0,2,0],[4,0,0,3,2,88.4,"AI BuildFest 2026 Certificate - Anusha Dadi.png",0,3,0],[5,0,0,4,3,2110.4,"ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf",0,4,0],[6,0,0,0,0,73.7,"Hackday Dec Certificate - Saniya MD.jpeg",0,0,0],[7,0,0,0,0,112.5,"Hacknowa Global Hackathon 2026 Certificate - Saniya MD.jpeg",0,0,0],[8,0,0,4,2,1462.3,"HackWithHyderabad 3.0 Certificate - Bhuthkuri Sai Charan.png",0,4,0],[9,0,0,4,2,1991,"HacXLerate 2026 Certificate - Bhuthkuri Sai Charan.png",0,4,0],[10,0,0,4,2,2003,"IEEE Tech for Good Hackathon Certificate - Bhuthkuri Sai Charan.png",0,4,0],[11,0,0,4,2,1385,"Megathon 2026 Certificate - Bhuthkuri Sai Charan.png",0,4,0],[12,0,0,4,2,1417.7,"Odoo X LDCE Ahmedabad Hackathon Certificate - Bhuthkuri Sai Charan.png",0,4,0],[13,0,0,4,2,1504.4,"Open Source Sprint Hackathon Certificate - Bhuthkuri Sai Charan.png",0,4,0],[14,0,0,2,1,82,"VJ Hackathon 2026 Certificate - Ajay Katherla.jpg",0,2,0],[15,0,0,4,2,2290.5,"VJ Hackathon 2026 Certificate - Bhuthkuri Sai Charan.png",0,4,0],[16,0,1,4,3,466.4,"CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf",1,4,0],[17,0,1,3,2,123.8,"CodeNova India 2026 Certificate - Anusha Dadi.png",1,3,0],[18,0,1,4,3,466.4,"CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf",1,4,0],[19,0,1,4,3,466.4,"WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf",1,4,0],[20,1,2,5,3,208.8,"Certificate of Completion - Adobe Express Crash Course - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf",2,5,0],[21,1,2,5,3,208.9,"Certificate of Completion - Ideate and Visualize Creative Ideas Using AI Tools - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf",2,5,1],[22,1,2,5,3,208.8,"Certificate of Completion - Making Accessible Designs - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf",2,5,0],[23,1,2,5,3,208.8,"Certificate of Completion - Multimedia Content Creation - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf",2,5,0],[24,1,2,5,3,208.8,"Certificate of Completion - Social Media Content and Strategy - Ladli Foundation & Adobe Digital Academy - Dunga Anusha.pdf",2,5,0],[25,1,3,4,2,127.9,"Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png",3,6,0],[26,1,4,5,0,146.5,"Brillnex Technologies Certificate - Dunga Anusha.jpeg",4,7,0],[27,1,5,5,3,21081.1,"Certificate of Training - Data Analyst - Elevance Skills - Dunga Anusha.pdf",5,5,0],[28,1,6,4,3,146.6,"HP LIFE - Agile Project Management Certificate BY CHRAN.pdf",6,6,0],[29,1,6,4,3,144.1,"HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf",6,6,0],[30,1,6,4,3,139.1,"HP LIFE - Business Email Certificate BY CHRAN.pdf",6,6,0],[31,1,6,4,3,145.8,"HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf",6,6,0],[32,1,6,4,3,149.7,"HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf",6,6,0],[33,1,6,4,3,146.9,"HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf",6,6,0],[34,1,6,4,3,144.8,"HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf",6,6,0],[35,1,6,4,3,147.8,"HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf",6,6,0],[36,1,6,4,3,144.4,"HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf",6,6,0],[37,1,7,0,1,86.4,"Certificate - Getting Started with Cybersecurity - IBM SkillsBuild - Saniya MD.jpg",7,8,0],[38,1,8,6,0,50.9,"Advanced Data Structures Certificate - Sunaina Sadaf.jpeg",8,9,0],[39,1,8,7,2,596.6,"Cyber Security 101 Certificate - Laxmi Gaddam.png",8,10,0],[40,1,9,4,2,782.3,"AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png",9,6,0],[41,1,9,4,2,784.6,"Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png",9,6,0],[42,1,9,4,2,783.4,"Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png",9,6,0],[43,1,9,4,2,789.9,"Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png",9,6,0],[44,1,9,4,2,779.2,"Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png",9,6,0],[45,1,10,8,0,45.3,"CRUD Operations in MongoDB Certificate - Namani Shivani.jpeg",10,11,0],[46,1,11,0,0,75.5,"Introduction to Python Certificate - Saniya.jpeg",11,8,0],[47,1,11,9,1,86.2,"Python Developer Certificate - Chinthala Navya.jpg",11,12,0],[48,1,12,0,0,65.8,"Nature for Prosperity Certificate - Saniya MD.jpeg",12,8,0],[49,2,13,7,2,151.1,"ATAL FDP AI Biotechnology Certificate - Gaddam Lakshmi.png",13,13,0],[50,2,13,7,2,158.8,"ATAL FDP Certificate - AI and Robotics - Gaddam Lakshmi.png",13,13,0],[51,2,14,7,2,1432.3,"Generative AI FDP Certificate - Gaddam Lakshmi.png",14,13,0],[52,2,14,10,2,1429.8,"Generative AI FDP Certificate - Syed Khaja Pasha.png",14,14,0],[53,2,15,11,3,246.1,"Participation Certificate - The Human Behind the Teacher - Trinity College of Engineering & Technology - Poodari Lavanya.pdf",15,15,0],[54,2,15,7,2,1423.9,"The Human Behind the Teacher Webinar Certificate - Gaddam Lakshmi.png",15,13,0],[55,3,16,12,0,42.2,"GenAI Tools Workshop Certificate - Gattu Kiran Kumar.jpeg",16,16,0],[56,3,17,9,1,92.8,"My 2027 Make It Happen Night Certificate - Google GSA - Chinthala Navya.jpg",17,17,0],[57,3,18,13,0,161.5,"MSME National Workshop Certificate - Ashok Kasarapu.jpeg",18,18,0],[58,4,19,5,3,173.5,"Internship Offer Letter - Tableau Intern - ElevanceSkills - Dunga Anusha.pdf",19,19,0],[59,4,20,9,1,179,"Internship Offer Letter - Artificial Intelligence Intern - SAM AI Technologies - Chinthala Navya.jpg",20,20,0],[60,4,21,8,1,85.7,"Certificate of Experience - Junior Python Developer Internship - YuvaIntern - Namani Shivani.jpg",21,21,0],[61,4,21,8,0,150.1,"YuvaIntern Junior Python Developer Certificate - Namani Shivani.jpeg",21,21,0],[62,4,22,4,3,193.7,"Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf",22,22,0],[63,4,22,14,3,193.9,"Internship Offer Letter - Data Analytics Winter Internship - YuvaIntern - Manaswini Deekonda.pdf",22,23,0],[64,4,22,0,1,152.3,"Internship Offer Letter - Machine Learning Winter Internship - YuvaIntern - Saniya MD.jpg",22,24,0],[65,4,22,9,1,142.6,"Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Chinthala Navya.jpg",22,20,0],[66,4,22,0,1,157,"Internship Offer Letter - Python Programming Winter Internship - YuvaIntern - Saniya MD.jpg",22,24,0],[67,4,22,4,3,193.8,"Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf",22,22,0],[68,4,22,0,1,136.4,"Internship Offer Letter - Web Development Winter Internship - YuvaIntern - Saniya MD.jpg",22,24,0],[69,5,23,9,1,117.1,"CampusCrew Ambassador Card - Chinthala Navya.jpg",23,17,0],[70,5,23,9,1,69.4,"CampusCrew Certificate of Excellence - Chinthala Navya.jpg",23,17,0],[71,5,24,8,1,99.1,"Completion Certificate - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg",24,25,0],[72,5,24,8,1,120.3,"Letter of Recommendation - Campus Mantri Program - GeeksforGeeks - Namani Shivani.jpg",24,25,0],[73,5,25,8,0,259,"Google Gemini Student Ambassador - Namani Shivani.jpeg",25,25,0],[74,5,26,0,1,187.9,"Offer Letter - Campus Ambassador for Cognizance 2027 - IIT Roorkee - Saniya MD.jpg",26,26,0],[75,5,27,0,3,34.8,"Offer Letter - MyGov Campus Ambassador - Saniya MD.pdf",27,26,0],[76,6,28,0,0,74.4,"Tata Imagination Challenge 2026 Certificate - Saniya.jpeg",28,26,0],[77,6,28,0,0,66.1,"Think Tank - The Deal Room Certificate - IIM Rohtak - Saniya MD.jpeg",28,26,0],[78,6,28,8,0,45.8,"Unstop Quizverse 2026 Certificate - Namani Shivani.jpeg",28,25,0],[79,6,29,0,3,83.1,"NVIDIA 6G Developer Program Approval - Saniya MD.pdf",29,26,0],[80,6,30,8,1,71.9,"Certificate of Participation - Open Source Connect India 2026 - Open Source Connect India - Namani Shivani.jpg",30,25,0],[81,7,31,0,1,118,"Prajakranthi_Yuva_Sangam_Saniya_Selection.jpg",31,27,0],[82,7,31,0,3,75.9,"Yuva Sangam Phase VII - Visit to Assam from Telangana.pdf",31,27,0],[83,7,31,0,1,78.5,"Yuva_Sangam_Trinity_College_News_Article.jpg",31,27,0],[84,7,32,15,0,104.4,"Developing Entrepreneurial Skills - Classroom Presentation (Pathkapalle).jpeg",32,28,0],[85,7,32,15,0,99.2,"Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).jpeg",32,28,0],[86,7,32,15,4,15534.5,"Developing Entrepreneurial Skills - Instructor Interaction (Pathkapalle).mp4",32,28,0],[87,7,32,15,0,101,"Developing Entrepreneurial Skills - Smartboard Activity (Pathkapalle).jpeg",32,28,0],[88,7,32,15,0,131,"Zilla Parishad High School Pothkapally - Workshop Group Photo.jpeg",32,28,0],[89,7,33,15,5,5308,"3 august 2026  R.docx",33,29,0],[90,7,33,15,5,7896.1,"Dice activity -1 report.docx",33,28,0],[91,1,34,4,1,181.8,"Yuva AI for All Certificate - IndiaAI & Simplilearn SkillUP - Sai Charan Bhuthkuri.jpg",34,6,0],[92,1,8,6,3,203.4,"Machine Learning Using Python Certificate - Sunaina Sadaf.pdf",8,9,0]];var RECORDS_BY_ID={};var RECORDS=_R.map(function(x){var fn=x[6],di=fn.lastIndexOf('.'),tt=di>=0?fn.slice(0,di):fn,cp=_CD[x[7]]+'/'+fn,ip=_ID[x[8]]+'/'+fn,ce=!x[9],hr=ce?cp:ip,c=_C[x[1]],sf=_S[x[2]],ow=_O[x[3]],tp=_T[x[4]];var o={id:x[0],category:c,subfolder:sf,owner:ow,title:tt,type:tp,sizeKB:x[5],fileName:fn,catPath:cp,indPath:ip,catExists:ce,href:hr,_q:(tt+' '+fn+' '+ow+' '+c+' '+sf+' '+tp).toLowerCase()};RECORDS_BY_ID[o.id]=o;return o;});
 
 var CAT_ORDER = [
   "Hackathons","Online Courses","FDPs","Workshops & Webinars",
@@ -688,7 +861,14 @@ var CAT_CODE = {
   "Competitions & Open Source":"07_Competitions_and_Open_Source",
   "Outreach Programs":"08_Outreach_Programs"
 };
-var FMT_COLOR = { PDF:"red", PNG:"blue", JPG:"green", JPEG:"teal", DOCX:"indigo", MP4:"orange" };
+var FMT_COLOR = {
+  PDF:"red", PNG:"blue", JPG:"green", JPEG:"teal", WEBP:"cyan", GIF:"cyan", SVG:"cyan", BMP:"cyan", ICO:"cyan", AVIF:"cyan",
+  DOCX:"indigo", DOC:"indigo", XLSX:"green", XLS:"green", ODS:"green", CSV:"green", TSV:"green",
+  PPTX:"orange", PPT:"orange", MP4:"orange", WEBM:"orange", OGV:"orange", MOV:"orange",
+  MP3:"pink", WAV:"pink", OGG:"pink", M4A:"pink", AAC:"pink", FLAC:"pink",
+  TXT:"purple", MD:"purple", JSON:"purple", XML:"purple", HTML:"purple", CSS:"purple", JS:"purple", TS:"purple", PY:"purple", YAML:"purple", YML:"purple", LOG:"purple", SQL:"purple", SH:"purple", INI:"purple", RTF:"purple",
+  ZIP:"yellow", RAR:"yellow", "7Z":"yellow"
+};
 
 var VIEW_ICONS = {
   overview:'<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
@@ -788,6 +968,7 @@ var OWNER_INFO = {
 
 /* Helpers */
 var el = function(id){ return document.getElementById(id); };
+function debounce(fn,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a);},ms);};}
 var app = el("app");
 var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[m];}); };
 var enc = function(p){ return String(p).split("/").map(encodeURIComponent).join("/"); };
@@ -798,53 +979,126 @@ var cv = function(name){ return "var(--rn-"+name+")"; };
 var catColor = function(c){ return cv(CAT_COLOR[c]||"blue"); };
 var rgb = function(v){ var i=document.createElement("i"); i.style.color=v; app.appendChild(i); var c=getComputedStyle(i).color; i.remove(); return c; };
 var initials = function(n){ var p=n.replace(/\(.*?\)/g,"").trim().split(/\s+/); return (p[0]?p[0][0]:"")+(p[1]?p[1][0]:(p[0]?p[0][1]:"")); };
-var canPrev = function(t){ return ["PNG","JPG","JPEG","MP4"].indexOf(t)>=0; };
+var EXT_IMAGE = ["PNG","JPG","JPEG","WEBP","GIF","SVG","BMP","ICO","AVIF"];
+var EXT_VIDEO = ["MP4","WEBM","OGV","MOV","M4V"];
+var EXT_AUDIO = ["MP3","WAV","OGG","M4A","AAC","FLAC"];
+var EXT_SHEET = ["XLSX","XLS","ODS","CSV","TSV"];
+var EXT_TEXT  = ["TXT","MD","JSON","XML","HTML","HTM","CSS","JS","TS","PY","YAML","YML","LOG","SQL","SH","INI","CONF","RTF"];
+var getExt = function(name){
+  var s = String(name||"");
+  var i = s.lastIndexOf(".");
+  return i>=0 ? s.slice(i+1).toUpperCase().split("?")[0].split("#")[0] : s.toUpperCase();
+};
+var getViewerKind = function(t){
+  var e = String(t||"").toUpperCase();
+  if(EXT_IMAGE.indexOf(e)>=0) return "image";
+  if(e==="PDF") return "pdf";
+  if(EXT_VIDEO.indexOf(e)>=0) return "video";
+  if(EXT_AUDIO.indexOf(e)>=0) return "audio";
+  if(e==="DOCX") return "docx";
+  if(EXT_SHEET.indexOf(e)>=0) return "sheet";
+  if(EXT_TEXT.indexOf(e)>=0) return "text";
+  return "other";
+};
+var canPrev = function(t){ return !!t; };
+
+var _libCache = {};
+function loadLib(key, url, check){
+  if(check()) return Promise.resolve();
+  if(_libCache[key]) return _libCache[key];
+  _libCache[key] = new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    s.src = url; s.async = true;
+    s.onload = function(){ if(check()) resolve(); else reject(new Error(key+" failed to initialize")); };
+    s.onerror = function(){ delete _libCache[key]; reject(new Error("Could not load "+key+" library")); };
+    document.head.appendChild(s);
+  });
+  return _libCache[key];
+}
+function ensureMammoth(){
+  return loadLib("mammoth","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",function(){return !!window.mammoth;});
+}
+function ensureXLSX(){
+  return loadLib("xlsx","https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",function(){return !!window.XLSX;});
+}
+function ensurePdfJs(){
+  return loadLib("pdfjs","https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",function(){return !!window.pdfjsLib;}).then(function(){
+    if(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  });
+}
+function parseCsvRows(text, delim){
+  var rows = [], row = [], cur = "", inQ = false;
+  for(var i=0;i<text.length;i++){
+    var ch = text[i], nx = text[i+1];
+    if(inQ){
+      if(ch==='"' && nx==='"'){ cur+='"'; i++; }
+      else if(ch==='"'){ inQ=false; }
+      else cur+=ch;
+    } else {
+      if(ch==='"'){ inQ=true; }
+      else if(ch===delim){ row.push(cur); cur=""; }
+      else if(ch==='\n' || ch==='\r'){
+        if(ch==='\r' && nx==='\n') i++;
+        row.push(cur); rows.push(row); row=[]; cur="";
+      } else cur+=ch;
+    }
+  }
+  if(cur!=="" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+var PV_STATE = { zoom: 1, seq: 0, htmlMode: "code", wb: null, sheetIdx: 0, sheetFilter: "", blobUrl: null };
+function revokePvBlob(){
+  if(PV_STATE.blobUrl){ try{ URL.revokeObjectURL(PV_STATE.blobUrl); }catch(e){} PV_STATE.blobUrl = null; }
+}
 var toastT;
 function toast(msg){ var t=el("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("show");},2600); }
 
-/* Aggregations */
-var TOTAL = RECORDS.length;
-var TOTAL_KB = RECORDS.reduce(function(s,r){return s+r.sizeKB;},0);
-var allSubMap = {}; RECORDS.forEach(function(r){allSubMap[r.subfolder]=1;});
-var TOTAL_SUBS = Object.keys(allSubMap).length;
-
-var catStats = CAT_ORDER.map(function(name){
-  var items = RECORDS.filter(function(r){return r.category===name;});
-  var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
-  var subs = {}; items.forEach(function(r){subs[r.subfolder]=1;});
-  var oc = {}; items.forEach(function(r){oc[r.owner]=(oc[r.owner]||0)+1;});
-  var top = Object.keys(oc).sort(function(a,b){return oc[b]-oc[a];})[0] || "—";
-  return {
-    name:name, code:CAT_CODE[name], col:catColor(name), colorKey:CAT_COLOR[name],
-    count:items.length, share:items.length/TOTAL*100,
-    sizeKB:kb, sizeShare:kb/TOTAL_KB*100,
-    subfolders:Object.keys(subs).length, topOwner:top, topCnt:oc[top]||0, items:items
-  };
-});
-
-var ownerMap = {};
-RECORDS.forEach(function(r){ (ownerMap[r.owner]=ownerMap[r.owner]||[]).push(r); });
-var ownerStats = Object.keys(ownerMap).map(function(owner){
-  var items = ownerMap[owner];
-  var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
-  var byCat = {}; items.forEach(function(r){byCat[r.category]=(byCat[r.category]||0)+1;});
-  var cats = Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
-  var fmts = {}; items.forEach(function(r){fmts[r.type]=(fmts[r.type]||0)+1;});
-  return {
-    owner:owner, count:items.length, share:items.length/TOTAL*100,
-    sizeKB:kb, sizeShare:kb/TOTAL_KB*100, byCat:byCat, cats:cats, fmts:fmts,
-    topCat:cats[0], topColor:catColor(cats[0]),
-    breadth:cats.length, items:items,
-    info:OWNER_INFO[owner]||{folder:"By Individual",role:"",hl:""}
-  };
-}).sort(function(a,b){return b.count-a.count||b.sizeKB-a.sizeKB||a.owner.localeCompare(b.owner);});
-ownerStats.forEach(function(o,i){o.rank=i+1;});
-
-var fmtMap = {};
-RECORDS.forEach(function(r){ var f=fmtMap[r.type]||(fmtMap[r.type]={type:r.type,count:0,sizeKB:0}); f.count++; f.sizeKB+=r.sizeKB; });
-var fmtStats = Object.keys(fmtMap).map(function(k){
-  var f=fmtMap[k]; f.share=f.count/TOTAL*100; f.sizeShare=f.sizeKB/TOTAL_KB*100; f.col=cv(FMT_COLOR[k]||"gray"); return f;
-}).sort(function(a,b){return b.count-a.count;});
+/* Aggregations (live-recomputable for uploaded files) */
+var TOTAL = 0, TOTAL_KB = 0, TOTAL_SUBS = 0, catStats = [], ownerMap = {}, ownerStats = [], fmtMap = {}, fmtStats = [];
+function recomputeStats(){
+  TOTAL = RECORDS.length;
+  TOTAL_KB = RECORDS.reduce(function(s,r){return s+r.sizeKB;},0);
+  var allSubMap = {}; RECORDS.forEach(function(r){allSubMap[r.subfolder]=1;});
+  TOTAL_SUBS = Object.keys(allSubMap).length;
+  catStats = CAT_ORDER.map(function(name){
+    var items = RECORDS.filter(function(r){return r.category===name;});
+    var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
+    var subs = {}; items.forEach(function(r){subs[r.subfolder]=1;});
+    var oc = {}; items.forEach(function(r){oc[r.owner]=(oc[r.owner]||0)+1;});
+    var top = Object.keys(oc).sort(function(a,b){return oc[b]-oc[a];})[0] || "—";
+    return {
+      name:name, code:CAT_CODE[name], col:catColor(name), colorKey:CAT_COLOR[name],
+      count:items.length, share:TOTAL?items.length/TOTAL*100:0,
+      sizeKB:kb, sizeShare:TOTAL_KB?kb/TOTAL_KB*100:0,
+      subfolders:Object.keys(subs).length, topOwner:top, topCnt:oc[top]||0, items:items
+    };
+  });
+  ownerMap = {};
+  RECORDS.forEach(function(r){ (ownerMap[r.owner]=ownerMap[r.owner]||[]).push(r); });
+  ownerStats = Object.keys(ownerMap).map(function(owner){
+    var items = ownerMap[owner];
+    var kb = items.reduce(function(s,r){return s+r.sizeKB;},0);
+    var byCat = {}; items.forEach(function(r){byCat[r.category]=(byCat[r.category]||0)+1;});
+    var cats = Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+    var fmts = {}; items.forEach(function(r){fmts[r.type]=(fmts[r.type]||0)+1;});
+    return {
+      owner:owner, count:items.length, share:TOTAL?items.length/TOTAL*100:0,
+      sizeKB:kb, sizeShare:TOTAL_KB?kb/TOTAL_KB*100:0, byCat:byCat, cats:cats, fmts:fmts,
+      topCat:cats[0], topColor:catColor(cats[0]),
+      breadth:cats.length, items:items,
+      info:OWNER_INFO[owner]||{folder:"By Individual/"+owner,role:"Uploaded contributor",hl:"Added via Upload & Organize."}
+    };
+  }).sort(function(a,b){return b.count-a.count||b.sizeKB-a.sizeKB||a.owner.localeCompare(b.owner);});
+  ownerStats.forEach(function(o,i){o.rank=i+1;});
+  fmtMap = {};
+  RECORDS.forEach(function(r){ var f=fmtMap[r.type]||(fmtMap[r.type]={type:r.type,count:0,sizeKB:0}); f.count++; f.sizeKB+=r.sizeKB; });
+  fmtStats = Object.keys(fmtMap).map(function(k){
+    var f=fmtMap[k]; f.share=TOTAL?f.count/TOTAL*100:0; f.sizeShare=TOTAL_KB?f.sizeKB/TOTAL_KB*100:0; f.col=cv(FMT_COLOR[k]||"gray"); return f;
+  }).sort(function(a,b){return b.count-a.count;});
+}
+recomputeStats();
 
 function conicFromPairs(pairs){
   var tot = pairs.reduce(function(s,p){return s+p[0];},0)||1;
@@ -910,7 +1164,7 @@ function goTab(v){
   ["overview","cats","lead","files","people"].forEach(function(x){
     el("v-"+x).classList.toggle("hide",x!==v);
   });
-  document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on",b.dataset.v===v); });
+  document.querySelectorAll("#tabs button").forEach(function(b){ var on=b.dataset.v===v; b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   el("titleIco").innerHTML = VIEW_ICONS[v];
   el("title").innerHTML = esc(TITLES[v][0])+'<span class="mut">'+esc(TITLES[v][1])+'</span>';
   el("v-"+v).scrollTop = 0;
@@ -920,7 +1174,7 @@ document.querySelectorAll("#tabs button").forEach(function(b){ b.onclick=functio
 el("fab").onclick = function(){ goTab("files"); setTimeout(function(){el("fSearch").focus();},120); };
 
 /* Sheet Drawer */
-function closeSheet(){ el("sheet").classList.remove("open"); el("shade").classList.add("hide"); el("sheet").innerHTML=""; }
+function closeSheet(){ if(typeof revokePvBlob==="function")revokePvBlob(); if(typeof PV_STATE!=="undefined"){PV_STATE.wb=null;PV_STATE.seq++;} el("sheet").classList.remove("open","sheet-center"); el("shade").classList.add("hide"); el("sheet").innerHTML=""; }
 el("shade").onclick = closeSheet;
 
 function openProfileSheet(owner, filterCat){
@@ -985,27 +1239,353 @@ function openProfileSheet(owner, filterCat){
 function openPreview(id, pool){
   S.prevList = (pool && pool.length ? pool : getFiltered().filter(function(r){return canPrev(r.type);}));
   S.prevIdx = S.prevList.findIndex(function(r){return r.id===id;});
-  if(S.prevIdx<0){ var single=RECORDS.find(function(r){return r.id===id;}); if(!single)return; S.prevList=[single]; S.prevIdx=0; }
+  if(S.prevIdx<0){ var single=RECORDS_BY_ID[id]; if(!single)return; S.prevList=[single]; S.prevIdx=0; }
   drawPreview();
+}
+function previewExternalFile(file){
+  if(!file) return;
+  revokePvBlob();
+  var ext = getExt(file.name) || "FILE";
+  var url = URL.createObjectURL(file);
+  PV_STATE.blobUrl = url;
+  var rec = {
+    id: 0,
+    title: file.name,
+    fileName: file.name,
+    owner: "Local File",
+    category: "Preview",
+    subfolder: "Uploaded",
+    type: ext,
+    sizeKB: +(file.size/1024).toFixed(1),
+    href: url,
+    _file: file
+  };
+  S.prevList = [rec];
+  S.prevIdx = 0;
+  drawPreview();
+}
+function openDocPreview(title, relPath, owner, cat){
+  var ext = getExt(relPath);
+  var rec = {
+    id: 0,
+    title: title,
+    fileName: relPath.split("/").pop(),
+    owner: owner || "TCET Report",
+    category: cat || "Report",
+    subfolder: "",
+    type: ext,
+    sizeKB: 0,
+    href: relPath
+  };
+  S.prevList = [rec];
+  S.prevIdx = 0;
+  drawPreview();
+}
+function pvFallbackHTML(r, url, reason){
+  var ico = ({docx:"📝",sheet:"📊",text:"📄",pdf:"📕",video:"🎬",audio:"🎧",image:"🖼"})[getViewerKind(r.type)] || "📦";
+  return '<div class="pv-fallback">'+
+    '<div class="pv-ico">'+ico+'</div>'+
+    '<b>'+esc(r.type)+' File Preview</b>'+
+    '<p>'+esc(reason || 'This file format cannot be fetched directly in the current browser mode. Open or download it below, or select the local file to render it inline.')+'</p>'+
+    '<div class="flex" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px">'+
+      (r._file?'':'<a class="sm" style="padding:7px 13px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>')+
+      '<a class="sm" style="padding:7px 13px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+url+'" download="'+esc(r.fileName||r.title)+'">Download ↓</a>'+
+      '<button class="sm" id="pvPickLocal" style="padding:7px 13px;border-radius:10px;background:color-mix(in srgb,var(--rn-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--rn-accent) 35%,transparent);color:var(--rn-accent);font-weight:700">📂 Load Local File</button>'+
+    '</div>'+
+    '<div class="pv-drop" id="pvDrop">Tip: Drag &amp; drop any <b>PNG, JPG, PDF, DOCX, XLSX, XLS, CSV, TXT, MP4, MP3</b> file here to preview it instantly.</div>'+
+  '</div>';
+}
+function bindPvLocalPicker(box){
+  var inp = el("pvFileInput");
+  var btn = box.querySelector("#pvPickLocal");
+  if(btn && inp) btn.onclick = function(){ inp.value=""; inp.click(); };
+  var dz = box.querySelector("#pvDrop");
+  if(dz){
+    dz.addEventListener("dragover",function(e){ e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave",function(){ dz.classList.remove("drag"); });
+    dz.addEventListener("drop",function(e){ e.preventDefault(); dz.classList.remove("drag"); if(e.dataTransfer && e.dataTransfer.files[0]) previewExternalFile(e.dataTransfer.files[0]); });
+  }
+}
+function getCandidateUrls(r){
+  if(r._file) return [r.href];
+  var raw = [], seen = {};
+  var push = function(u){ if(u && !seen[u]){ seen[u]=1; raw.push(u); } };
+  if(r.href) push(enc(r.href));
+  if(r.indPath) push(enc(r.indPath));
+  if(r.catPath) push(enc(r.catPath));
+  if(r.indPath) push(encodeURI(r.indPath));
+  if(r.catPath) push(encodeURI(r.catPath));
+  return raw;
+}
+function fetchFirstCandidate(r, asText){
+  if(r._file) return asText ? r._file.text() : r._file.arrayBuffer();
+  var urls = getCandidateUrls(r);
+  var attempt = function(i){
+    if(i>=urls.length) return Promise.reject(new Error("File could not be fetched from any verified path"));
+    return fetch(urls[i]).then(function(res){
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      return asText ? res.text() : res.arrayBuffer();
+    }).catch(function(){ return attempt(i+1); });
+  };
+  return attempt(0);
+}
+function getPvArrayBuffer(r, url){ return fetchFirstCandidate(r, false); }
+function getPvText(r, url){ return fetchFirstCandidate(r, true); }
+function renderSheetTable(box, r){
+  var wb = PV_STATE.wb;
+  if(!wb || !wb.SheetNames || !wb.SheetNames.length) return;
+  var names = wb.SheetNames;
+  if(PV_STATE.sheetIdx >= names.length) PV_STATE.sheetIdx = 0;
+  var curName = names[PV_STATE.sheetIdx];
+  var rows = wb._parsed ? wb._parsed[PV_STATE.sheetIdx] : window.XLSX.utils.sheet_to_json(wb.Sheets[curName], {header:1, defval:""});
+  var header = rows[0] || [];
+  var maxCols = header.length;
+  for(var i=0;i<rows.length;i++){ if(rows[i].length > maxCols) maxCols = rows[i].length; }
+  var dataRows = rows.slice(1);
+  var tabsHtml = names.map(function(n,i){
+    return '<button class="sm'+(i===PV_STATE.sheetIdx?' active':'')+'" data-sidx="'+i+'">'+esc(n)+'</button>';
+  }).join("");
+  var headHtml = '<tr><th class="pv-rn">#</th>';
+  for(var c=0;c<maxCols;c++) headHtml += '<th>'+esc(header[c]!==undefined && header[c]!=="" ? header[c] : ('Col '+(c+1)))+'</th>';
+  headHtml += '</tr>';
+  box.innerHTML =
+    '<div class="pv-toolbar">'+
+      '<div class="pv-sheet-tabs">'+tabsHtml+'<span class="mut mono" id="pvRowCnt" style="font-size:11px;margin-left:4px"></span></div>'+
+      '<input id="pvSheetSearch" placeholder="Filter rows…" value="'+esc(PV_STATE.sheetFilter)+'" style="padding:4px 9px;border-radius:8px;border:1px solid var(--edge);background:var(--glass);color:var(--ui-foreground);font-size:11.5px;width:150px">'+
+    '</div>'+
+    '<div class="pv-table-wrap"><table class="pv-table"><thead>'+headHtml+'</thead><tbody id="pvSheetBody"></tbody></table></div>';
+  var updateBody = function(){
+    var q = (PV_STATE.sheetFilter||"").trim().toLowerCase();
+    var filtered = q ? dataRows.filter(function(rw){ return rw.some(function(cell){ return String(cell).toLowerCase().indexOf(q)>=0; }); }) : dataRows;
+    var cap = Math.min(filtered.length, 500);
+    var parts = new Array(cap);
+    for(var ri=0;ri<cap;ri++){
+      var rw = filtered[ri], cells = '<tr><td class="pv-rn">'+(ri+2)+'</td>';
+      for(var c=0;c<maxCols;c++){ var v=rw[c]==null?'':rw[c]; cells+='<td title="'+esc(v)+'">'+esc(v)+'</td>'; }
+      parts[ri] = cells+'</tr>';
+    }
+    box.querySelector("#pvSheetBody").innerHTML = cap ? parts.join("") : '<tr><td colspan="'+(maxCols+1)+'" style="text-align:center;padding:18px;color:var(--ui-muted-foreground)">No matching rows</td></tr>';
+    box.querySelector("#pvRowCnt").textContent = filtered.length+' rows'+(filtered.length>cap?' (showing '+cap+')':'');
+  };
+  updateBody();
+  box.querySelectorAll("[data-sidx]").forEach(function(b){
+    b.onclick = function(){ PV_STATE.sheetIdx = Number(b.dataset.sidx); renderSheetTable(box, r); };
+  });
+  var srch = box.querySelector("#pvSheetSearch");
+  if(srch) srch.oninput = debounce(function(){ PV_STATE.sheetFilter = srch.value; updateBody(); }, 80);
 }
 function drawPreview(){
   var r = S.prevList[S.prevIdx]; if(!r)return;
-  var url = enc(r.href);
+  if(r.id && typeof addRecent==="function") addRecent(r.id);
+  var mySeq = ++PV_STATE.seq;
+  PV_STATE.zoom = 1;
+  PV_STATE.sheetIdx = 0;
+  PV_STATE.sheetFilter = "";
+  PV_STATE.wb = null;
+  var url = r._file ? r.href : enc(r.href);
+  var kind = getViewerKind(r.type);
+  var stretch = (kind==="pdf"||kind==="docx"||kind==="sheet"||kind==="text");
+  var metaParts = [esc(r.owner), r.category?esc(shortCat(r.category)):"", r.type, r.sizeKB?fmtKB(r.sizeKB):""].filter(Boolean).join(" · ");
   el("sheet").innerHTML =
     '<div class="sheet-head">'+
-      '<div style="min-width:0"><b style="font-size:15px;display:block;line-height:1.3">'+esc(r.title)+'</b><span class="mut mono">'+esc(r.owner)+' · '+esc(shortCat(r.category))+' · '+r.type+' · '+fmtKB(r.sizeKB)+'</span></div>'+
-      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+      '<div style="min-width:0"><b style="font-size:15px;display:block;line-height:1.3">'+esc(r.title)+'</b><span class="mut mono">'+metaParts+'</span></div>'+
+      '<div class="flex" style="gap:6px;flex:none">'+
+        '<input type="file" id="pvFileInput" style="display:none" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.bmp,.pdf,.docx,.doc,.xlsx,.xls,.ods,.csv,.tsv,.txt,.md,.json,.xml,.html,.css,.js,.py,.mp4,.webm,.mp3,.wav,.ogg,.m4a,.pptx,.ppt,.zip">'+
+        '<button class="sm" id="pvBrowseBtn" title="Preview any local file (PNG, JPG, PDF, DOCX, XLS/XLSX, CSV, TXT, MP4, MP3…)">📂 Open File</button>'+
+        '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+      '</div>'+
     '</div>'+
-    '<div class="sheet-media">'+(r.type==="MP4"?'<video controls autoplay preload="metadata" src="'+url+'"></video>':'<img src="'+url+'" alt="'+esc(r.title)+'">')+'</div>'+
-    '<div class="flex" style="justify-content:space-between;margin-top:14px">'+
-      '<div class="flex"><button class="sm" id="pvPrev"'+(S.prevIdx<=0?' disabled':'')+'>‹ Prev</button><button class="sm" id="pvNext"'+(S.prevIdx>=S.prevList.length-1?' disabled':'')+'>Next ›</button><span class="mut mono">'+(S.prevIdx+1)+' / '+S.prevList.length+'</span></div>'+
-      '<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>'+
+    '<div class="sheet-media'+(stretch?' pv-stretch':'')+'" id="pvBox"></div>'+
+    '<div class="flex" style="justify-content:space-between;margin-top:14px;flex-wrap:wrap;gap:8px">'+
+      '<div class="flex">'+
+        '<button class="sm" id="pvPrev"'+(S.prevIdx<=0?' disabled':'')+'>‹ Prev</button>'+
+        '<button class="sm" id="pvNext"'+(S.prevIdx>=S.prevList.length-1?' disabled':'')+'>Next ›</button>'+
+        '<span class="mut mono">'+(S.prevIdx+1)+' / '+S.prevList.length+'</span>'+
+        (kind==="image"?'<button class="sm" id="pvZoomOut" title="Zoom out">−</button><button class="sm mono" id="pvZoomReset" title="Reset zoom">100%</button><button class="sm" id="pvZoomIn" title="Zoom in">+</button>':'')+
+        (r.id?'<button class="sm" id="pvSaveBtn" title="Bookmark record (works offline)">'+(isSaved(r.id)?'★ Saved':'☆ Save')+'</button>':'')+
+      '</div>'+
+      '<div class="flex" style="gap:6px">'+
+        '<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+url+'" download="'+esc(r.fileName||r.title)+'">Download ↓</a>'+
+        (r._file?'':'<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>')+
+      '</div>'+
     '</div>';
+  el("sheet").classList.remove("sheet-center");
   el("sheet").classList.add("open");
   el("shade").classList.remove("hide");
-  el("shClose").onclick = closeSheet;
+  el("shClose").onclick = function(){ revokePvBlob(); closeSheet(); };
   el("pvPrev").onclick = function(){ if(S.prevIdx>0){S.prevIdx--;drawPreview();} };
   el("pvNext").onclick = function(){ if(S.prevIdx<S.prevList.length-1){S.prevIdx++;drawPreview();} };
+  var svb = el("pvSaveBtn"); if(svb) svb.onclick = function(){ toggleSaved(r.id); svb.textContent = isSaved(r.id) ? "★ Saved" : "☆ Save"; };
+  el("pvBrowseBtn").onclick = function(){ var inp=el("pvFileInput"); inp.value=""; inp.click(); };
+  el("pvFileInput").onchange = function(e){ if(e.target.files && e.target.files[0]) previewExternalFile(e.target.files[0]); };
+
+  var box = el("pvBox");
+  if(kind==="image"){
+    var imgCands = getCandidateUrls(r), imgTry = 0;
+    box.innerHTML = '<img id="pvImg" src="'+imgCands[0]+'" alt="'+esc(r.title)+'">';
+    var img = el("pvImg");
+    var applyZoom = function(){
+      if(PV_STATE.zoom<=1){ box.classList.remove("pv-img-zoom"); img.style.width=""; }
+      else { box.classList.add("pv-img-zoom"); img.style.width=Math.round(PV_STATE.zoom*100)+"%"; }
+      var zr = el("pvZoomReset"); if(zr) zr.textContent = Math.round(PV_STATE.zoom*100)+"%";
+    };
+    el("pvZoomIn").onclick = function(){ PV_STATE.zoom = Math.min(4, +(PV_STATE.zoom+0.25).toFixed(2)); applyZoom(); };
+    el("pvZoomOut").onclick = function(){ PV_STATE.zoom = Math.max(0.5, +(PV_STATE.zoom-0.25).toFixed(2)); applyZoom(); };
+    el("pvZoomReset").onclick = function(){ PV_STATE.zoom = 1; applyZoom(); };
+    img.onerror = function(){
+      imgTry++;
+      if(imgTry < imgCands.length){ img.src = imgCands[imgTry]; return; }
+      box.innerHTML = pvFallbackHTML(r, url, "Unable to load this image inline. Click Open Original ↗, Download ↓, or Load Local File to preview it here.");
+      bindPvLocalPicker(box);
+    };
+  } else if(kind==="pdf"){
+    box.innerHTML = '<div class="pv-fallback"><p>Rendering PDF inline…</p></div>';
+    Promise.all([getPvArrayBuffer(r, url), ensurePdfJs()]).then(function(res){
+      if(PV_STATE.seq!==mySeq) return;
+      var data = new Uint8Array(res[0]);
+      return window.pdfjsLib.getDocument({data: data}).promise;
+    }).then(function(pdfDoc){
+      if(!pdfDoc || PV_STATE.seq!==mySeq) return;
+      var pg = 1, scale = 1.35, total = pdfDoc.numPages;
+      box.innerHTML =
+        '<div class="pv-toolbar">'+
+          '<div class="flex" style="gap:6px">'+
+            '<button class="sm" id="pdfPrev">‹</button>'+
+            '<span class="mut mono" id="pdfPg">1 / '+total+'</span>'+
+            '<button class="sm" id="pdfNext">›</button>'+
+          '</div>'+
+          '<div class="flex" style="gap:6px">'+
+            '<button class="sm" id="pdfZmOut">−</button>'+
+            '<span class="mut mono" id="pdfZmLbl">'+Math.round(scale/1.35*100)+'%</span>'+
+            '<button class="sm" id="pdfZmIn">+</button>'+
+          '</div>'+
+        '</div>'+
+        '<div style="padding:14px;display:flex;justify-content:center;overflow:auto;max-height:calc(66vh - 46px)"><canvas id="pdfCanvas" style="border-radius:8px;box-shadow:0 8px 28px -12px #0006;background:#fff;max-width:100%;height:auto"></canvas></div>';
+      var renderPage = function(){
+        if(PV_STATE.seq!==mySeq) return;
+        box.querySelector("#pdfPg").textContent = pg+" / "+total;
+        box.querySelector("#pdfPrev").disabled = (pg<=1);
+        box.querySelector("#pdfNext").disabled = (pg>=total);
+        box.querySelector("#pdfZmLbl").textContent = Math.round(scale/1.35*100)+"%";
+        pdfDoc.getPage(pg).then(function(page){
+          if(PV_STATE.seq!==mySeq) return;
+          var vp = page.getViewport({scale: scale});
+          var cv = box.querySelector("#pdfCanvas");
+          if(!cv) return;
+          var ctx = cv.getContext("2d");
+          cv.width = vp.width; cv.height = vp.height;
+          cv.style.maxWidth = scale<=1.35 ? "100%" : "none";
+          page.render({canvasContext: ctx, viewport: vp});
+        });
+      };
+      box.querySelector("#pdfPrev").onclick = function(){ if(pg>1){pg--;renderPage();} };
+      box.querySelector("#pdfNext").onclick = function(){ if(pg<total){pg++;renderPage();} };
+      box.querySelector("#pdfZmIn").onclick = function(){ scale = Math.min(3.5, +(scale+0.25).toFixed(2)); renderPage(); };
+      box.querySelector("#pdfZmOut").onclick = function(){ scale = Math.max(0.6, +(scale-0.25).toFixed(2)); renderPage(); };
+      renderPage();
+    }).catch(function(err){
+      if(PV_STATE.seq!==mySeq) return;
+      var msg = (location.protocol==="file:" && !r._file)
+        ? "Microsoft Edge blocks embedded local PDFs on file:// pages. Click Open Original ↗ to view in a full tab, click Load Local File to render it inline with PDF.js, or serve this folder over HTTP (e.g. python -m http.server)."
+        : "Could not render PDF inline ("+(err&&err.message?err.message:"error")+"). Click Open Original ↗ or Download ↓ to view it.";
+      box.innerHTML = pvFallbackHTML(r, url, msg);
+      bindPvLocalPicker(box);
+    });
+  } else if(kind==="video"){
+    var vidCands = getCandidateUrls(r), vidTry = 0;
+    box.innerHTML = '<video id="pvVid" controls autoplay preload="metadata" src="'+vidCands[0]+'"></video>';
+    var vid = el("pvVid");
+    vid.onerror = function(){
+      vidTry++;
+      if(vidTry < vidCands.length){ vid.src = vidCands[vidTry]; return; }
+      box.innerHTML = pvFallbackHTML(r, url, "Unable to play this video inline. Try Open Original ↗ or Download ↓.");
+      bindPvLocalPicker(box);
+    };
+  } else if(kind==="audio"){
+    var audCands = getCandidateUrls(r), audTry = 0;
+    box.innerHTML = '<div class="pv-audio"><div style="font-size:44px">🎧</div><b style="font-size:14px">'+esc(r.fileName||r.title)+'</b><audio id="pvAud" controls preload="metadata" src="'+audCands[0]+'"></audio></div>';
+    var aud = el("pvAud");
+    aud.onerror = function(){
+      audTry++;
+      if(audTry < audCands.length){ aud.src = audCands[audTry]; return; }
+      box.innerHTML = pvFallbackHTML(r, url, "Unable to play this audio inline. Try Open Original ↗ or Download ↓.");
+      bindPvLocalPicker(box);
+    };
+  } else if(kind==="docx"){
+    box.innerHTML = '<div class="pv-fallback"><p>Rendering Word document (.docx)…</p></div>';
+    Promise.all([getPvArrayBuffer(r, url), ensureMammoth()]).then(function(res){
+      if(PV_STATE.seq!==mySeq) return;
+      return window.mammoth.convertToHtml({arrayBuffer: res[0]});
+    }).then(function(result){
+      if(!result || PV_STATE.seq!==mySeq) return;
+      box.innerHTML = '<div class="pv-doc">'+result.value+'</div>';
+    }).catch(function(err){
+      if(PV_STATE.seq!==mySeq) return;
+      var msg = (location.protocol==="file:" && !r._file)
+        ? "Browsers block reading local .DOCX files directly from file://. Click Load Local File to pick it and render it right here, or serve this folder with a local HTTP server."
+        : "Could not render .DOCX inline ("+(err&&err.message?err.message:"error")+"). Open or download the file, or use Load Local File.";
+      box.innerHTML = pvFallbackHTML(r, url, msg);
+      bindPvLocalPicker(box);
+    });
+  } else if(kind==="sheet"){
+    box.innerHTML = '<div class="pv-fallback"><p>Loading spreadsheet ('+esc(r.type)+')…</p></div>';
+    if(r.type==="CSV" || r.type==="TSV"){
+      getPvText(r, url).then(function(txt){
+        if(PV_STATE.seq!==mySeq) return;
+        var delim = r.type==="TSV" ? "\t" : ",";
+        PV_STATE.wb = { SheetNames:[r.fileName||"Sheet1"], _parsed:[parseCsvRows(txt, delim)] };
+        renderSheetTable(box, r);
+      }).catch(function(err){
+        if(PV_STATE.seq!==mySeq) return;
+        box.innerHTML = pvFallbackHTML(r, url, (location.protocol==="file:"&&!r._file) ? "Browsers block fetching local "+r.type+" files over file://. Click Load Local File to render it inline." : "Could not load "+r.type+" file ("+(err&&err.message?err.message:"error")+").");
+        bindPvLocalPicker(box);
+      });
+    } else {
+      Promise.all([getPvArrayBuffer(r, url), ensureXLSX()]).then(function(res){
+        if(PV_STATE.seq!==mySeq) return;
+        PV_STATE.wb = window.XLSX.read(new Uint8Array(res[0]), {type:"array"});
+        renderSheetTable(box, r);
+      }).catch(function(err){
+        if(PV_STATE.seq!==mySeq) return;
+        var msg = (location.protocol==="file:" && !r._file)
+          ? "Browsers block reading local "+r.type+" files directly from file://. Click Load Local File to select it and view all sheets right here, or serve this folder via HTTP."
+          : "Could not render "+r.type+" inline ("+(err&&err.message?err.message:"error")+"). Open or download the file, or use Load Local File.";
+        box.innerHTML = pvFallbackHTML(r, url, msg);
+        bindPvLocalPicker(box);
+      });
+    }
+  } else if(kind==="text"){
+    box.innerHTML = '<div class="pv-fallback"><p>Loading '+esc(r.type)+' file…</p></div>';
+    getPvText(r, url).then(function(txt){
+      if(PV_STATE.seq!==mySeq) return;
+      var shown = txt;
+      if(r.type==="JSON"){ try{ shown = JSON.stringify(JSON.parse(txt), null, 2); }catch(e){} }
+      var isHtml = (r.type==="HTML" || r.type==="HTM");
+      var drawText = function(){
+        var tb = isHtml ? '<div class="pv-toolbar"><span class="mut mono">'+esc(r.type)+' · '+txt.length.toLocaleString()+' chars</span><div class="pv-sheet-tabs"><button class="sm'+(PV_STATE.htmlMode==="code"?" active":"")+'" id="pvHtCode">Source</button><button class="sm'+(PV_STATE.htmlMode==="live"?" active":"")+'" id="pvHtLive">Sandboxed View</button></div></div>' : '<div class="pv-toolbar"><span class="mut mono">'+esc(r.type)+' · '+txt.length.toLocaleString()+' chars</span></div>';
+        if(isHtml && PV_STATE.htmlMode==="live"){
+          box.innerHTML = tb + '<iframe class="pv-frame" sandbox="" srcdoc="'+esc(txt)+'" title="'+esc(r.title)+'"></iframe>';
+        } else {
+          box.innerHTML = tb + '<pre class="pv-code">'+esc(shown)+'</pre>';
+        }
+        if(isHtml){
+          box.querySelector("#pvHtCode").onclick = function(){ PV_STATE.htmlMode="code"; drawText(); };
+          box.querySelector("#pvHtLive").onclick = function(){ PV_STATE.htmlMode="live"; drawText(); };
+        }
+      };
+      drawText();
+    }).catch(function(err){
+      if(PV_STATE.seq!==mySeq) return;
+      box.innerHTML = pvFallbackHTML(r, url, (location.protocol==="file:"&&!r._file) ? "Browsers block reading local text files over file://. Click Load Local File to view it inline." : "Could not load file ("+(err&&err.message?err.message:"error")+").");
+      bindPvLocalPicker(box);
+    });
+  } else {
+    var msg = (r.type==="PPTX"||r.type==="PPT") ? "PowerPoint presentations (.ppt/.pptx) cannot be rendered natively by browsers without a converter. Use Open Original or Download to view in PowerPoint/Slides."
+      : (r.type==="DOC") ? "Legacy binary .DOC files are not supported directly in-browser. Convert to .DOCX for inline preview, or open/download below."
+      : "No inline renderer is built in for ."+r.type+" files. Use Open Original or Download below.";
+    box.innerHTML = pvFallbackHTML(r, url, msg);
+    bindPvLocalPicker(box);
+  }
 }
 
 /* CSV Export */
@@ -1060,8 +1640,8 @@ function renderOverview(){
           return '<button class="pill click" data-ovcat="'+esc(c.name)+'"><i style="background:'+c.col+'"></i>'+esc(shortCat(c.name))+' '+c.count+'</button>';
         }).join("")+'</div>'+
         '<div class="flex" style="gap:7px">'+
-          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;text-decoration:none" href="By%20categories/Q3_Complete_Report.xlsx">Excel Workbook</a>'+
-          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20Individual/Q3_Individual_Report.docx">Word Report</a>'+
+          '<button class="sm" id="ovPrevXlsx" style="padding:7px 13px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;border:0">Excel Workbook</button>'+
+          '<button class="sm" id="ovPrevDocx" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600">Word Report</button>'+
           '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20categories/">By Category</a>'+
           '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:inherit;font-weight:600;text-decoration:none" href="By%20Individual/">By Individual</a>'+
         '</div>'+
@@ -1110,6 +1690,8 @@ function renderOverview(){
         '<div class="audit-row"><span class="meta-badge" style="flex:none;margin-top:1px">Dec 29</span><div>Latest sync: <b>+1</b> <i>Machine Learning Using Python</i> (Sunaina Sadaf, IEM-UEM, ID: IEM-A3BB851961). Prior (Dec 28): <b>+1</b> <i>Yuva AI for All</i> &amp; <b>+2</b> YuvaIntern offers (Sai Charan), <b>+5</b> Chinthala Navya, <b>+1</b> Ajay Katherla (VJ Hackathon 2026).</div></div>'+
       '</div>'+
     '</div>';
+  var bX = el("ovPrevXlsx"); if(bX) bX.onclick = function(){ openDocPreview("Q3 Complete Report (Excel Workbook)","By categories/Q3_Complete_Report.xlsx","TCET Report","Excel"); };
+  var bD = el("ovPrevDocx"); if(bD) bD.onclick = function(){ openDocPreview("Q3 Individual Report (Word Document)","By Individual/Q3_Individual_Report.docx","TCET Report","Word"); };
   out.querySelectorAll("[data-ovcat]").forEach(function(b){ b.onclick=function(){jumpCatalog({cat:b.dataset.ovcat});}; });
   out.querySelectorAll("[data-ovp]").forEach(function(d){ d.onclick=function(){openProfileSheet(d.dataset.ovp);}; });
   out.querySelector("[data-jump-ys]").onclick = function(){ jumpCatalog({cat:"Outreach Programs",owner:"Saniya MD"}); };
@@ -1322,10 +1904,10 @@ function renderLead(){
     renderLead();
   }; });
   var qi = el("lbQ");
-  qi.oninput = function(){
+  qi.oninput = debounce(function(){
     var pos = qi.selectionStart; S.lbQ = qi.value; renderLead();
-    var qi2 = el("lbQ"); if(qi2){ qi2.focus(); qi2.setSelectionRange(pos,pos); }
-  };
+    var qi2 = el("lbQ"); if(qi2){ qi2.focus(); try{ qi2.setSelectionRange(pos,pos); }catch(e){} }
+  }, 110);
 
   killCharts();
   var mut = rgb("var(--ui-muted-foreground)"), line = rgb("var(--ui-border)");
@@ -1375,7 +1957,7 @@ function getFiltered(){
     if(S.f.sub && r.subfolder!==S.f.sub) return false;
     if(S.f.owner && r.owner!==S.f.owner) return false;
     if(S.f.type && r.type!==S.f.type) return false;
-    if(q && (r.title+" "+r.fileName+" "+r.owner+" "+r.category+" "+r.subfolder+" "+r.type).toLowerCase().indexOf(q)<0) return false;
+    if(q && r._q.indexOf(q)<0) return false;
     return true;
   });
   var pair = (S.fView==="flat" ? S.flatSort.k+"-"+S.flatSort.d : S.f.sort).split("-");
@@ -1396,7 +1978,7 @@ function fileRow(r, showCat){
     (showCat?'<td><span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:'+catColor(r.category)+'"></i>'+esc(shortCat(r.category))+'</span></td>':'')+
     '<td class="mut" style="max-width:170px">'+esc(r.subfolder)+'</td>'+
     '<td style="white-space:nowrap;font-weight:600">'+esc(r.owner)+'</td>'+
-    '<td style="max-width:380px"><span class="doc-t">'+esc(r.title)+(!r.catExists?'<span class="wtag" title="Windows 266-char MAX_PATH — linked to By Individual copy">MAX_PATH</span>':'')+'</span><span class="doc-s">'+esc(r.fileName)+'</span></td>'+
+    '<td style="max-width:380px"><span class="doc-t">'+esc(r.title)+(r._uploaded?'<span class="up-tag" title="Uploaded & organized locally in browser">LOCAL</span>':'')+(!r.catExists?'<span class="wtag" title="Windows 266-char MAX_PATH — linked to By Individual copy">MAX_PATH</span>':'')+'</span><span class="doc-s">'+esc(r.fileName)+'</span></td>'+
     '<td class="c"><span class="tbadge t-'+r.type+'">'+r.type+'</span></td>'+
     '<td class="r mono" style="white-space:nowrap">'+fmtKB(r.sizeKB)+'</td>'+
     '<td class="r" style="white-space:nowrap">'+(canPrev(r.type)?'<button class="sm" data-pv="'+r.id+'" title="Preview">👁</button> ':'')+'<a class="sm" style="display:inline-flex;padding:5px 9px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+enc(r.href)+'" target="_blank" rel="noopener">↗</a></td>'+
@@ -1561,7 +2143,7 @@ function renderPeople(){
 
 /* Wire Catalog & People controls */
 initCatalogDropdowns();
-el("fSearch").oninput = function(e){ S.f.q=e.target.value; renderFiles(); };
+el("fSearch").oninput = debounce(function(e){ S.f.q=e.target.value; renderFiles(); }, 90);
 el("fCat").onchange = function(e){ S.f.cat=e.target.value; updateSubDropdown(); renderFiles(); };
 el("fSub").onchange = function(e){ S.f.sub=e.target.value; renderFiles(); };
 el("fOwner").onchange = function(e){ S.f.owner=e.target.value; renderFiles(); };
@@ -1574,7 +2156,7 @@ document.querySelectorAll("[data-fview]").forEach(function(b){ b.onclick=functio
 el("btnExpCat").onclick = function(){ CAT_ORDER.forEach(function(c){S.fOpen[c]=true;}); renderFiles(); };
 el("btnColCat").onclick = function(){ S.fOpen={}; renderFiles(); };
 
-el("pSearch").oninput = function(e){ S.pQ=e.target.value; renderPeople(); };
+el("pSearch").oninput = debounce(function(e){ S.pQ=e.target.value; renderPeople(); }, 90);
 el("pClear").onclick = function(){ S.pQ=""; el("pSearch").value=""; renderPeople(); el("pSearch").focus(); };
 el("pSort").onchange = function(e){ S.pSort=e.target.value; renderPeople(); };
 document.querySelectorAll("[data-pview]").forEach(function(b){ b.onclick=function(){
@@ -1582,17 +2164,75 @@ document.querySelectorAll("[data-pview]").forEach(function(b){ b.onclick=functio
   b.classList.add("on"); S.pView=b.dataset.pview; renderPeople();
 }; });
 
-/* Keyboard */
+/* Keyboard — Intuitive, action-based shortcuts (no arbitrary numbers) */
 document.addEventListener("keydown",function(e){
-  if(el("sheet").classList.contains("open")){
-    if(e.key==="Escape") closeSheet();
-    else if(e.key==="ArrowLeft" && el("pvPrev") && S.prevIdx>0){ S.prevIdx--; drawPreview(); }
-    else if(e.key==="ArrowRight" && el("pvNext") && S.prevIdx<S.prevList.length-1){ S.prevIdx++; drawPreview(); }
+  var mod = e.ctrlKey || e.metaKey;
+  var k = e.key.toLowerCase();
+
+  if(mod && e.shiftKey && !e.altKey && k==="p"){
+    e.preventDefault();
+    if(el("cmdShade").classList.contains("hide")){ CMD_SHOW_ALL=true; openCmdPalette(true); }
+    else toggleCmdShowAll(true);
     return;
   }
-  if(e.key==="/" && ["INPUT","SELECT","TEXTAREA"].indexOf(document.activeElement.tagName)<0){
-    e.preventDefault(); goTab("files"); setTimeout(function(){el("fSearch").focus();},120);
+  if(mod && !e.shiftKey && !e.altKey && k==="k"){
+    e.preventDefault();
+    if(el("cmdShade").classList.contains("hide")) openCmdPalette();
+    else closeCmdPalette();
+    return;
   }
+  if(!el("cmdShade").classList.contains("hide")){
+    if(e.key==="Escape"){ e.preventDefault(); closeCmdPalette(); }
+    else if(e.key==="ArrowDown"){ e.preventDefault(); moveCmdSel(1); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); moveCmdSel(-1); }
+    else if(e.key==="Enter"){ e.preventDefault(); runCmdSel(); }
+    return;
+  }
+  if(el("sheet").classList.contains("open")){
+    if(e.key==="Escape"){ e.preventDefault(); closeSheet(); return; }
+    else if(e.key==="ArrowLeft" && el("pvPrev") && S.prevIdx>0){ S.prevIdx--; drawPreview(); return; }
+    else if(e.key==="ArrowRight" && el("pvNext") && S.prevIdx<S.prevList.length-1){ S.prevIdx++; drawPreview(); return; }
+  }
+
+  /* Global Ctrl/Cmd + Shift shortcuts */
+  if(mod && e.shiftKey && !e.altKey){
+    if(k==="s"){ e.preventDefault(); openSyncSheet(); return; }
+    if(k==="l"){ e.preventDefault(); el("btnTheme").click(); return; }
+    if(k==="d"){ e.preventDefault(); openDiffSheet("records"); return; }
+    if(k==="x"){ e.preventDefault(); S.f={q:"",cat:"",sub:"",owner:"",type:"",sort:"id-asc"}; el("fSearch").value=""; el("fCat").value=""; el("fOwner").value=""; el("fType").value=""; updateSubDropdown(); goTab("files"); toast("Cleared all filters"); return; }
+    return;
+  }
+
+  /* Global Ctrl/Cmd shortcuts */
+  if(mod && !e.shiftKey && !e.altKey){
+    if(k==="u"){ e.preventDefault(); openUploadSheet(); return; }
+    if(k==="o"){ e.preventDefault(); var inp=el("globalFileInput"); inp.value=""; inp.click(); return; }
+    if(k==="f"){ e.preventDefault(); goTab("files"); setTimeout(function(){el("fSearch").focus();el("fSearch").select();},80); return; }
+    if(k==="e"){ e.preventDefault(); el("btnCsv").click(); return; }
+    if(k==="g"){
+      e.preventDefault();
+      if(S.view==="people"){ S.pView = S.pView==="grid"?"list":"grid"; document.querySelectorAll("[data-pview]").forEach(function(b){b.classList.toggle("on",b.dataset.pview===S.pView);}); renderPeople(); toast("People view: "+S.pView); }
+      else { goTab("files"); S.fView = S.fView==="flat"?"tree":"flat"; document.querySelectorAll("[data-fview]").forEach(function(b){b.classList.toggle("on",b.dataset.fview===S.fView);}); renderFiles(); toast("Catalog view: "+(S.fView==="flat"?"Flat table":"Grouped folders")); }
+      return;
+    }
+    if(k==="d"){ e.preventDefault(); goTab("cats"); return; }
+    if(k==="r"){ e.preventDefault(); if(OFF_STATE.online) runSync(false); else toast("Offline — sync queued until reconnected"); return; }
+    return;
+  }
+
+  /* Alt navigation & view shortcuts */
+  if(e.altKey && !mod && !e.shiftKey){
+    if(k==="h"){ e.preventDefault(); goTab("overview"); return; }
+    if(k==="l"){ e.preventDefault(); goTab("lead"); return; }
+    if(k==="p"){ e.preventDefault(); goTab("people"); return; }
+    if(k==="v"){ e.preventDefault(); toggleDensity(); return; }
+    return;
+  }
+
+  var tag = (document.activeElement && document.activeElement.tagName) || "";
+  if(["INPUT","SELECT","TEXTAREA"].indexOf(tag)>=0) return;
+  if(e.key==="/"){ e.preventDefault(); goTab("files"); setTimeout(function(){el("fSearch").focus();},120); }
+  else if(e.key==="?"){ e.preventDefault(); openShortcutsSheet(); }
 });
 
 function render(){
@@ -1604,7 +2244,690 @@ function render(){
   else if(S.view==="people") renderPeople();
 }
 
-goTab("overview");
+/* Offline Support, IndexedDB Persistence & Auto-Sync Engine */
+var OFF_KEY = "tcet_q3_offline_v1";
+var OFF_STATE = {
+  online: navigator.onLine !== false,
+  syncing: false,
+  swReady: false,
+  swReg: null,
+  lastSync: null,
+  saved: {},
+  queue: []
+};
+function loadOffLocal(){
+  try{
+    var raw = localStorage.getItem(OFF_KEY);
+    if(raw){
+      var d = JSON.parse(raw);
+      if(d && typeof d==="object"){
+        OFF_STATE.saved = d.saved || {};
+        OFF_STATE.queue = Array.isArray(d.queue) ? d.queue : [];
+        OFF_STATE.lastSync = d.lastSync || null;
+      }
+    }
+  }catch(e){}
+}
+function persistOff(){
+  var payload = { saved: OFF_STATE.saved, queue: OFF_STATE.queue, lastSync: OFF_STATE.lastSync };
+  try{ localStorage.setItem(OFF_KEY, JSON.stringify(payload)); }catch(e){}
+  if(window.indexedDB){
+    try{
+      var rq = indexedDB.open("tcet-q3-offline", 1);
+      rq.onupgradeneeded = function(ev){ var db=ev.target.result; if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv"); };
+      rq.onsuccess = function(ev){
+        var db=ev.target.result;
+        try{ var tx=db.transaction("kv","readwrite"); tx.objectStore("kv").put(payload,"state"); }catch(err){}
+      };
+    }catch(e){}
+  }
+}
+function loadOffIDB(){
+  if(!window.indexedDB) return;
+  try{
+    var rq = indexedDB.open("tcet-q3-offline", 1);
+    rq.onupgradeneeded = function(ev){ var db=ev.target.result; if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv"); };
+    rq.onsuccess = function(ev){
+      var db=ev.target.result;
+      try{
+        var tx=db.transaction("kv","readonly");
+        var gr=tx.objectStore("kv").get("state");
+        gr.onsuccess=function(){
+          if(gr.result && typeof gr.result==="object"){
+            OFF_STATE.saved = Object.assign({}, OFF_STATE.saved, gr.result.saved||{});
+            if(Array.isArray(gr.result.queue) && gr.result.queue.length>OFF_STATE.queue.length) OFF_STATE.queue = gr.result.queue;
+            if(!OFF_STATE.lastSync && gr.result.lastSync) OFF_STATE.lastSync = gr.result.lastSync;
+            updateNetUI();
+          }
+        };
+      }catch(err){}
+    };
+  }catch(e){}
+}
+function isSaved(id){ return !!OFF_STATE.saved[id]; }
+function toggleSaved(id){
+  var was = !!OFF_STATE.saved[id];
+  if(was) delete OFF_STATE.saved[id];
+  else OFF_STATE.saved[id] = Date.now();
+  OFF_STATE.queue.push({ id: id, action: was ? "unsave" : "save", ts: Date.now() });
+  persistOff();
+  updateNetUI();
+  toast(was ? "Removed bookmark" : ("Saved offline"+(OFF_STATE.online?"":" (queued for sync)")));
+  if(OFF_STATE.online) runSync(true);
+}
+function updateNetUI(){
+  var pill = el("netPill"), lbl = el("netLbl");
+  if(!pill || !lbl) return;
+  pill.classList.remove("is-online","is-offline","is-syncing");
+  var qn = OFF_STATE.queue.length;
+  if(OFF_STATE.syncing){
+    pill.classList.add("is-syncing");
+    lbl.textContent = "Syncing…";
+  } else if(!OFF_STATE.online){
+    pill.classList.add("is-offline");
+    lbl.textContent = qn ? ("Offline · "+qn) : "Offline";
+  } else {
+    pill.classList.add("is-online");
+    lbl.textContent = qn ? ("Online · "+qn) : "Online";
+  }
+}
+function runSync(silent){
+  if(!OFF_STATE.online || OFF_STATE.syncing) return;
+  OFF_STATE.syncing = true;
+  updateNetUI();
+  var pending = OFF_STATE.queue.length;
+  var finish = function(){
+    OFF_STATE.queue = [];
+    OFF_STATE.lastSync = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    OFF_STATE.syncing = false;
+    persistOff();
+    updateNetUI();
+    if(!silent && pending) toast("Synced "+pending+" pending change"+(pending===1?"":"s"));
+    else if(!silent) toast("All data is up to date");
+  };
+  if(OFF_STATE.swReg && typeof OFF_STATE.swReg.update==="function"){
+    OFF_STATE.swReg.update().catch(function(){}).then(function(){ setTimeout(finish, 260); });
+  } else {
+    setTimeout(finish, 220);
+  }
+}
+function cacheReportsOffline(){
+  var urls = [
+    "./Q3_2026_Dashboard.html",
+    "./README.md",
+    "./By categories/Q3_Complete_Report.xlsx",
+    "./By Individual/Q3_Individual_Report.docx"
+  ];
+  if(navigator.serviceWorker && navigator.serviceWorker.controller){
+    navigator.serviceWorker.controller.postMessage({ type:"CACHE_URLS", urls: urls });
+    toast("Caching reports for offline access…");
+  } else {
+    toast("Serve over HTTP/HTTPS to enable Service Worker caching");
+  }
+}
+function openSyncSheet(){
+  var savedIds = Object.keys(OFF_STATE.saved).map(Number).filter(function(id){return !!RECORDS_BY_ID[id];});
+  var swTxt = (location.protocol==="file:") ? "Inactive on file:// (use http://localhost for full caching)" : (OFF_STATE.swReady ? "Active (tcet-q3-v1)" : "Registering…");
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div><b style="font-size:16px">Offline &amp; Sync Status</b><span class="mut">Automatic caching &amp; reconnection sync</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="sync-row"><span>Connection</span><b style="color:'+(OFF_STATE.online?'var(--rn-green)':'var(--rn-orange)')+'">'+(OFF_STATE.online?'Online':'Offline Mode')+'</b></div>'+
+    '<div class="sync-row"><span>Service Worker Cache</span><span class="mono" style="font-size:11.5px">'+esc(swTxt)+'</span></div>'+
+    '<div class="sync-row"><span>Pending Sync Queue</span><b class="mono">'+OFF_STATE.queue.length+'</b></div>'+
+    '<div class="sync-row"><span>Last Synced</span><span class="mono">'+(OFF_STATE.lastSync||"Not yet this session")+'</span></div>'+
+    '<div class="flex" style="gap:8px;margin:12px 0;flex-wrap:wrap">'+
+      '<button class="sm" id="syNow" style="padding:7px 13px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;border:0"'+(OFF_STATE.online?'':' disabled')+'>↻ Sync Now</button>'+
+      '<button class="sm" id="syCache" style="padding:7px 13px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);font-weight:600">⬇ Cache Reports Offline</button>'+
+    '</div>'+
+    '<div class="b" style="font-size:13px;margin:12px 0 8px">Saved / Bookmarked Records ('+savedIds.length+')</div>'+
+    (savedIds.length ? savedIds.map(function(id){
+      var r = RECORDS_BY_ID[id];
+      return '<div class="sitem" style="--ic:'+catColor(r.category)+'">'+
+        '<div style="min-width:0;flex:1"><span class="doc-t">'+esc(r.title)+'</span><span class="doc-s">'+esc(r.owner)+' · '+r.type+' · '+fmtKB(r.sizeKB)+'</span></div>'+
+        '<button class="sm" data-svpv="'+r.id+'">👁</button>'+
+      '</div>';
+    }).join("") : '<p class="mut" style="font-size:12.5px">No bookmarked records yet. Click <b>☆ Save</b> inside any file preview to pin it here (works offline).</p>');
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  el("syNow").onclick = function(){ runSync(false); openSyncSheet(); };
+  el("syCache").onclick = cacheReportsOffline;
+  el("sheet").querySelectorAll("[data-svpv]").forEach(function(b){
+    b.onclick = function(){ openPreview(Number(b.dataset.svpv), savedIds.map(function(i){return RECORDS_BY_ID[i];})); };
+  });
+}
+function initOffline(){
+  loadOffLocal();
+  loadOffIDB();
+  updateNetUI();
+  var np = el("netPill"); if(np) np.onclick = openSyncSheet;
+  window.addEventListener("online", function(){
+    OFF_STATE.online = true;
+    updateNetUI();
+    runSync(false);
+  });
+  window.addEventListener("offline", function(){
+    OFF_STATE.online = false;
+    updateNetUI();
+    toast("You are offline — core features & cached files remain available");
+  });
+  if("serviceWorker" in navigator && (location.protocol==="http:" || location.protocol==="https:")){
+    navigator.serviceWorker.register("./sw.js").then(function(reg){
+      OFF_STATE.swReg = reg;
+      OFF_STATE.swReady = true;
+      navigator.serviceWorker.addEventListener("message", function(ev){
+        if(ev.data && ev.data.type==="CACHE_DONE"){
+          toast("Cached "+ev.data.count+"/"+ev.data.total+" reports for offline use");
+        }
+      });
+    }).catch(function(){});
+  }
+}
+/* UX Enhancements: Command Palette, Density, Recent Files, Shortcuts & Global Drag-Drop */
+var RECENT_KEY = "tcet_q3_recent_v1";
+var DEN_KEY = "tcet_q3_density_v1";
+var CMD_ITEMS = [], CMD_IDX = 0;
+
+function getRecentIds(){
+  try{ var a=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]"); return Array.isArray(a)?a.filter(function(id){return !!RECORDS_BY_ID[id];}):[]; }catch(e){ return []; }
+}
+function addRecent(id){
+  var a = getRecentIds().filter(function(x){return x!==id;});
+  a.unshift(id);
+  if(a.length>8) a = a.slice(0,8);
+  try{ localStorage.setItem(RECENT_KEY, JSON.stringify(a)); }catch(e){}
+}
+function applyDensity(mode){
+  var app = el("app"), lbl = el("denLbl");
+  var compact = (mode==="compact");
+  app.setAttribute("data-density", compact ? "compact" : "comfy");
+  if(lbl) lbl.textContent = compact ? "Compact" : "Comfy";
+  try{ localStorage.setItem(DEN_KEY, compact ? "compact" : "comfy"); }catch(e){}
+}
+function toggleDensity(){
+  var cur = el("app").getAttribute("data-density")==="compact" ? "comfy" : "compact";
+  applyDensity(cur);
+  toast(cur==="compact" ? "Switched to Compact view" : "Switched to Comfortable view");
+}
+function openShortcutsSheet(){
+  var rows = [
+    ["Ctrl + K","Open Quick Search & Command Palette"],
+    ["Ctrl + Shift + P","Show All Commands (full list)"],
+    ["Ctrl + U","Upload & organize files by category and individual"],
+    ["Ctrl + O","Open local file to preview"],
+    ["Ctrl + F  or  /","Search files in File Catalog"],
+    ["Ctrl + E","Export all 92 records (CSV)"],
+    ["Ctrl + G","Toggle Grid / List (or Flat / Grouped) view"],
+    ["Ctrl + D","Go to Categories"],
+    ["Ctrl + R","Refresh / Sync offline changes (Shift+R reloads browser)"],
+    ["Ctrl + Shift + S","Show Starred / Saved files & Offline Sync"],
+    ["Ctrl + Shift + L","Toggle Light / Dark theme"],
+    ["Ctrl + Shift + D","Compare / Diff two records side-by-side"],
+    ["Ctrl + Shift + X","Reset all File Catalog filters"],
+    ["Alt + H","Go to Overview (Home)"],
+    ["Alt + L","Go to Leaderboard"],
+    ["Alt + P","Go to Individual Contributions (People)"],
+    ["Alt + V","Toggle Comfortable / Compact view density"],
+    ["← / →","Previous / Next file inside inline preview"],
+    ["Esc","Close preview drawer or command palette"],
+    ["?","Show this keyboard shortcuts guide"]
+  ];
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div><b style="font-size:16px">Keyboard Shortcuts</b><span class="mut">Navigate faster without leaving the keyboard</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="card" style="padding:6px 12px">'+rows.map(function(x){
+      return '<div class="kbd-row"><span>'+esc(x[1])+'</span><span class="cmd-kbd">'+esc(x[0])+'</span></div>';
+    }).join("")+'</div>';
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+}
+function openDiffSheet(mode, idxA, idxB){
+  mode = mode || "records";
+  var isOwn = (mode==="owners");
+  var list = isOwn ? ownerStats : RECORDS;
+  var aIdx = (typeof idxA==="number" && list[idxA]) ? idxA : 0;
+  var bIdx = (typeof idxB==="number" && list[idxB]) ? idxB : Math.min(isOwn?1:RECORDS.length-1, list.length-1);
+  var A = list[aIdx], B = list[bIdx];
+  var opts = function(sel){
+    return list.map(function(x, i){
+      var lbl = isOwn ? (x.owner+" ("+x.count+")") : ("#"+x.id+" · "+x.owner+" — "+x.title.slice(0,38));
+      return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(lbl)+'</option>';
+    }).join("");
+  };
+  var mkRow = function(k, va, vb, same){
+    return '<div class="diff-row '+(same?'diff-same':'diff-chg')+'"><span class="diff-k">'+esc(k)+'</span><span style="min-width:0;word-break:break-word">'+va+'</span><span style="min-width:0;word-break:break-word">'+vb+'</span></div>';
+  };
+  var rowsHtml = "", deltaTxt = "";
+  if(isOwn){
+    var dc = B.count - A.count, ds = +(B.sizeKB - A.sizeKB).toFixed(1);
+    deltaTxt = (dc>=0?"+":"")+dc+" files · "+(ds>=0?"+":"")+fmtKB(ds);
+    rowsHtml += mkRow("Records", '<b>'+A.count+'</b>', '<b>'+B.count+'</b>', A.count===B.count);
+    rowsHtml += mkRow("Share", A.share.toFixed(1)+'%', B.share.toFixed(1)+'%', A.share===B.share);
+    rowsHtml += mkRow("Storage", fmtSZ(A.sizeKB), fmtSZ(B.sizeKB), A.sizeKB===B.sizeKB);
+    rowsHtml += mkRow("Categories", A.cats.length, B.cats.length, A.cats.length===B.cats.length);
+    CAT_ORDER.forEach(function(c){
+      var ca = A.byCat[c]||0, cb = B.byCat[c]||0;
+      if(ca || cb) rowsHtml += mkRow(shortCat(c), ca, cb, ca===cb);
+    });
+  } else {
+    var dsz = +(B.sizeKB - A.sizeKB).toFixed(1);
+    deltaTxt = (dsz>=0?"+":"")+fmtKB(dsz)+" size diff";
+    rowsHtml += mkRow("ID", '#'+A.id, '#'+B.id, A.id===B.id);
+    rowsHtml += mkRow("Owner", esc(A.owner), esc(B.owner), A.owner===B.owner);
+    rowsHtml += mkRow("Category", esc(shortCat(A.category)), esc(shortCat(B.category)), A.category===B.category);
+    rowsHtml += mkRow("Subfolder", esc(A.subfolder), esc(B.subfolder), A.subfolder===B.subfolder);
+    rowsHtml += mkRow("Format", '<span class="tbadge t-'+A.type+'">'+A.type+'</span>', '<span class="tbadge t-'+B.type+'">'+B.type+'</span>', A.type===B.type);
+    rowsHtml += mkRow("Size", '<span class="mono">'+fmtKB(A.sizeKB)+'</span>', '<span class="mono">'+fmtKB(B.sizeKB)+'</span>', A.sizeKB===B.sizeKB);
+    rowsHtml += mkRow("File", '<span class="mono" style="font-size:10.5px">'+esc(A.fileName)+'</span>', '<span class="mono" style="font-size:10.5px">'+esc(B.fileName)+'</span>', A.fileName===B.fileName);
+  }
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div><b style="font-size:16px">Compare / Diff</b><span class="mut">Highlighted rows differ · <span class="diff-delta">'+esc(deltaTxt)+'</span></span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="flex" style="gap:6px;margin-bottom:10px">'+
+      '<button class="sm'+(isOwn?'':' on')+'" id="dfModeRec">Records</button>'+
+      '<button class="sm'+(isOwn?' on':'')+'" id="dfModeOwn">Contributors</button>'+
+      '<button class="sm" id="dfSwap" title="Swap A and B">⇄ Swap</button>'+
+    '</div>'+
+    '<div class="diff-pick"><select id="dfSelA" aria-label="Item A">'+opts(aIdx)+'</select><select id="dfSelB" aria-label="Item B">'+opts(bIdx)+'</select></div>'+
+    '<div class="diff-tbl"><div class="diff-row diff-hd"><span>Field</span><span>A</span><span>B</span></div>'+rowsHtml+'</div>'+
+    (!isOwn ? '<div class="flex" style="gap:8px;margin-top:12px;justify-content:flex-end"><button class="sm" id="dfPrevA">👁 Preview A</button><button class="sm" id="dfPrevB">👁 Preview B</button></div>' : '');
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  el("dfModeRec").onclick = function(){ openDiffSheet("records"); };
+  el("dfModeOwn").onclick = function(){ openDiffSheet("owners"); };
+  el("dfSwap").onclick = function(){ openDiffSheet(mode, bIdx, aIdx); };
+  el("dfSelA").onchange = function(e){ openDiffSheet(mode, Number(e.target.value), bIdx); };
+  el("dfSelB").onchange = function(e){ openDiffSheet(mode, aIdx, Number(e.target.value)); };
+  if(!isOwn){
+    el("dfPrevA").onclick = function(){ openPreview(A.id, [A, B]); };
+    el("dfPrevB").onclick = function(){ openPreview(B.id, [A, B]); };
+  }
+}
+function openFilteredDiff(){
+  var filt = getFiltered();
+  var fKB = +filt.reduce(function(s,r){return s+r.sizeKB;},0).toFixed(1);
+  var pKB = +TOTAL_KB.toFixed(1);
+  var dCnt = TOTAL - filt.length, dKB = +(pKB - fKB).toFixed(1);
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div><b style="font-size:16px">Filtered vs All Records (Diff)</b><span class="mut">Active catalog view compared against full dataset</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="diff-tbl">'+
+      '<div class="diff-row diff-hd"><span>Metric</span><span>Filtered</span><span>All Records</span></div>'+
+      '<div class="diff-row '+(dCnt?'diff-chg':'diff-same')+'"><span class="diff-k">Count</span><b>'+filt.length+'</b><b>'+TOTAL+' (−'+dCnt+')</b></div>'+
+      '<div class="diff-row '+(dKB?'diff-chg':'diff-same')+'"><span class="diff-k">Storage</span><span class="mono">'+fmtSZ(fKB)+'</span><span class="mono">'+fmtSZ(pKB)+' (−'+fmtSZ(dKB)+')</span></div>'+
+      '<div class="diff-row '+(S.f.q?'diff-chg':'diff-same')+'"><span class="diff-k">Query</span><span>'+esc(S.f.q||'—')+'</span><span>All</span></div>'+
+      '<div class="diff-row '+(S.f.cat?'diff-chg':'diff-same')+'"><span class="diff-k">Category</span><span>'+esc(S.f.cat||'All')+'</span><span>All (8)</span></div>'+
+      '<div class="diff-row '+(S.f.owner?'diff-chg':'diff-same')+'"><span class="diff-k">Owner</span><span>'+esc(S.f.owner||'All')+'</span><span>All (16)</span></div>'+
+      '<div class="diff-row '+(S.f.type?'diff-chg':'diff-same')+'"><span class="diff-k">Format</span><span>'+esc(S.f.type||'All')+'</span><span>All</span></div>'+
+    '</div>'+
+    '<div class="flex" style="gap:8px;margin-top:12px;justify-content:flex-end">'+
+      '<button class="sm" id="dfOpenCat">Open Catalog</button>'+
+      '<button class="sm" id="dfExpFilt">⬇ Export Filtered CSV</button>'+
+    '</div>';
+  el("sheet").classList.add("open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  el("dfOpenCat").onclick = function(){ closeSheet(); goTab("files"); };
+  el("dfExpFilt").onclick = function(){ exportCSV(filt,"Q3_2026_Filtered_Records.csv"); };
+}
+function buildCmdItems(q){
+  q = (q||"").trim().toLowerCase();
+  var items = [];
+  var actions = [
+    {g:"Quick Actions", t:"Upload & Organize Files", s:"Add files organized by Category → Individual (persists offline)", k:"Ctrl+U", run:openUploadSheet},
+    {g:"Quick Actions", t:"Open Local File to Preview", s:"Browse PNG, JPG, PDF, DOCX, XLSX, XLS, CSV, TXT, MP4, MP3…", k:"Ctrl+O", run:function(){ var inp=el("globalFileInput"); inp.value=""; inp.click(); }},
+    {g:"Quick Actions", t:"Search Files", s:"Jump to File Catalog and focus search bar", k:"Ctrl+F", run:function(){ goTab("files"); setTimeout(function(){el("fSearch").focus();el("fSearch").select();},80); }},
+    {g:"Quick Actions", t:"Export All 92 Records (CSV)", s:"Download complete Q3 dataset as CSV", k:"Ctrl+E", run:function(){ el("btnCsv").click(); }},
+    {g:"Quick Actions", t:"Toggle Grid / List View", s:"Switch Catalog or People layout mode", k:"Ctrl+G", run:function(){ if(S.view==="people"){ S.pView=S.pView==="grid"?"list":"grid"; renderPeople(); } else { goTab("files"); S.fView=S.fView==="flat"?"tree":"flat"; renderFiles(); } }},
+    {g:"Quick Actions", t:"Toggle Layout Density", s:"Switch between Comfortable and Compact views", k:"Alt+V", run:toggleDensity},
+    {g:"Quick Actions", t:"Toggle Light / Dark Theme", s:"Cycle Light, Dark, and System theme", k:"Ctrl+Shift+L", run:function(){ el("btnTheme").click(); }},
+    {g:"Quick Actions", t:"Refresh / Sync Now", s:"Flush pending offline changes & refresh cache", k:"Ctrl+R", run:function(){ if(OFF_STATE.online) runSync(false); else toast("Offline — sync queued until reconnected"); }},
+    {g:"Quick Actions", t:"Show Starred / Saved & Sync Status", s:"View bookmarked records, cache & sync queue", k:"Ctrl+Shift+S", run:openSyncSheet},
+    {g:"Quick Actions", t:"Compare Two Records (Diff)", s:"Side-by-side diff of any 2 files, sizes & metadata", k:"Ctrl+Shift+D", run:function(){ openDiffSheet("records"); }},
+    {g:"Quick Actions", t:"Compare Two Contributors (Diff)", s:"Side-by-side diff of counts, storage & categories", k:"Diff", run:function(){ openDiffSheet("owners"); }},
+    {g:"Quick Actions", t:"Diff Filtered vs All Records", s:"Compare active File Catalog filter against all 92", k:"Diff", run:openFilteredDiff},
+    {g:"Quick Actions", t:"Open Excel Workbook (Inline)", s:"Preview Q3_Complete_Report.xlsx with sheet tabs", k:"XLSX", run:function(){ openDocPreview("Q3 Complete Report (Excel Workbook)","By categories/Q3_Complete_Report.xlsx","TCET Report","Excel"); }},
+    {g:"Quick Actions", t:"Open Word Report (Inline)", s:"Preview Q3_Individual_Report.docx in the viewer", k:"DOCX", run:function(){ openDocPreview("Q3 Individual Report (Word Document)","By Individual/Q3_Individual_Report.docx","TCET Report","Word"); }},
+    {g:"Quick Actions", t:"Preview Random Certificate", s:"Open a random achievement record in the viewer", k:"View", run:function(){ var r=RECORDS[Math.floor(Math.random()*RECORDS.length)]; if(r) openPreview(r.id,[r]); }},
+    {g:"Quick Actions", t:"Reset All Catalog Filters", s:"Clear search, category, owner & format filters", k:"Ctrl+Shift+X", run:function(){ S.f={q:"",cat:"",sub:"",owner:"",type:"",sort:"id-asc"}; el("fSearch").value=""; el("fCat").value=""; el("fOwner").value=""; el("fType").value=""; updateSubDropdown(); goTab("files"); toast("Cleared all filters"); }},
+    {g:"Quick Actions", t:"Cache Reports Offline", s:"Save Excel, Word & README for offline access", k:"Cache", run:cacheReportsOffline},
+    {g:"Quick Actions", t:"Keyboard Shortcuts", s:"Show all navigation & preview hotkeys", k:"?", run:openShortcutsSheet},
+    {g:"Navigate", t:"Go to Overview (Home)", s:"Summary KPIs, impact highlights & report links", k:"Alt+H", run:function(){goTab("overview");}},
+    {g:"Navigate", t:"Go to Categories", s:"Breakdown across all 8 organized folders", k:"Ctrl+D", run:function(){goTab("cats");}},
+    {g:"Navigate", t:"Go to Leaderboard", s:"Rankings across all 16 contributors", k:"Alt+L", run:function(){goTab("lead");}},
+    {g:"Navigate", t:"Go to File Catalog", s:"Search, filter & preview all 92 files", k:"Ctrl+F", run:function(){goTab("files");}},
+    {g:"Navigate", t:"Go to Individual Contributions", s:"All 16 contributor portfolios", k:"Alt+P", run:function(){goTab("people");}}
+  ];
+  if(!q){
+    if(CMD_SHOW_ALL){
+      actions.forEach(function(a){ items.push(a); });
+      return items;
+    }
+    var recIds = getRecentIds().slice(0,4);
+    recIds.forEach(function(id){
+      var r = RECORDS_BY_ID[id];
+      items.push({g:"Recently Viewed", t:r.title, s:r.owner+" · "+shortCat(r.category)+" · "+r.type, k:"Open", run:function(){openPreview(r.id,[r]);}});
+    });
+    actions.slice(0,11).forEach(function(a){ items.push(a); });
+    items.push({g:"More", t:"Show All Commands ("+actions.length+")", s:"Display every Quick Action and Navigation command", k:"Ctrl+Shift+P", run:function(){ toggleCmdShowAll(true); }});
+    return items;
+  }
+  actions.forEach(function(a){
+    if((a.t+" "+a.s+" "+a.g).toLowerCase().indexOf(q)>=0) items.push(a);
+  });
+  ownerStats.forEach(function(o){
+    if(o.owner.toLowerCase().indexOf(q)>=0){
+      items.push({g:"Contributors", t:o.owner, s:o.count+" files · "+fmtSZ(o.sizeKB), k:"Profile", run:function(){openProfileSheet(o.owner);}});
+    }
+  });
+  CAT_ORDER.forEach(function(c){
+    if(c.toLowerCase().indexOf(q)>=0){
+      items.push({g:"Categories", t:c, s:"Filter File Catalog by this category", k:"Cat", run:function(){jumpCatalog({cat:c});}});
+    }
+  });
+  var fileHits = 0;
+  for(var i=0;i<RECORDS.length && fileHits<12;i++){
+    var r = RECORDS[i];
+    if(r._q.indexOf(q)>=0){
+      fileHits++;
+      (function(rec){
+        items.push({g:"Files", t:rec.title, s:rec.owner+" · "+shortCat(rec.category)+" · "+rec.type+" · "+fmtKB(rec.sizeKB), k:rec.type, run:function(){openPreview(rec.id,[rec]);}});
+      })(r);
+    }
+  }
+  return items;
+}
+function renderCmdList(){
+  var box = el("cmdList");
+  if(!CMD_ITEMS.length){
+    box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--ui-muted-foreground);font-size:13px">No matching files, people, or actions</div>';
+    return;
+  }
+  if(CMD_IDX>=CMD_ITEMS.length) CMD_IDX=0;
+  if(CMD_IDX<0) CMD_IDX=CMD_ITEMS.length-1;
+  var html = "", lastG = "";
+  CMD_ITEMS.forEach(function(it, i){
+    if(it.g!==lastG){ lastG=it.g; html+='<div class="cmd-grp">'+esc(lastG)+'</div>'; }
+    html+='<button class="cmd-it'+(i===CMD_IDX?' sel':'')+'" role="option" aria-selected="'+(i===CMD_IDX?'true':'false')+'" data-ci="'+i+'">'+
+      '<span class="cmd-main"><span class="cmd-t">'+esc(it.t)+'</span><span class="cmd-sub">'+esc(it.s)+'</span></span>'+
+      '<span class="cmd-kbd">'+esc(it.k)+'</span></button>';
+  });
+  box.innerHTML = html;
+  var sel = box.querySelector(".cmd-it.sel");
+  if(sel && sel.scrollIntoView) sel.scrollIntoView({block:"nearest"});
+  box.querySelectorAll("[data-ci]").forEach(function(b){
+    b.onclick = function(){ CMD_IDX=Number(b.dataset.ci); runCmdSel(); };
+  });
+}
+var CMD_SHOW_ALL = false;
+function toggleCmdShowAll(keepOpen){
+  CMD_SHOW_ALL = !CMD_SHOW_ALL;
+  var ab = el("cmdAllBtn");
+  if(ab) ab.textContent = CMD_SHOW_ALL ? "Compact View" : "All Commands";
+  el("cmdInput").value = "";
+  CMD_ITEMS = buildCmdItems("");
+  CMD_IDX = 0;
+  renderCmdList();
+  if(keepOpen) el("cmdShade").classList.remove("hide");
+  el("cmdInput").focus();
+}
+function openCmdPalette(showAll){
+  CMD_SHOW_ALL = !!showAll;
+  var ab = el("cmdAllBtn"); if(ab) ab.textContent = CMD_SHOW_ALL ? "Compact View" : "All Commands";
+  el("cmdShade").classList.remove("hide");
+  var inp = el("cmdInput"); inp.value="";
+  CMD_ITEMS = buildCmdItems(""); CMD_IDX = 0; renderCmdList();
+  setTimeout(function(){ inp.focus(); }, 20);
+}
+function closeCmdPalette(){ el("cmdShade").classList.add("hide"); }
+function moveCmdSel(d){ if(!CMD_ITEMS.length)return; CMD_IDX=(CMD_IDX+d+CMD_ITEMS.length)%CMD_ITEMS.length; renderCmdList(); }
+function runCmdSel(){
+  var it = CMD_ITEMS[CMD_IDX];
+  if(!it) return;
+  if(it.g!=="More") closeCmdPalette();
+  it.run();
+}
+function initUX(){
+  var savedDen = null;
+  try{ savedDen = localStorage.getItem(DEN_KEY); }catch(e){}
+  applyDensity(savedDen || "comfy");
+  var bc = el("btnCmd"); if(bc) bc.onclick = openCmdPalette;
+  var cab = el("cmdAllBtn"); if(cab) cab.onclick = function(){ toggleCmdShowAll(true); };
+  var bd = el("btnDensity"); if(bd) bd.onclick = toggleDensity;
+  var cs = el("cmdShade"); if(cs) cs.onclick = function(e){ if(e.target===cs) closeCmdPalette(); };
+  var ci = el("cmdInput"); if(ci) ci.oninput = debounce(function(){ CMD_ITEMS=buildCmdItems(ci.value); CMD_IDX=0; renderCmdList(); }, 60);
+  var gf = el("globalFileInput"); if(gf) gf.onchange = function(e){ if(e.target.files && e.target.files[0]) previewExternalFile(e.target.files[0]); };
+
+  /* Global drag-and-drop anywhere on the dashboard */
+  var dragDepth = 0, ov = el("dropOverlay");
+  window.addEventListener("dragenter", function(e){
+    if(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types,"Files")>=0){
+      e.preventDefault(); dragDepth++; ov.classList.remove("hide");
+    }
+  });
+  window.addEventListener("dragover", function(e){
+    if(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types,"Files")>=0) e.preventDefault();
+  });
+  window.addEventListener("dragleave", function(e){
+    if(dragDepth>0) dragDepth--;
+    if(dragDepth===0) ov.classList.add("hide");
+  });
+  window.addEventListener("drop", function(e){
+    dragDepth = 0; ov.classList.add("hide");
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+      e.preventDefault();
+      previewExternalFile(e.dataTransfer.files[0]);
+    }
+  });
+}
+/* Upload & Organize Engine (Category → Individual, persisted in IndexedDB) */
+var UP_DB_NAME = "tcet-q3-uploads";
+var UP_STORE = "files";
+var UP_RECS = [];
+var UP_DRAFT = { files: [], cat: CAT_ORDER[0], sub: "", newSub: "", owner: "", newOwner: "" };
+
+function upOpenDB(cb){
+  if(!window.indexedDB){ cb(null); return; }
+  try{
+    var rq = indexedDB.open(UP_DB_NAME, 1);
+    rq.onupgradeneeded = function(ev){ var db=ev.target.result; if(!db.objectStoreNames.contains(UP_STORE)) db.createObjectStore(UP_STORE, {keyPath:"id"}); };
+    rq.onsuccess = function(ev){ cb(ev.target.result); };
+    rq.onerror = function(){ cb(null); };
+  }catch(e){ cb(null); }
+}
+function getNextRecId(){
+  var m = 0; RECORDS.forEach(function(r){ if(r.id>m) m=r.id; }); return m + 1;
+}
+function getSubsForCat(cat){
+  var s = {}; RECORDS.forEach(function(r){ if(r.category===cat) s[r.subfolder]=1; });
+  return Object.keys(s).sort();
+}
+function attachUploadedRecord(entry, blob){
+  var url = blob ? URL.createObjectURL(blob) : "";
+  var fn = entry.fileName, di = fn.lastIndexOf("."), tt = di>=0 ? fn.slice(0,di) : fn;
+  var r = {
+    id: entry.id,
+    category: entry.category,
+    subfolder: entry.subfolder,
+    owner: entry.owner,
+    title: tt,
+    type: entry.type,
+    sizeKB: entry.sizeKB,
+    fileName: fn,
+    catPath: entry.catPath,
+    indPath: entry.indPath,
+    catExists: true,
+    href: url || entry.catPath,
+    _file: blob || null,
+    _uploaded: true,
+    _q: (tt+" "+fn+" "+entry.owner+" "+entry.category+" "+entry.subfolder+" "+entry.type).toLowerCase()
+  };
+  RECORDS.push(r);
+  RECORDS_BY_ID[r.id] = r;
+  UP_RECS.push(r);
+}
+function refreshAfterUpload(){
+  recomputeStats();
+  initCatalogDropdowns();
+  var subDock = document.querySelector(".brand-dock .mut");
+  if(subDock) subDock.textContent = "Q3 2026 · "+TOTAL+" files";
+  render();
+}
+function loadUploadedRecords(){
+  upOpenDB(function(db){
+    if(!db) return;
+    try{
+      var tx = db.transaction(UP_STORE, "readonly");
+      var rq = tx.objectStore(UP_STORE).getAll();
+      rq.onsuccess = function(){
+        var items = rq.result || [];
+        if(!items.length) return;
+        items.sort(function(a,b){return a.id-b.id;});
+        items.forEach(function(it){
+          if(!RECORDS_BY_ID[it.id]) attachUploadedRecord(it, it.blob || null);
+        });
+        refreshAfterUpload();
+      };
+    }catch(e){}
+  });
+}
+function deleteUploadedRecord(id){
+  var idx = RECORDS.findIndex(function(r){return r.id===id && r._uploaded;});
+  if(idx<0) return;
+  var rec = RECORDS[idx];
+  if(rec.href && rec.href.indexOf("blob:")===0){ try{ URL.revokeObjectURL(rec.href); }catch(e){} }
+  RECORDS.splice(idx, 1);
+  delete RECORDS_BY_ID[id];
+  UP_RECS = UP_RECS.filter(function(r){return r.id!==id;});
+  upOpenDB(function(db){
+    if(!db) return;
+    try{ var tx=db.transaction(UP_STORE,"readwrite"); tx.objectStore(UP_STORE).delete(id); }catch(e){}
+  });
+  refreshAfterUpload();
+  toast("Removed uploaded file");
+}
+function openUploadSheet(){
+  if(!UP_DRAFT.owner && ownerStats.length) UP_DRAFT.owner = ownerStats[0].owner;
+  var subs = getSubsForCat(UP_DRAFT.cat);
+  if(UP_DRAFT.sub && subs.indexOf(UP_DRAFT.sub)<0) UP_DRAFT.sub = subs[0] || "";
+  if(!UP_DRAFT.sub && subs.length) UP_DRAFT.sub = subs[0];
+
+  var catOpts = CAT_ORDER.map(function(c){ return '<option value="'+esc(c)+'"'+(UP_DRAFT.cat===c?' selected':'')+'>'+esc(c)+'</option>'; }).join("");
+  var subOpts = subs.map(function(s){ return '<option value="'+esc(s)+'"'+(UP_DRAFT.sub===s?' selected':'')+'>'+esc(s)+'</option>'; }).join("") + '<option value="__new__">+ New subfolder…</option>';
+  var ownOpts = ownerStats.map(function(o){ return '<option value="'+esc(o.owner)+'"'+(UP_DRAFT.owner===o.owner?' selected':'')+'>'+esc(o.owner)+' ('+o.count+')</option>'; }).join("") + '<option value="__new__">+ New individual…</option>';
+  var fNames = UP_DRAFT.files.length ? UP_DRAFT.files.map(function(f){return f.name+" ("+(f.size/1024).toFixed(1)+" KB)";}).join(", ") : "No files selected yet";
+  var effSub = (UP_DRAFT.sub==="__new__" ? (UP_DRAFT.newSub.trim()||"New Subfolder") : (UP_DRAFT.sub||"General"));
+  var effOwn = (UP_DRAFT.owner==="__new__" ? (UP_DRAFT.newOwner.trim()||"New Individual") : (UP_DRAFT.owner||"Individual"));
+  var sampleFn = UP_DRAFT.files[0] ? UP_DRAFT.files[0].name : "<filename>";
+
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div><b style="font-size:16px">Upload &amp; Organize Files</b><span class="mut">Organize automatically by Category → Individual (stored offline)</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<input type="file" id="upFileInp" multiple style="display:none">'+
+    '<div class="up-dz" id="upDrop" role="button" tabindex="0">'+
+      '<div class="up-ico">📤</div>'+
+      '<b style="font-size:14.5px;display:block">Click to choose files or drag &amp; drop here</b>'+
+      '<div class="mut" style="font-size:12px;margin-top:4px">'+esc(fNames)+'</div>'+
+    '</div>'+
+    '<div class="up-grid">'+
+      '<div class="up-fld"><label for="upCat">1. Category</label><select id="upCat">'+catOpts+'</select></div>'+
+      '<div class="up-fld"><label for="upSub">2. Subfolder</label><select id="upSub">'+subOpts+'</select></div>'+
+    '</div>'+
+    (UP_DRAFT.sub==="__new__" ? '<div class="up-fld" style="margin-bottom:10px"><label for="upNewSub">New Subfolder Name</label><input id="upNewSub" placeholder="e.g. Coursera, Smart India Hackathon…" value="'+esc(UP_DRAFT.newSub)+'"></div>' : '')+
+    '<div class="up-fld" style="margin-bottom:10px"><label for="upOwn">3. Individual / Contributor</label><select id="upOwn">'+ownOpts+'</select></div>'+
+    (UP_DRAFT.owner==="__new__" ? '<div class="up-fld" style="margin-bottom:10px"><label for="upNewOwn">New Individual Name</label><input id="upNewOwn" placeholder="e.g. Full Name" value="'+esc(UP_DRAFT.newOwner)+'"></div>' : '')+
+    '<div class="up-path"><div><b>Category path:</b> By categories/'+esc(CAT_CODE[UP_DRAFT.cat])+'/'+esc(effSub)+'/'+esc(sampleFn)+'</div><div style="margin-top:3px"><b>Individual path:</b> By Individual/'+esc(effOwn)+'/'+esc(UP_DRAFT.cat)+'/'+esc(sampleFn)+'</div></div>'+
+    '<div class="flex" style="gap:8px;justify-content:flex-end;margin-bottom:14px">'+
+      '<button class="sm" id="upClear"'+(!UP_DRAFT.files.length?' disabled':'')+'>Clear</button>'+
+      '<button class="sm" id="upSave" style="padding:7px 14px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;border:0"'+(!UP_DRAFT.files.length?' disabled':'')+'>Upload &amp; Organize ('+UP_DRAFT.files.length+')</button>'+
+    '</div>'+
+    (UP_RECS.length ? '<div class="b" style="font-size:12.5px;margin:8px 0">Uploaded in This Browser ('+UP_RECS.length+')</div>'+UP_RECS.map(function(r){
+      return '<div class="sitem" style="--ic:'+catColor(r.category)+'">'+
+        '<div style="min-width:0;flex:1"><span class="doc-t">'+esc(r.title)+'<span class="up-tag">LOCAL</span></span><span class="doc-s">'+esc(shortCat(r.category))+' → '+esc(r.owner)+' · '+r.type+' · '+fmtKB(r.sizeKB)+'</span></div>'+
+        '<div class="flex" style="gap:5px"><button class="sm" data-upv="'+r.id+'" title="Preview">👁</button><button class="sm" data-udel="'+r.id+'" title="Remove">🗑</button></div></div>';
+    }).join("") : '');
+
+  el("sheet").classList.add("sheet-center","open");
+  el("shade").classList.remove("hide");
+  el("shClose").onclick = closeSheet;
+  var fi = el("upFileInp"), dz = el("upDrop");
+  dz.onclick = function(){ fi.value=""; fi.click(); };
+  dz.onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fi.value=""; fi.click(); } };
+  fi.onchange = function(e){ if(e.target.files && e.target.files.length){ UP_DRAFT.files = Array.prototype.slice.call(e.target.files); openUploadSheet(); } };
+  dz.addEventListener("dragover", function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave", function(){ dz.classList.remove("drag"); });
+  dz.addEventListener("drop", function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.remove("drag"); if(e.dataTransfer && e.dataTransfer.files.length){ UP_DRAFT.files = Array.prototype.slice.call(e.dataTransfer.files); openUploadSheet(); } });
+
+  el("upCat").onchange = function(e){ UP_DRAFT.cat = e.target.value; UP_DRAFT.sub = ""; openUploadSheet(); };
+  el("upSub").onchange = function(e){ UP_DRAFT.sub = e.target.value; openUploadSheet(); };
+  el("upOwn").onchange = function(e){ UP_DRAFT.owner = e.target.value; openUploadSheet(); };
+  var ns = el("upNewSub"); if(ns) ns.oninput = function(e){ UP_DRAFT.newSub = e.target.value; };
+  var no = el("upNewOwn"); if(no) no.oninput = function(e){ UP_DRAFT.newOwner = e.target.value; };
+  el("upClear").onclick = function(){ UP_DRAFT.files = []; openUploadSheet(); };
+
+  el("upSave").onclick = function(){
+    var cat = UP_DRAFT.cat;
+    var sub = UP_DRAFT.sub==="__new__" ? UP_DRAFT.newSub.trim() : UP_DRAFT.sub;
+    var own = UP_DRAFT.owner==="__new__" ? UP_DRAFT.newOwner.trim() : UP_DRAFT.owner;
+    if(!sub){ toast("Please enter a subfolder name"); return; }
+    if(!own){ toast("Please enter an individual name"); return; }
+    if(!UP_DRAFT.files.length) return;
+    var added = UP_DRAFT.files.slice();
+    UP_DRAFT.files = [];
+    upOpenDB(function(db){
+      var nextId = getNextRecId();
+      added.forEach(function(file){
+        var ext = getExt(file.name) || "FILE";
+        var entry = {
+          id: nextId++,
+          category: cat,
+          subfolder: sub,
+          owner: own,
+          type: ext,
+          sizeKB: +(file.size/1024).toFixed(1),
+          fileName: file.name,
+          catPath: "By categories/"+CAT_CODE[cat]+"/"+sub+"/"+file.name,
+          indPath: "By Individual/"+own+"/"+cat+"/"+file.name,
+          ts: Date.now()
+        };
+        var saveBlob = file.size <= 10*1024*1024 ? file : null;
+        attachUploadedRecord(entry, file);
+        OFF_STATE.queue.push({ id: entry.id, action: "upload", ts: entry.ts });
+        if(db){
+          try{
+            var tx = db.transaction(UP_STORE, "readwrite");
+            tx.objectStore(UP_STORE).put(Object.assign({}, entry, { blob: saveBlob }));
+          }catch(e){}
+        }
+      });
+      persistOff();
+      updateNetUI();
+      refreshAfterUpload();
+      toast("Uploaded & organized "+added.length+" file"+(added.length===1?"":"s")+" → "+shortCat(cat)+" / "+own);
+      openUploadSheet();
+    });
+  };
+  el("sheet").querySelectorAll("[data-upv]").forEach(function(b){ b.onclick = function(){ var r=RECORDS_BY_ID[Number(b.dataset.upv)]; if(r) openPreview(r.id,[r]); }; });
+  el("sheet").querySelectorAll("[data-udel]").forEach(function(b){ b.onclick = function(){ deleteUploadedRecord(Number(b.dataset.udel)); openUploadSheet(); }; });
+}
+
+loadUploadedRecords();
+var _bu = el("btnUpload"); if(_bu) _bu.onclick = openUploadSheet;
+initUX();
+initOffline();
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){goTab("overview");},{once:true});}else{goTab("overview");}
 })();
 </script>
 </body>
